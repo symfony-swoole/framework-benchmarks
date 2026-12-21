@@ -115,7 +115,8 @@ def main():
     if args.summarize_dir:
         write_report([row for path in args.summarize_dir.rglob('trials.json') for row in json.loads(path.read_text())])
         return
-    os.environ.update(SWOOLE_MODE='base', SWOOLE_JIT='tracing', SWOOLE_JIT_BUFFER_SIZE='64M', LARAVEL_JIT='tracing',
+    # Blocking Swoole workers get their requests from the master process, each to a worker that is idle.
+    os.environ.update(SWOOLE_MODE='process', SWOOLE_JIT='tracing', SWOOLE_JIT_BUFFER_SIZE='64M', LARAVEL_JIT='tracing',
                       FRANKENPHP_MAX_REQUESTS='0', SWOOLE_MAX_REQUESTS='0', BENCHMARK_PROJECTION='false',
                       BENCHMARK_PAYLOAD='heavy' if args.payload == 'heavy' else '', DELAY_US=str(args.db_latency_us))
     os.environ.setdefault('COMPOSE_PROJECT_NAME', 'chirper-multicpu')

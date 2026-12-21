@@ -7,6 +7,8 @@ $config['swoole'] = [
     // one worker often took every connection of the load generator and the others stayed idle.
     'mode' => SWOOLE_PROCESS,
     'options' => [
+        // every request goes to a worker that is idle, not to the one its connection was given to
+        'dispatch_mode' => 3,
         'http_compression' => true,
         'http_compression_level' => 6,
         'compression_min_length' => 1,

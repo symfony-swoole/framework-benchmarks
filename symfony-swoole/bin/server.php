@@ -16,6 +16,10 @@ $settings = [
     'compression_min_length' => 1,
     'max_request' => (int) getenv('SWOOLE_MAX_REQUESTS'),
 ];
+if ($mode === SWOOLE_PROCESS) {
+    // Blocking workers: every request goes to a worker that is idle, not to the one its connection was given to.
+    $settings['dispatch_mode'] = 3;
+}
 if (getenv('SWOOLE_REACTORS')) {
     $settings['reactor_num'] = (int) getenv('SWOOLE_REACTORS');
 }
