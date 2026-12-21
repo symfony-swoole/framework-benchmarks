@@ -108,6 +108,8 @@ def build():
     template = template.replace("https://ihxnnxs.github.io/framework-benchmarks", f"https://{owner.lower()}.github.io/{name}")
     page = template.replace("{{TABLES}}", "\n".join(tables))
     page = page.replace("{{COUNT}}", str(count)).replace("{{RUN}}", run)
+    if (SITE / "coroutines/summary.md").exists():
+        page = page.replace('<nav aria-label="Resources">', '<nav aria-label="Resources">\n      <a href="coroutines/">Workers against coroutines</a>')
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT / "index.html").write_text(page)
     for asset in ("style.css", "app.js", "social-preview.png"):
@@ -115,5 +117,80 @@ def build():
     (OUTPUT / ".nojekyll").touch()
 
 
+def inline(text):
+    """Bold, links and code of one line of the coroutine summary."""
+    text = html.escape(text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    return re.sub(r"\[([^]]+)\]\((https://[^)]+)\)", r'<a href="\2">\1</a>', text)
+
+
+def build_coroutines():
+    """site/coroutines (written by k6/publish-workers.py) as one page: its text, tables and charts."""
+    source = SITE / "coroutines"
+    if not (source / "summary.md").exists():
+        return False
+    body, table, open_panel = [], [], False
+
+    def flush():
+        if table:
+            head, *rows = [[cell.strip() for cell in line.strip("|").split("|")] for line in table if not set(line) <= set("|-: ")]
+            cells = lambda row, tag: "".join(f"<{tag}>{inline(cell)}</{tag}>" for cell in row)
+            body.append('<div class="table-scroll"><table class="plain"><thead><tr>' + cells(head, "th") + "</tr></thead><tbody>"
+                        + "".join(f"<tr>{cells(row, 'td')}</tr>" for row in rows) + "</tbody></table></div>")
+            table.clear()
+
+    for line in (source / "summary.md").read_text().splitlines():
+        if line.startswith("|"):
+            table.append(line)
+            continue
+        flush()
+        image = re.fullmatch(r"!\[\]\((charts/[a-z0-9.-]+\.svg)\)", line)
+        if line.startswith("### "):
+            body.append(("</section>" if open_panel else "") + f'<h2 class="chapter">{inline(line[4:])}</h2>')
+            open_panel = False
+        elif line.startswith("#### "):
+            body.append(("</section>" if open_panel else "") + f'<section class="panel"><div class="panel-heading"><h2>{inline(line[5:])}</h2></div>')
+            open_panel = True
+        elif image:
+            body.append(f'<img class="chart" src="{image[1]}" alt="" loading="lazy">')
+        elif line.strip():
+            body.append(f"<p>{inline(line)}</p>")
+    flush()
+    if open_panel:
+        body.append("</section>")
+    owner, _, name = os.environ.get("GITHUB_REPOSITORY", "ihxnnxs/framework-benchmarks").partition("/")
+    page = f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workers against coroutines · Framework Benchmarks</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../">Framework Benchmarks</a>
+    <nav aria-label="Resources">
+      <a href="../">All runners</a>
+      <a class="github-link" href="https://github.com/{owner}/{name}">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="article">
+    <div class="intro"><h1>Workers against coroutines<span>.</span></h1></div>
+    {chr(10).join(body)}
+  </main>
+  <footer><a href="https://github.com/{owner}/{name}">Open source. Reproducible benchmarks.</a></footer>
+</body>
+</html>
+'''
+    target = OUTPUT / "coroutines"
+    shutil.rmtree(target, ignore_errors=True)
+    shutil.copytree(source / "charts", target / "charts")
+    (target / "index.html").write_text(page)
+    return True
+
+
 if __name__ == "__main__":
     build()
+    build_coroutines()

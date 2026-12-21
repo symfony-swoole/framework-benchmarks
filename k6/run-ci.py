@@ -141,6 +141,8 @@ def verify_contract(variant, port, directory):
 
     for page in range(1, 5):
         body = get(f"/api/v1/chirps?page={page}")
+        if os.environ.get("BENCHMARK_PAYLOAD") == "heavy" and body.get("payload", {}).get("bytes", 0) < 500_000:
+            raise ValueError("With BENCHMARK_PAYLOAD=heavy a request reads at least half a megabyte")
         rows = body.get("data", body.get("results"))
         if not isinstance(rows, list) or len(rows) != 50:
             raise ValueError(f"Page {page} must contain exactly 50 chirps")
@@ -166,6 +168,8 @@ def verify_contract(variant, port, directory):
         # A runner whose framework checks its kept connection with a SELECT before every request says so in
         # benchmarks.json (extra_selects).
         selects += REGISTRY[variant].get("extra_selects", 0)
+        # BENCHMARK_PAYLOAD=heavy: one more SELECT a request, for the half megabyte it reads.
+        selects += os.environ.get("BENCHMARK_PAYLOAD") == "heavy"
         # The database's health check selects every two seconds, so a count may be a statement or two over.
         for attempt in range(3):
             before = statements()

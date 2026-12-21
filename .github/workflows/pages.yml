@@ -8,7 +8,7 @@ on:
       - 'site/**'
       - '.github/workflows/pages.yml'
   workflow_run:
-    workflows: ["Publish benchmark results"]
+    workflows: ["Publish benchmark results", "Workers against coroutines"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

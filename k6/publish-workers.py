@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Put the coroutine benchmarks into the README and into site/coroutines, which the site's page is built from."""
+
+import argparse
+import json
+import pathlib
+import shutil
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+START = "<!-- COROUTINE_RESULTS_START -->"
+END = "<!-- COROUTINE_RESULTS_END -->"
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", type=pathlib.Path)
+    parser.add_argument("--run-id", type=int, required=True)
+    parser.add_argument("--repository", required=True)
+    args = parser.parse_args()
+    summary = (args.directory / "summary.md").read_text().strip()
+    data = json.loads((args.directory / "data.json").read_text())
+    if not all(data.values()):
+        raise SystemExit("Skipping: not every experiment has results.")
+    owner, _, name = args.repository.partition("/")
+    run = f"[GitHub Actions #{args.run_id}](https://github.com/{args.repository}/actions/runs/{args.run_id})"
+    site = ROOT / "site/coroutines"
+    shutil.rmtree(site, ignore_errors=True)
+    shutil.copytree(args.directory / "charts", site / "charts")
+    (site / "summary.md").write_text(f"Latest complete run: {run}.\n\n{summary}\n")
+    (site / "data.json").write_text(json.dumps(data, indent=1) + "\n")
+    link = f"Latest complete run: {run}. [The same results as one page](https://{owner.lower()}.github.io/{name}/coroutines/)."
+    readme = ROOT / "README.md"
+    original = readme.read_text()
+    previous = original.split(START, 1)[1].split(END, 1)[0]
+    body = summary.replace("](charts/", "](site/coroutines/charts/")
+    readme.write_text(original.replace(START + previous + END, f"{START}\n\n{link}\n\n{body}\n\n{END}", 1))

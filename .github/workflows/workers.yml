@@ -11,13 +11,18 @@ on:
         description: Seconds per capacity measurement
         default: '30'
         type: string
-      db_latency_us:
-        description: Also measure with every database reply held this many microseconds (0 for no second table)
-        default: '250'
+      experiments:
+        description: Comma-separated experiments (workers, latency, load) or all
+        default: all
+        type: string
+      trials:
+        description: How many times each measurement is repeated, each on a machine of its own
+        default: '3'
         type: string
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: workers-${{ github.ref }}
@@ -29,7 +34,7 @@ jobs:
     outputs:
       variants: ${{ steps.select.outputs.variants }}
       builds: ${{ steps.select.outputs.builds }}
-      latencies: ${{ steps.select.outputs.latencies }}
+      jobs: ${{ steps.select.outputs.jobs }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -37,14 +42,24 @@ jobs:
       - id: select
         env:
           VARIANTS: ${{ inputs.variants }}
-          DB_LATENCY_US: ${{ inputs.db_latency_us }}
+          EXPERIMENTS: ${{ inputs.experiments }}
+          TRIALS: ${{ inputs.trials }}
         run: |
           if [ "$VARIANTS" = all ]; then
             VARIANTS=$(python3 -c 'import re, pathlib; print(",".join(re.findall(r"^    .([a-z-]+).: \(", pathlib.Path("k6/run-workers.py").read_text(), re.M)))')
           fi
           echo "variants=$VARIANTS" >> "$GITHUB_OUTPUT"
           echo "builds=$(python3 k6/build-matrix.py "$VARIANTS")" >> "$GITHUB_OUTPUT"
-          python3 -c 'import json, os; d = int(os.environ["DB_LATENCY_US"]); assert 0 <= d <= 5000; print("latencies=" + json.dumps([0, d] if d else [0]))' >> "$GITHUB_OUTPUT"
+          # One job for each experiment and database round trip (microseconds), three times over.
+          python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import json, os
+          plan = {"workers": [0, 250], "latency": [0, 250, 1000, 2000, 5000], "load": [1000]}
+          chosen = list(plan) if os.environ["EXPERIMENTS"] == "all" else os.environ["EXPERIMENTS"].split(",")
+          assert set(chosen) <= set(plan)
+          # light: the benchmark's standard workload. heavy: every request also reads half a megabyte.
+          print("jobs=" + json.dumps([{"experiment": e, "db_latency_us": l, "trial": t, "payload": p} for e in chosen for l in plan[e]
+                                      for p in ("light", "heavy") for t in range(1, int(os.environ["TRIALS"]) + 1)]))
+          PYTHON
   build:
     needs: select
     runs-on: ubuntu-24.04
@@ -79,8 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        trial: [1, 2, 3]
-        db_latency_us: ${{ fromJSON(needs.select.outputs.latencies) }}
+        include: ${{ fromJSON(needs.select.outputs.jobs) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -113,11 +127,13 @@ jobs:
           TRIAL: ${{ matrix.trial }}
           DURATION: ${{ inputs.duration }}
           DB_LATENCY_US: ${{ matrix.db_latency_us }}
-        run: python3 k6/run-workers.py --variants "$VARIANTS" --duration "$DURATION" --db-latency-us "$DB_LATENCY_US" --trial "$TRIAL" --prebuilt --zrk "$RUNNER_TEMP/zrk"
+          EXPERIMENT: ${{ matrix.experiment }}
+          PAYLOAD: ${{ matrix.payload }}
+        run: python3 k6/run-workers.py --payload "$PAYLOAD" --experiment "$EXPERIMENT" --variants "$VARIANTS" --duration "$DURATION" --db-latency-us "$DB_LATENCY_US" --trial "$TRIAL" --prebuilt --zrk "$RUNNER_TEMP/zrk"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: workers-results-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.trial }}-db-${{ matrix.db_latency_us }}us
+          name: workers-results-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.experiment }}-${{ matrix.payload }}-${{ matrix.trial }}-db-${{ matrix.db_latency_us }}us
           path: results/workers/
           retention-days: 90
   summary:
@@ -137,4 +153,35 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: workers-summary-${{ github.run_id }}-${{ github.run_attempt }}
-          path: results/workers/summary.md
+          path: |
+            results/workers/summary.md
+            results/workers/data.json
+            results/workers/charts/
+  # The tables go into the README and the charts' data into site/, from a complete run of every experiment on main.
+  publish:
+    needs: [benchmark, summary]
+    if: github.ref == 'refs/heads/main' && needs.benchmark.result == 'success' && inputs.experiments == 'all' && inputs.variants == 'all' && inputs.trials == '3'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v7
+        with:
+          name: workers-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary
+      - name: Update the README and the site's data
+        env:
+          RUN_ID: ${{ github.run_id }}
+          SUMMARY: ${{ runner.temp }}/summary
+        run: |
+          python3 k6/publish-workers.py "$SUMMARY" --run-id "$RUN_ID" --repository "$GITHUB_REPOSITORY"
+          git add README.md site/coroutines
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update the coroutine benchmarks from run $RUN_ID"
+            git push origin HEAD:main
+          fi

@@ -110,3 +110,10 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12
   tbody th { max-inline-size: 180px; white-space: normal; }
   th, td, thead button { padding: 12px 9px; }
 }
+
+/* The page of the coroutine benchmarks: text, plain tables and charts. */
+.article p { color: var(--text); max-width: 78ch; line-height: 1.55; font-size: .95rem; }
+.article .chapter { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.045em; margin: 44px 0 10px; }
+.article .chart { display: block; width: 100%; max-width: 1040px; height: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 14px; }
+.article table.plain { min-inline-size: 760px; }
+.article code { background: #161616; border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: .85em; }

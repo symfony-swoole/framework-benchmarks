@@ -21,6 +21,9 @@ use Symfony\Component\Routing\Attribute\Route;
  *
  * BENCHMARK_HYDRATION says how: object hydrates Doctrine entities, scalar reads scalar projections through DQL, raw
  * uses DBAL alone.
+ *
+ * With BENCHMARK_PAYLOAD=heavy every request also reads half a megabyte (the 64 rows of payloads, one more SELECT)
+ * and answers with its size and checksum: a request then holds real data in memory while it runs.
  */
 final class ChirpController
 {
@@ -30,9 +33,13 @@ final class ChirpController
     private const AUTHOR_SQL = 'a.id AS author_id, a.username AS author_username, a.created_at AS author_created_at, a.updated_at AS author_updated_at';
 
     private readonly string $hydration;
+    private readonly bool $heavy;
 
-    public function __construct(#[Autowire('%env(BENCHMARK_HYDRATION)%')] string $hydration)
-    {
+    public function __construct(
+        #[Autowire('%env(BENCHMARK_HYDRATION)%')] string $hydration,
+        #[Autowire('%env(default::BENCHMARK_PAYLOAD)%')] ?string $payload = null,
+    ) {
+        $this->heavy = $payload === 'heavy';
         if (!in_array($hydration, ['object', 'scalar', 'raw'], true)) {
             throw new \InvalidArgumentException('BENCHMARK_HYDRATION must be object, scalar or raw.');
         }
@@ -107,7 +114,7 @@ final class ChirpController
             'prev_page_url' => $page > 1 ? $url($page - 1) : null,
             'to' => $data ? $offset + count($data) : null,
             'total' => $total,
-        ]);
+        ] + $this->payload($em));
     }
 
     #[Route('/api/v1/chirps/{id}', requirements: ['id' => '\d+'], methods: ['GET'])]
@@ -142,7 +149,7 @@ final class ChirpController
             $data = $chirp->toArray();
             $data['author']['chirps_count'] = $em->getRepository(Chirp::class)->count(['author' => $chirp->author]);
         }
-        return new JsonResponse($data);
+        return new JsonResponse($data + $this->payload($em));
     }
 
     #[Route('/api/v1/chirps/{id}/likes', requirements: ['id' => '\d+'], methods: ['POST'])]
@@ -153,6 +160,31 @@ final class ChirpController
             ? $em->getConnection()->executeStatement('UPDATE chirps SET likes = likes + 1 WHERE id = ?', [$id])
             : $em->createQuery('UPDATE App\Entity\Chirp c SET c.likes = c.likes + 1 WHERE c.id = :id')->setParameter('id', $id)->execute();
         return $liked === 0 ? self::notFound() : $this->show($id, $em);
+    }
+
+    /**
+     * @return array{}|array{payload: array{bytes: int, crc32: string}}
+     */
+    private function payload(EntityManagerInterface $em): array
+    {
+        if (!$this->heavy) {
+            return [];
+        }
+        $rows = match ($this->hydration) {
+            'raw' => $em->getConnection()->fetchFirstColumn('SELECT data FROM payloads ORDER BY id'),
+            'scalar' => $em->createQuery('SELECT p.data FROM App\Entity\Payload p ORDER BY p.id')->getSingleColumnResult(),
+            default => array_map(
+                static fn (\App\Entity\Payload $payload): string => $payload->data,
+                $em->createQuery('SELECT p FROM App\Entity\Payload p ORDER BY p.id')->getResult(),
+            ),
+        };
+        $bytes = 0;
+        $checksum = hash_init('crc32b');
+        foreach ($rows as $row) {
+            $bytes += strlen($row);
+            hash_update($checksum, $row);
+        }
+        return ['payload' => ['bytes' => $bytes, 'crc32' => hash_final($checksum)]];
     }
 
     private static function notFound(): JsonResponse

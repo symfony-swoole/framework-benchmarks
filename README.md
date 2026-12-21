@@ -124,6 +124,16 @@ Median of three 60-second measurements per CPU profile.
 
 <!-- BENCHMARK_RESULTS_END -->
 
+## Workers against coroutines
+
+What coroutines change, measured on applications that run both ways: the Symfony application on Swoole, FrankenPHP and swoole-bundle (coroutines off and on), and the Laravel application on Octane (FrankenPHP and Swoole) and Nitromethane. In these runs every request also reads half a megabyte from MySQL (`BENCHMARK_PAYLOAD=heavy`), so that a request in flight holds real data in memory. The [workflow](.github/workflows/workers.yml) measures a sweep of worker counts, throughput as the database gets further away, and the same arrival rate for every runner.
+
+<!-- COROUTINE_RESULTS_START -->
+
+No complete run yet.
+
+<!-- COROUTINE_RESULTS_END -->
+
 ## Methodology
 
 | Resource | Allocation |
