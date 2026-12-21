@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 438" width="1040" height="438" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Laravel, Eloquent: throughput by worker count, 0.25 ms to the database">
+<rect width="1040" height="438" rx="14" fill="#0d1117"/>
+<text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Laravel, Eloquent: throughput by worker count, 0.25 ms to the database</text>
+<text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">every request reads 0.5 MB</text>
+<text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">1 vCPU</text>
+<line x1="74.0" y1="342.0" x2="502.0" y2="342.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="346.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="74.0" y1="279.5" x2="502.0" y2="279.5" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="283.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">125</text>
+<line x1="74.0" y1="217.0" x2="502.0" y2="217.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="221.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">250</text>
+<line x1="74.0" y1="154.5" x2="502.0" y2="154.5" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="158.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">375</text>
+<line x1="74.0" y1="92.0" x2="502.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">500</text>
+<text x="66.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">req/s</text>
+<text x="74.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1</text>
+<text x="216.7" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2</text>
+<text x="359.3" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4</text>
+<text x="502.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8</text>
+<text x="288.0" y="378.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
+<path d="M74.0,178.4 L216.7,178.4 L359.3,178.4 L502.0,178.4" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="74.0" cy="178.4" r="3.4" fill="#3fb950"/>
+<circle cx="216.7" cy="178.4" r="3.4" fill="#3fb950"/>
+<circle cx="359.3" cy="178.4" r="3.4" fill="#3fb950"/>
+<circle cx="502.0" cy="178.4" r="3.4" fill="#3fb950"/>
+<path d="M74.0,269.4 L216.7,244.1 L359.3,243.9 L502.0,249.4" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="269.4" r="3.4" fill="#58a6ff"/>
+<circle cx="216.7" cy="244.1" r="3.4" fill="#58a6ff"/>
+<circle cx="359.3" cy="243.9" r="3.4" fill="#58a6ff"/>
+<circle cx="502.0" cy="249.4" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,263.4 L216.7,233.3 L359.3,222.2 L502.0,212.2" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="263.4" r="3.4" fill="#d2a8ff"/>
+<circle cx="216.7" cy="233.3" r="3.4" fill="#d2a8ff"/>
+<circle cx="359.3" cy="222.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="502.0" cy="212.2" r="3.4" fill="#d2a8ff"/>
+<text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">2 vCPU</text>
+<line x1="584.0" y1="342.0" x2="1012.0" y2="342.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="346.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="584.0" y1="279.5" x2="1012.0" y2="279.5" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="283.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">250</text>
+<line x1="584.0" y1="217.0" x2="1012.0" y2="217.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="221.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">500</text>
+<line x1="584.0" y1="154.5" x2="1012.0" y2="154.5" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="158.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">750</text>
+<line x1="584.0" y1="92.0" x2="1012.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">1,000</text>
+<text x="576.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">req/s</text>
+<text x="584.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1</text>
+<text x="726.7" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2</text>
+<text x="869.3" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4</text>
+<text x="1012.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8</text>
+<text x="798.0" y="378.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
+<path d="M584.0,220.1 L726.7,220.1 L869.3,220.1 L1012.0,220.1" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="584.0" cy="220.1" r="3.4" fill="#3fb950"/>
+<circle cx="726.7" cy="220.1" r="3.4" fill="#3fb950"/>
+<circle cx="869.3" cy="220.1" r="3.4" fill="#3fb950"/>
+<circle cx="1012.0" cy="220.1" r="3.4" fill="#3fb950"/>
+<path d="M584.0,280.3 L726.7,268.2 L869.3,267.5 L1012.0,272.2" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="280.3" r="3.4" fill="#58a6ff"/>
+<circle cx="726.7" cy="268.2" r="3.4" fill="#58a6ff"/>
+<circle cx="869.3" cy="267.5" r="3.4" fill="#58a6ff"/>
+<circle cx="1012.0" cy="272.2" r="3.4" fill="#58a6ff"/>
+<path d="M584.0,270.9 L726.7,251.2 L869.3,245.7 L1012.0,245.1" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="270.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="726.7" cy="251.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="869.3" cy="245.7" r="3.4" fill="#d2a8ff"/>
+<circle cx="1012.0" cy="245.1" r="3.4" fill="#d2a8ff"/>
+<line x1="30.0" y1="406" x2="56.0" y2="406" stroke="#3fb950" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="64.0" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Nitromethane (coroutines) (1 worker per CPU)</text>
+<line x1="363.3333333333333" y1="406" x2="389.3333333333333" y2="406" stroke="#58a6ff" stroke-width="3"/>
+<text x="397.3" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole)</text>
+<line x1="696.6666666666666" y1="406" x2="722.6666666666666" y2="406" stroke="#d2a8ff" stroke-width="3"/>
+<text x="730.7" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel PHP</text>
+</svg>

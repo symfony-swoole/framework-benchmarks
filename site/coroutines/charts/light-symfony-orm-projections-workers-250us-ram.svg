@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 458" width="1040" height="458" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Symfony, ORM projections: peak memory by worker count, 0.25 ms to the database">
+<rect width="1040" height="458" rx="14" fill="#0d1117"/>
+<text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Symfony, ORM projections: peak memory by worker count, 0.25 ms to the database</text>
+<text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">standard workload</text>
+<text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">1 vCPU</text>
+<line x1="74.0" y1="342.0" x2="502.0" y2="342.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="346.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="74.0" y1="279.5" x2="502.0" y2="279.5" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="283.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">50</text>
+<line x1="74.0" y1="217.0" x2="502.0" y2="217.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="221.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">100</text>
+<line x1="74.0" y1="154.5" x2="502.0" y2="154.5" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="158.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">150</text>
+<line x1="74.0" y1="92.0" x2="502.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">200</text>
+<text x="66.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">MiB</text>
+<text x="74.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1</text>
+<text x="216.7" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2</text>
+<text x="359.3" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4</text>
+<text x="502.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8</text>
+<text x="288.0" y="378.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
+<path d="M74.0,249.6 L216.7,249.6 L359.3,249.6 L502.0,249.6" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="74.0" cy="249.6" r="3.4" fill="#3fb950"/>
+<circle cx="216.7" cy="249.6" r="3.4" fill="#3fb950"/>
+<circle cx="359.3" cy="249.6" r="3.4" fill="#3fb950"/>
+<circle cx="502.0" cy="249.6" r="3.4" fill="#3fb950"/>
+<path d="M74.0,268.2 L216.7,264.1 L359.3,255.6 L502.0,240.8" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="268.2" r="3.4" fill="#58a6ff"/>
+<circle cx="216.7" cy="264.1" r="3.4" fill="#58a6ff"/>
+<circle cx="359.3" cy="255.6" r="3.4" fill="#58a6ff"/>
+<circle cx="502.0" cy="240.8" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,284.7 L216.7,280.5 L359.3,271.9 L502.0,256.2" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="284.7" r="3.4" fill="#d2a8ff"/>
+<circle cx="216.7" cy="280.5" r="3.4" fill="#d2a8ff"/>
+<circle cx="359.3" cy="271.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="502.0" cy="256.2" r="3.4" fill="#d2a8ff"/>
+<path d="M74.0,274.8 L216.7,267.1 L359.3,242.2 L502.0,195.4" fill="none" stroke="#ffa657" stroke-width="2.4"/>
+<circle cx="74.0" cy="274.8" r="3.4" fill="#ffa657"/>
+<circle cx="216.7" cy="267.1" r="3.4" fill="#ffa657"/>
+<circle cx="359.3" cy="242.2" r="3.4" fill="#ffa657"/>
+<circle cx="502.0" cy="195.4" r="3.4" fill="#ffa657"/>
+<text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">2 vCPU</text>
+<line x1="584.0" y1="342.0" x2="1012.0" y2="342.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="346.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="584.0" y1="279.5" x2="1012.0" y2="279.5" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="283.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">50</text>
+<line x1="584.0" y1="217.0" x2="1012.0" y2="217.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="221.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">100</text>
+<line x1="584.0" y1="154.5" x2="1012.0" y2="154.5" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="158.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">150</text>
+<line x1="584.0" y1="92.0" x2="1012.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">200</text>
+<text x="576.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">MiB</text>
+<text x="584.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1</text>
+<text x="726.7" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2</text>
+<text x="869.3" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4</text>
+<text x="1012.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8</text>
+<text x="798.0" y="378.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
+<path d="M584.0,235.8 L726.7,235.8 L869.3,235.8 L1012.0,235.8" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="584.0" cy="235.8" r="3.4" fill="#3fb950"/>
+<circle cx="726.7" cy="235.8" r="3.4" fill="#3fb950"/>
+<circle cx="869.3" cy="235.8" r="3.4" fill="#3fb950"/>
+<circle cx="1012.0" cy="235.8" r="3.4" fill="#3fb950"/>
+<path d="M584.0,264.1 L726.7,255.2 L869.3,241.1 L1012.0,212.2" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="264.1" r="3.4" fill="#58a6ff"/>
+<circle cx="726.7" cy="255.2" r="3.4" fill="#58a6ff"/>
+<circle cx="869.3" cy="241.1" r="3.4" fill="#58a6ff"/>
+<circle cx="1012.0" cy="212.2" r="3.4" fill="#58a6ff"/>
+<path d="M584.0,279.7 L726.7,271.8 L869.3,255.2 L1012.0,223.2" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="279.7" r="3.4" fill="#d2a8ff"/>
+<circle cx="726.7" cy="271.8" r="3.4" fill="#d2a8ff"/>
+<circle cx="869.3" cy="255.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="1012.0" cy="223.2" r="3.4" fill="#d2a8ff"/>
+<path d="M584.0,261.7 L726.7,251.7 L869.3,220.5 L1012.0,185.5" fill="none" stroke="#ffa657" stroke-width="2.4"/>
+<circle cx="584.0" cy="261.7" r="3.4" fill="#ffa657"/>
+<circle cx="726.7" cy="251.7" r="3.4" fill="#ffa657"/>
+<circle cx="869.3" cy="220.5" r="3.4" fill="#ffa657"/>
+<circle cx="1012.0" cy="185.5" r="3.4" fill="#ffa657"/>
+<line x1="30.0" y1="406" x2="56.0" y2="406" stroke="#3fb950" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="64.0" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (coroutines) (1 worker per CPU)</text>
+<line x1="363.3333333333333" y1="406" x2="389.3333333333333" y2="406" stroke="#58a6ff" stroke-width="3"/>
+<text x="397.3" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (no coroutines)</text>
+<line x1="696.6666666666666" y1="406" x2="722.6666666666666" y2="406" stroke="#d2a8ff" stroke-width="3"/>
+<text x="730.7" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + Swoole</text>
+<line x1="30.0" y1="426" x2="56.0" y2="426" stroke="#ffa657" stroke-width="3"/>
+<text x="64.0" y="430.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + FrankenPHP</text>
+</svg>
