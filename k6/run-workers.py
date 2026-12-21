@@ -45,6 +45,10 @@ RUNNERS = {
     'symfony-swoole-bundle-blocking': ('SWOOLE_WORKERS', 'blocking'),
     'symfony': ('SWOOLE_WORKERS', 'blocking'),
     'symfony-frankenphp': ('FRANKENPHP_WORKERS', 'blocking'),
+    'symfony-swoole-bundle-object': ('SWOOLE_BUNDLE_WORKERS', 'coroutines'),
+    'symfony-swoole-bundle-blocking-object': ('SWOOLE_WORKERS', 'blocking'),
+    'symfony-object': ('SWOOLE_WORKERS', 'blocking'),
+    'symfony-frankenphp-object': ('FRANKENPHP_WORKERS', 'blocking'),
     'laravel-nitromethane': ('NITRO_WORKERS', 'coroutines'),
     'laravel-swoole': ('OCTANE_WORKERS', 'blocking'),
     'laravel': ('OCTANE_WORKERS', 'blocking'),
@@ -52,7 +56,9 @@ RUNNERS = {
 # An application's coroutine runner comes first: the load experiment takes its rate from it.
 FAMILIES = {
     'Symfony, ORM projections': ['symfony-swoole-bundle', 'symfony-swoole-bundle-blocking', 'symfony', 'symfony-frankenphp'],
-    'Laravel, Eloquent': ['laravel-nitromethane', 'laravel-swoole', 'laravel'],
+    'Symfony, Doctrine entities (full ORM)': ['symfony-swoole-bundle-object', 'symfony-swoole-bundle-blocking-object', 'symfony-object',
+                                              'symfony-frankenphp-object'],
+    'Laravel, Eloquent (full ORM)': ['laravel-nitromethane', 'laravel-swoole', 'laravel'],
 }
 # Workers for each CPU the application has. Two for a coroutine runner show what a second one adds.
 PER_CPU = {

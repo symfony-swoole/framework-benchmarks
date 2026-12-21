@@ -325,6 +325,7 @@ services:
     cpus: 1
     mem_limit: 4g
     environment:
+      BENCHMARK_PAYLOAD: '${BENCHMARK_PAYLOAD:-}'
       DATABASE_URL: mysql://benchmark:benchmark@symfony-db:3306/benchmark
       SWOOLE_WORKERS: '${SWOOLE_WORKERS:-4}'
       SWOOLE_MODE: '${SWOOLE_MODE:-process}'
@@ -343,6 +344,7 @@ services:
     cpus: 1
     mem_limit: 4g
     environment:
+      BENCHMARK_PAYLOAD: '${BENCHMARK_PAYLOAD:-}'
       DATABASE_URL: mysql://benchmark:benchmark@symfony-db:3306/benchmark
       BENCHMARK_HYDRATION: object
       FRANKENPHP_WORKERS: '${FRANKENPHP_WORKERS:-4}'
