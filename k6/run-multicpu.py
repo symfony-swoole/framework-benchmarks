@@ -22,12 +22,37 @@ SPEC.loader.exec_module(labels)
 RESULTS = ROOT / 'results/multicpu'
 # Every request runs several statements, so the database has two CPUs: on one it, and not the runner, would set the
 # pace of the fastest runners. The generator, which needs about a tenth of a CPU, shares the second.
-DATABASE_CPUS, DATABASE_CPUSET = 2, '2,3'
+DATABASE_CPUS = 2
+
+
+def cpu_layout():
+    """Which CPUs the application, the database and the generator get, by the machine's cores.
+
+    A four-vCPU runner is two cores of two threads, numbered differently from one CPU model to another (0-1 and 2-3
+    are the cores on an AMD EPYC, 0,2 and 1,3 on an Intel Xeon). The application has one core, its first thread or
+    both, and the database the other one with the generator on its second thread: so they never share a core, on any
+    machine. Without that layout to read, the CPUs are taken by number, as before.
+    """
+    cores = []
+    for path in sorted(pathlib.Path('/sys/devices/system/cpu').glob('cpu[0-9]*/topology/thread_siblings_list')):
+        threads = []
+        for part in path.read_text().strip().split(','):
+            first, _, last = part.partition('-')
+            threads += range(int(first), int(last or first) + 1)
+        if threads not in cores:
+            cores.append(threads)
+    if len(cores) == 2 and all(len(core) == 2 for core in cores):
+        application, database = sorted(cores)
+        return {1: str(application[0]), 2: ','.join(map(str, application))}, ','.join(map(str, database)), str(database[1])
+    return {1: '0', 2: '0,1'}, '2,3', '3'
+
+
+APPLICATION_CPUSET, DATABASE_CPUSET, GENERATOR_CPU = cpu_layout()
 
 
 def measure(variant, port, cpus, phase, duration, directory, app, db, binary, paths):
     output = directory / f'{phase}.json'
-    command = ['taskset', '-c', '3', binary, '-t1', '-c40', '-d', f'{duration}s',
+    command = ['taskset', '-c', GENERATOR_CPU, binary, '-t1', '-c40', '-d', f'{duration}s',
                '--timeout', '5s', '--max-error-rate', '0', '--format', 'json',
                '-o', str(output), '--script', str(ROOT / 'k6/zrk-workload.lua'),
                '--header', f'Host: {variant}:8080']
@@ -141,7 +166,7 @@ def main():
                     services = {}
                     for variant in variants:
                         db, _ = ci.VARIANTS[variant]
-                        services[variant] = {'cpus': cpus, 'cpuset': '0' if cpus == 1 else '0,1'}
+                        services[variant] = {'cpus': cpus, 'cpuset': APPLICATION_CPUSET[cpus]}
                         services[db] = {'cpus': DATABASE_CPUS, 'cpuset': DATABASE_CPUSET}
                     use(0, services)
                     resolved = json.loads(ci.compose('config', '--format', 'json', capture_output=True).stdout)['services']

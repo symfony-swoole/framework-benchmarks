@@ -690,7 +690,8 @@ services:
       DB_PASSWORD: benchmark
       LOG_CHANNEL: stderr
       LOG_LEVEL: warning
-      NITRO_MODE: base
+      # process: reactor threads hand requests to the workers. In base mode one worker often took every connection.
+      NITRO_MODE: process
       # Empty: one worker per CPU the container may use (start.sh).
       NITRO_WORKERS: '${NITRO_WORKERS:-}'
       NITRO_POOL_SIZE: '50'

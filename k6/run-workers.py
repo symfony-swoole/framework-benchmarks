@@ -66,7 +66,7 @@ LOAD_SHARE = 0.7
 def measure(variant, port, cpus, phase, duration, directory, app, db, binary, paths, rate=None):
     """One zrk run: closed loop with 40 connections, or at a fixed arrival rate."""
     output = directory / f'{phase}.json'
-    command = ['taskset', '-c', '3', binary, '-t1', '-c40', '-d', f'{duration}s', '--timeout', '5s',
+    command = ['taskset', '-c', multicpu.GENERATOR_CPU, binary, '-t1', '-c40', '-d', f'{duration}s', '--timeout', '5s',
                '--format', 'json', '-o', str(output), '--script', str(ROOT / 'k6/zrk-workload.lua'),
                '--header', f'Host: {variant}:8080']
     command += [f'-R{rate}'] if rate else ['--closed']
@@ -141,7 +141,7 @@ def main():
                     for variant in [member for member in members if member in variants]:
                         variable, kind = RUNNERS[variant]
                         db, port = ci.VARIANTS[variant]
-                        services = {variant: {'cpus': cpus, 'cpuset': '0' if cpus == 1 else '0,1'},
+                        services = {variant: {'cpus': cpus, 'cpuset': multicpu.APPLICATION_CPUSET[cpus]},
                                     db: {'cpus': multicpu.DATABASE_CPUS, 'cpuset': multicpu.DATABASE_CPUSET}}
                         if args.db_latency_us:
                             services[db + '-latency'] = {'cpuset': multicpu.DATABASE_CPUSET}
