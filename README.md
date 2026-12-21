@@ -2,9 +2,9 @@
 
 An open, community-driven benchmark project comparing web frameworks, runtimes, and programming languages under identical workloads and resource constraints.
 
-[Explore the interactive benchmark tables](https://rastusik.github.io/framework-benchmarks/).
+[Explore the interactive benchmark tables](https://symfony-swoole.github.io/framework-benchmarks/).
 
-[![Benchmarks](https://github.com/Rastusik/framework-benchmarks/actions/workflows/multicpu.yml/badge.svg)](https://github.com/Rastusik/framework-benchmarks/actions/workflows/multicpu.yml)
+[![Benchmarks](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml/badge.svg)](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml)
 
 ## Results
 
