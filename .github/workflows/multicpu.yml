@@ -122,7 +122,15 @@ jobs:
           SHARD: ${{ matrix.shard }}
           DURATION: ${{ inputs.duration || '30' }}
           DB_LATENCY_US: ${{ matrix.db_latency_us }}
-        run: python3 k6/run-multicpu.py --variants "$VARIANTS" --duration "$DURATION" --db-latency-us "$DB_LATENCY_US" --prebuilt --repeats 1 --trial-offset "$SHARD" --zrk "$RUNNER_TEMP/zrk"
+        run: |
+          lscpu -e=CPU,CORE,SOCKET,ONLINE | tee topology.txt
+          cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | tee -a topology.txt
+          measure() { python3 k6/run-multicpu.py --variants "$VARIANTS" --duration "$DURATION" --db-latency-us "$DB_LATENCY_US" --prebuilt --repeats 1 --trial-offset "$SHARD" --zrk "$RUNNER_TEMP/zrk"; mv results/multicpu "results/$1"; }
+          siblings() { measure siblings; }
+          split() { APP_CPUSET_2=0,2 DATABASE_CPUSET_2=1,3 measure split; }
+          # Both layouts on this machine, in either order.
+          if [ $((SHARD % 2)) = 0 ]; then siblings; split; else split; siblings; fi
+          mkdir -p results/multicpu && mv results/siblings results/split topology.txt results/multicpu/
       - uses: actions/upload-artifact@v7
         if: always()
         with:

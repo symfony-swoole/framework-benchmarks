@@ -141,8 +141,9 @@ def main():
                     services = {}
                     for variant in variants:
                         db, _ = ci.VARIANTS[variant]
-                        services[variant] = {'cpus': cpus, 'cpuset': '0' if cpus == 1 else '0,1'}
-                        services[db] = {'cpus': DATABASE_CPUS, 'cpuset': DATABASE_CPUSET}
+                        # Experiment: which CPUs the two-vCPU pass uses (APP_CPUSET_2, DATABASE_CPUSET_2).
+                        services[variant] = {'cpus': cpus, 'cpuset': '0' if cpus == 1 else os.environ.get('APP_CPUSET_2', '0,1')}
+                        services[db] = {'cpus': DATABASE_CPUS, 'cpuset': DATABASE_CPUSET if cpus == 1 else os.environ.get('DATABASE_CPUSET_2', DATABASE_CPUSET)}
                     use(0, services)
                     resolved = json.loads(ci.compose('config', '--format', 'json', capture_output=True).stdout)['services']
                     for name, limits in services.items():
