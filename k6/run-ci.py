@@ -92,7 +92,7 @@ def fetch(variant, port, path, method="GET"):
 
 
 def wait_ready(variant, port):
-    deadline = time.monotonic() + 120
+    deadline = time.monotonic() + 300
     error = None
     while time.monotonic() < deadline:
         try:
