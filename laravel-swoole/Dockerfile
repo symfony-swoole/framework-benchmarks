@@ -11,4 +11,4 @@ RUN mv config/octane.php /app/octane-base.php \
     && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 RUN printf 'opcache.enable_cli=1\nopcache.validate_timestamps=0\ndate.timezone=UTC\n' > /usr/local/etc/php/conf.d/benchmark.ini
-CMD ["sh", "-c", "printf 'opcache.jit=%s\nopcache.jit_buffer_size=%s\n' \"${LARAVEL_JIT:-tracing}\" \"${LARAVEL_JIT_BUFFER_SIZE:-64M}\" > /usr/local/etc/php/conf.d/benchmark-jit.ini && php artisan config:cache && php artisan route:cache && php artisan migrate --force && exec php artisan octane:swoole --host=0.0.0.0 --port=${PORT:-8080} --workers=4 --task-workers=0 --max-requests=0"]
+CMD ["sh", "-c", "printf 'opcache.jit=%s\nopcache.jit_buffer_size=%s\n' \"${LARAVEL_JIT:-tracing}\" \"${LARAVEL_JIT_BUFFER_SIZE:-64M}\" > /usr/local/etc/php/conf.d/benchmark-jit.ini && php artisan config:cache && php artisan route:cache && php artisan migrate --force && exec php artisan octane:swoole --host=0.0.0.0 --port=${PORT:-8080} --workers=${OCTANE_WORKERS:-4} --task-workers=0 --max-requests=0"]

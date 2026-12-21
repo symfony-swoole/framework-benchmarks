@@ -154,7 +154,7 @@ services:
       LOG_CHANNEL: stderr
       LOG_LEVEL: warning
       OCTANE_SERVER: frankenphp
-      OCTANE_WORKERS: '4'
+      OCTANE_WORKERS: '${OCTANE_WORKERS:-4}'
       BENCHMARK_CPU_PROFILE: 'false'
       BENCHMARK_PROJECTION: '${BENCHMARK_PROJECTION:-false}'
       LARAVEL_JIT: '${LARAVEL_JIT:-disable}'
@@ -648,7 +648,7 @@ services:
       LOG_CHANNEL: stderr
       LOG_LEVEL: warning
       OCTANE_SERVER: swoole
-      OCTANE_WORKERS: '4'
+      OCTANE_WORKERS: '${OCTANE_WORKERS:-4}'
       BENCHMARK_CPU_PROFILE: 'false'
       BENCHMARK_PROJECTION: 'false'
       LARAVEL_JIT: '${LARAVEL_JIT:-tracing}'

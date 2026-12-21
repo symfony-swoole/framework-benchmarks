@@ -1,0 +1,140 @@
+name: Workers against coroutines
+
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: Comma-separated runners of the sweep (or all)
+        default: all
+        type: string
+      duration:
+        description: Seconds per capacity measurement
+        default: '30'
+        type: string
+      db_latency_us:
+        description: Also measure with every database reply held this many microseconds (0 for no second table)
+        default: '250'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      variants: ${{ steps.select.outputs.variants }}
+      builds: ${{ steps.select.outputs.builds }}
+      latencies: ${{ steps.select.outputs.latencies }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          VARIANTS: ${{ inputs.variants }}
+          DB_LATENCY_US: ${{ inputs.db_latency_us }}
+        run: |
+          if [ "$VARIANTS" = all ]; then
+            VARIANTS=$(python3 -c 'import re, pathlib; print(",".join(re.findall(r"^    .([a-z-]+).: \(", pathlib.Path("k6/run-workers.py").read_text(), re.M)))')
+          fi
+          echo "variants=$VARIANTS" >> "$GITHUB_OUTPUT"
+          echo "builds=$(python3 k6/build-matrix.py "$VARIANTS")" >> "$GITHUB_OUTPUT"
+          python3 -c 'import json, os; d = int(os.environ["DB_LATENCY_US"]); assert 0 <= d <= 5000; print("latencies=" + json.dumps([0, d] if d else [0]))' >> "$GITHUB_OUTPUT"
+  build:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.context }}/${{ matrix.dockerfile }}
+          build-args: ${{ matrix.args }}
+          tags: ${{ matrix.tags }}
+          outputs: type=docker,dest=${{ runner.temp }}/image.tar
+          cache-from: type=gha,scope=benchmark-${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=benchmark-${{ matrix.name }},ignore-error=true
+      - run: gzip -1 "${{ runner.temp }}/image.tar"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: workers-image-${{ matrix.name }}
+          path: ${{ runner.temp }}/image.tar.gz
+          compression-level: 0
+          retention-days: 1
+  benchmark:
+    needs: [select, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [1, 2, 3]
+        db_latency_us: ${{ fromJSON(needs.select.outputs.latencies) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: workers-image-*
+          path: ${{ runner.temp }}/images
+      - name: Load benchmark images
+        env:
+          IMAGES: ${{ runner.temp }}/images
+        run: |
+          mapfile -d "" images < <(find "$IMAGES" -type f -name image.tar.gz -print0)
+          (( ${#images[@]} > 0 ))
+          for image in "${images[@]}"; do
+            docker load --input "$image"
+            rm "$image"
+          done
+      - name: Install pinned zrk
+        run: |
+          curl --fail --location --silent --show-error -o "$RUNNER_TEMP/zrk.tar.gz" https://github.com/zoxy-io/zrk/releases/download/v3.0.5/zrk-3.0.5-x86_64-linux.tar.gz
+          echo "7416bf9260b262ffe748f58201fdb919dee295489945c954898a8ab26ec866d6  $RUNNER_TEMP/zrk.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/zrk.tar.gz" -C "$RUNNER_TEMP" zrk
+      - name: Measure each runner at each worker count
+        env:
+          VARIANTS: ${{ needs.select.outputs.variants }}
+          COMPOSE_PROJECT_NAME: chirper-benchmark
+          TRIAL: ${{ matrix.trial }}
+          DURATION: ${{ inputs.duration }}
+          DB_LATENCY_US: ${{ matrix.db_latency_us }}
+        run: python3 k6/run-workers.py --variants "$VARIANTS" --duration "$DURATION" --db-latency-us "$DB_LATENCY_US" --trial "$TRIAL" --prebuilt --zrk "$RUNNER_TEMP/zrk"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: workers-results-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.trial }}-db-${{ matrix.db_latency_us }}us
+          path: results/workers/
+          retention-days: 90
+  summary:
+    needs: [select, benchmark]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: workers-results-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/workers-results
+      - name: Aggregate
+        run: python3 k6/run-workers.py --summarize-dir "$RUNNER_TEMP/workers-results" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: workers-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/workers/summary.md
