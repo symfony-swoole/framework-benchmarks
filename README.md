@@ -4,7 +4,7 @@ An open, community-driven benchmark project comparing web frameworks, runtimes, 
 
 Explore the results on the [benchmark site](https://symfony-swoole.github.io/framework-benchmarks/):
 
-- [All runners on 1 and 2 CPUs](https://symfony-swoole.github.io/framework-benchmarks/cpu/), as interactive tables
+- [All runners on 1 and 2 CPUs](https://symfony-swoole.github.io/framework-benchmarks/cpu/), as charts and interactive tables
 - [Workers against coroutines](https://symfony-swoole.github.io/framework-benchmarks/coroutines/), as charts and tables
 
 [![Benchmarks](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml/badge.svg)](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml)
@@ -35,7 +35,7 @@ All paired values are **1 vCPU / 2 vCPU**. Ranked by 1 vCPU throughput.
 | Hypervel + Swoole | 356.1 / 389.0 | 141.89 / 202.43 | 148.80 / 210.37 | 2.812 / 4.864 | 93.5 / 94.2 | 4.59 / 4.83 | 2.2 / 2.6 | 24.2 / 25.6 |
 | Yii3 + FrankenPHP | 319.5 / 394.9 | 136.26 / 109.09 | 143.17 / 113.50 | 3.126 / 5.039 | 65.1 / 66.5 | 4.69 / 6.05 | 2.1 / 3.1 | 15.1 / 18.1 |
 | Laravel + Nitromethane (coroutines) | 267.1 / 338.7 | 156.74 / 131.65 | 162.50 / 138.56 | 3.748 / 5.901 | 126.3 / 138.5 | 5.61 / 5.22 | 1.5 / 1.9 | 19.0 / 22.3 |
-| Laravel PHP | 235.7 / 269.9 | 184.00 / 157.89 | 195.39 / 164.67 | 4.239 / 7.384 | 155.2 / 158.7 | 5.81 / 7.45 | 1.2 / 1.6 | 16.3 / 17.8 |
+| Laravel + Octane (FrankenPHP) | 235.7 / 269.9 | 184.00 / 157.89 | 195.39 / 164.67 | 4.239 / 7.384 | 155.2 / 158.7 | 5.81 / 7.45 | 1.2 / 1.6 | 16.3 / 17.8 |
 | FastLara (classic) | 195.1 / 242.6 | 223.04 / 177.47 | 238.02 / 184.38 | 5.105 / 8.187 | 75.3 / 80.2 | 7.44 / 8.88 | 1.3 / 1.6 | 17.3 / 21.0 |
 | Laravel + Octane (Swoole) | 181.9 / 233.6 | 370.56 / 336.51 | 396.16 / 386.69 | 5.496 / 8.527 | 180.8 / 180.9 | 7.37 / 7.55 | 1.3 / 1.7 | 13.7 / 16.7 |
 | Tempest + FrankenPHP | 176.2 / 186.1 | 239.94 / 223.04 | 253.50 / 229.06 | 5.663 / 10.366 | 81.5 / 88.0 | 7.89 / 8.36 | 1.3 / 1.5 | 10.0 / 10.7 |
@@ -68,7 +68,7 @@ All paired values are **1 vCPU / 2 vCPU**. Ranked by 1 vCPU throughput.
 | Symfony PHP (DBAL) | 787.2 / 1120.3 | 57.78 / 39.02 | 62.45 / 41.33 | 1.259 / 1.739 | 94.0 / 80.3 | 2.88 / 3.27 | 4.0 / 6.3 | 34.6 / 49.4 |
 | Laravel + Nitromethane (coroutines, projection) | 728.2 / 1113.4 | 57.74 / 40.37 | 60.59 / 42.67 | 1.369 / 1.793 | 159.2 / 191.1 | 2.96 / 2.95 | 3.7 / 6.0 | 47.5 / 71.8 |
 | FastLara (projection) | 681.6 / 931.3 | 65.89 / 46.77 | 70.69 / 49.84 | 1.455 / 2.081 | 102.7 / 101.7 | 3.36 / 3.49 | 3.6 / 5.5 | 43.1 / 60.7 |
-| Laravel PHP (projection) | 583.6 / 795.6 | 77.47 / 54.13 | 85.09 / 56.85 | 1.703 / 2.460 | 151.4 / 150.4 | 3.55 / 2.91 | 3.1 / 4.2 | 38.2 / 50.8 |
+| Laravel + Octane (FrankenPHP, projection) | 583.6 / 795.6 | 77.47 / 54.13 | 85.09 / 56.85 | 1.703 / 2.460 | 151.4 / 150.4 | 3.55 / 2.91 | 3.1 / 4.2 | 38.2 / 50.8 |
 | Laravel + Octane (Swoole, projection) | 536.0 / 777.8 | 187.58 / 140.22 | 221.89 / 162.11 | 1.851 / 2.481 | 175.0 / 175.3 | 3.12 / 2.85 | 3.0 / 4.5 | 35.0 / 51.5 |
 | Tempest + FrankenPHP | 329.0 / 354.6 | 128.48 / 116.70 | 134.85 / 120.86 | 3.021 / 5.320 | 80.5 / 92.2 | 4.19 / 5.22 | 1.7 / 2.3 | 14.9 / 16.6 |
 
@@ -92,7 +92,7 @@ Every database reply held 250 µs, as a network round trip between servers in on
 | Symfony PHP (objects) | 544.7 / 779.2 | 79.65 / 54.42 | 83.36 / 56.34 | 1.818 / 2.404 | 91.4 / 84.1 | 4.54 / 4.51 | 1.6 / 2.1 | 10.9 / 15.8 |
 | Yii3 + FrankenPHP | 441.6 / 625.3 | 96.99 / 68.32 | 100.83 / 70.56 | 2.209 / 2.985 | 60.1 / 67.0 | 4.77 / 4.58 | 1.8 / 2.1 | 9.6 / 13.1 |
 | Laravel + Nitromethane (coroutines) | 422.2 / 620.5 | 99.04 / 72.29 | 101.28 / 76.13 | 2.371 / 3.223 | 127.0 / 139.9 | 5.73 / 5.63 | 1.6 / 1.9 | 13.4 / 19.8 |
-| Laravel PHP | 337.5 / 473.8 | 126.50 / 88.74 | 131.14 / 91.49 | 2.857 / 3.857 | 146.3 / 161.6 | 6.11 / 6.11 | 1.2 / 1.5 | 10.0 / 13.1 |
+| Laravel + Octane (FrankenPHP) | 337.5 / 473.8 | 126.50 / 88.74 | 131.14 / 91.49 | 2.857 / 3.857 | 146.3 / 161.6 | 6.11 / 6.11 | 1.2 / 1.5 | 10.0 / 13.1 |
 | Laravel + Octane (Swoole) | 289.9 / 375.0 | 303.23 / 262.53 | 362.37 / 290.69 | 3.376 / 4.948 | 180.7 / 180.8 | 7.03 / 6.91 | 1.1 / 1.2 | 8.9 / 10.8 |
 | Tempest + FrankenPHP | 255.3 / 322.6 | 161.60 / 128.35 | 165.82 / 132.29 | 3.702 / 5.014 | 81.1 / 89.6 | 6.34 / 6.25 | 0.9 / 1.0 | 6.2 / 7.6 |
 | FastLara (classic) | 240.6 / 349.9 | 175.94 / 119.52 | 180.67 / 123.04 | 3.782 / 5.114 | 78.0 / 80.5 | 7.85 / 8.06 | 0.8 / 1.1 | 9.0 / 12.5 |
@@ -125,7 +125,7 @@ Every database reply held 250 µs, as a network round trip between servers in on
 | Laravel + Nitromethane (coroutines, projection) | 1040.4 / 1675.6 | 41.01 / 27.46 | 42.32 / 29.08 | 0.961 / 1.192 | 177.2 / 220.9 | 4.45 / 4.41 | 3.9 / 5.1 | 31.7 / 54.0 |
 | Symfony PHP (DBAL) | 990.4 / 1320.2 | 44.02 / 32.36 | 46.45 / 34.93 | 0.933 / 1.213 | 79.5 / 75.7 | 3.36 / 3.68 | 2.7 / 3.5 | 19.2 / 25.7 |
 | FastLara (projection) | 826.0 / 1042.9 | 52.05 / 40.66 | 54.74 / 44.05 | 1.072 / 1.394 | 90.4 / 98.3 | 4.62 / 4.33 | 2.8 / 3.0 | 22.3 / 28.1 |
-| Laravel PHP (projection) | 721.5 / 932.3 | 59.44 / 45.49 | 62.16 / 48.94 | 1.255 / 1.656 | 143.5 / 148.9 | 4.63 / 4.54 | 2.3 / 2.8 | 19.3 / 25.3 |
+| Laravel + Octane (FrankenPHP, projection) | 721.5 / 932.3 | 59.44 / 45.49 | 62.16 / 48.94 | 1.255 / 1.656 | 143.5 / 148.9 | 4.63 / 4.54 | 2.3 / 2.8 | 19.3 / 25.3 |
 | Laravel + Octane (Swoole, projection) | 650.6 / 884.2 | 131.90 / 119.78 | 157.25 / 137.28 | 1.324 / 1.643 | 175.1 / 175.1 | 5.16 / 4.77 | 2.0 / 2.6 | 17.2 / 23.7 |
 | Tempest + FrankenPHP | 425.9 / 510.9 | 97.63 / 82.08 | 100.77 / 86.62 | 2.032 / 2.720 | 75.3 / 95.7 | 4.55 / 4.22 | 1.3 / 1.5 | 8.8 / 10.4 |
 

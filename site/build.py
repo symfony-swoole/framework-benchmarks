@@ -6,9 +6,13 @@ import os
 import pathlib
 import re
 import shutil
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "k6"))
+import charts  # noqa: E402  (k6/charts.py)
 OUTPUT = ROOT / "_site"
 METRICS = [
     ("RPS", 1),
@@ -47,6 +51,27 @@ def framework_cell(value):
     return f'<th scope="row" data-name="{html.escape(label, quote=True)}">{content}</th>'
 
 
+def versioned(path, content):
+    """A chart's address with its content's hash, so that no browser shows a saved copy of an older one."""
+    return f"{path}?v={hashlib.sha256(content).hexdigest()[:10]}"
+
+
+def chart(title, identifier, rows):
+    """The table's throughput, p99 and memory as one chart, written beside the page; its address."""
+    def column(index):
+        return [[float(part) for part in row[index].split("/")] for row in rows]
+
+    names = [re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", row[0]).removesuffix(" ⚠") for row in rows]
+    metrics = [dict(title=name, unit=unit, format=form, one=[v[0] for v in column(index)], two=[v[1] for v in column(index)])
+               for index, name, unit, form in ((1, "Throughput", "requests a second, more is better", ",.0f"),
+                                               (3, "p99 latency", "ms, less is better", ",.0f"),
+                                               (5, "Peak memory", "MiB, less is better", ",.0f"))]
+    svg = charts.ranking(title, "Ranked by 1 vCPU throughput; medians of three runs, 40 connections", names, metrics).encode()
+    (OUTPUT / "cpu/charts").mkdir(parents=True, exist_ok=True)
+    (OUTPUT / "cpu/charts" / f"{identifier}.svg").write_bytes(svg)
+    return versioned(f"charts/{identifier}.svg", svg)
+
+
 def table(title, identifier, rows):
     headers = '<th scope="col" data-type="text">Framework / runtime</th>'
     for index, (label, _) in enumerate(METRICS):
@@ -65,6 +90,7 @@ def table(title, identifier, rows):
     </div>
     <span class="sort-hint" data-sort-hint>Ranked by 1 vCPU throughput</span>
   </div>
+  <img class="chart" src="{chart(title, identifier, rows)}" alt="{html.escape(title)}: throughput, p99 latency and peak memory; the values are in the table below" loading="lazy">
   <div class="table-scroll" role="region" aria-labelledby="{identifier}-title" tabindex="0">
     <table id="{identifier}" data-leaderboard="true">
       <caption class="sr-only">{html.escape(title)} benchmark results</caption>
@@ -158,9 +184,7 @@ def build_coroutines():
             body.append(("</section>" if open_panel else "") + f'<section class="panel"><div class="panel-heading"><h2>{inline(line[5:])}</h2></div>')
             open_panel = True
         elif image:
-            # The address changes with the chart, so that no browser shows a saved copy of an older one.
-            version = hashlib.sha256((source / image[1]).read_bytes()).hexdigest()[:10]
-            body.append(f'<img class="chart" src="{image[1]}?v={version}" alt="" loading="lazy">')
+            body.append(f'<img class="chart" src="{versioned(image[1], (source / image[1]).read_bytes())}" alt="" loading="lazy">')
         elif line.strip():
             body.append(f"<p>{inline(line)}</p>")
     flush()

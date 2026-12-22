@@ -6,6 +6,7 @@ on:
     paths:
       - 'README.md'
       - 'site/**'
+      - 'k6/charts.py'
       - '.github/workflows/pages.yml'
   workflow_run:
     workflows: ["Publish benchmark results", "Workers against coroutines"]

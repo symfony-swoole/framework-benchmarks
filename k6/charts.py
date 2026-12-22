@@ -97,6 +97,42 @@ def figure(title, subtitle, panels, legend, kind):
     return '\n'.join(out) + '\n</svg>\n'
 
 
+def ranking(title, subtitle, names, metrics):
+    """Horizontal bars, a row for each runner and a column for each metric: 1 vCPU above 2 vCPU, each with its value.
+
+    metrics: [{title, unit, one, two, format}], one and two in the order of names.
+    """
+    one, two = '#58a6ff', '#3fb950'
+    row, head, names_width, gap = 38, 104, 318, 26
+    height = head + row * len(names) + 18
+    width = (WIDTH - names_width - 20 - gap * (len(metrics) - 1)) / len(metrics)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" width="{WIDTH}" height="{height}" '
+           f'font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="{html.escape(title)}">',
+           f'<rect width="{WIDTH}" height="{height}" rx="14" fill="{BACKGROUND}"/>',
+           text(20, 28, title, 16, TEXT, weight='600'), text(20, 46, subtitle, 12, MUTED)]
+    for index, (label, color) in enumerate((('1 vCPU', one), ('2 vCPU', two))):
+        out.append(f'<rect x="{20 + index * 84}" y="{head - 28}" width="12" height="12" rx="2" fill="{color}"/>')
+        out.append(text(38 + index * 84, head - 18, label, 12, TEXT))
+    for index, name in enumerate(names):
+        y = head + row * index
+        if index % 2 == 0:
+            out.append(f'<rect x="10" y="{y}" width="{WIDTH - 20}" height="{row}" rx="4" fill="#161b22"/>')
+        out.append(text(20, y + row / 2 + 4, name, 12, TEXT))
+    for number, metric in enumerate(metrics):
+        x = names_width + number * (width + gap)
+        # Room for the value behind the longest bar.
+        scale = (width - 50) / max([*metric['one'], *metric['two'], 1e-9])
+        out.append(text(x, head - 34, metric['title'], 13, TEXT, weight='600'))
+        out.append(text(x, head - 18, metric['unit'], 11, MUTED))
+        for index in range(len(names)):
+            y = head + row * index + 5
+            for offset, values, color in ((0, metric['one'], one), (14, metric['two'], two)):
+                value = values[index]
+                out.append(f'<rect x="{x:.1f}" y="{y + offset}" width="{max(value * scale, 1):.1f}" height="12" rx="2" fill="{color}"/>')
+                out.append(text(x + value * scale + 5, y + offset + 10, format(value, metric['format']), 10.5, TEXT))
+    return '\n'.join(out) + '\n</svg>\n'
+
+
 def styles(rows, with_per_cpu):
     """A color for each runner, in the order they come: the coroutine runner green, 1 worker a CPU dashed."""
     order, styled = [], {}
