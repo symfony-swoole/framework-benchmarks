@@ -13,7 +13,7 @@ on:
         type: string
       machines:
         description: Machines to start; those of another CPU model stop at once
-        default: '24'
+        default: '60'
         type: string
       trials:
         description: How many times each measurement is repeated, each on a machine of its own

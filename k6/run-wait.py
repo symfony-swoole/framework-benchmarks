@@ -97,7 +97,8 @@ def main():
         return
     os.environ.update(SWOOLE_MODE='process', SWOOLE_JIT='tracing', SWOOLE_JIT_BUFFER_SIZE='64M', LARAVEL_JIT='tracing',
                       FRANKENPHP_MAX_REQUESTS='0', SWOOLE_MAX_REQUESTS='0', BENCHMARK_PROJECTION='false', BENCHMARK_PAYLOAD='',
-                      DELAY_US=str(DATABASE_US))
+                      # Two scheduler threads for FrankenPHP: with one it stalls when many workers wait (k6/run-workers.py).
+                      DELAY_US=str(DATABASE_US), FRANKENPHP_GOMAXPROCS='2')
     os.environ.setdefault('COMPOSE_PROJECT_NAME', 'chirper-multicpu')
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / 'environment.txt').write_text(ci.run('lscpu', capture_output=True).stdout + json.dumps(vars(args), default=str) + '\n')

@@ -21,7 +21,7 @@ on:
         type: string
       machines:
         description: Machines to start; those of another CPU model stop at once
-        default: '40'
+        default: '60'
         type: string
   pull_request:
     paths:

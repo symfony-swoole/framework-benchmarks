@@ -140,6 +140,8 @@ Median of three 60-second measurements per CPU profile.
 
 What coroutines are for: requests that wait. The [workflow](.github/workflows/waiting.yml) measures, on the Symfony and Laravel applications with blocking workers and with coroutines, a slow call to another service in every request, one slow service beside visitors who do not need it, a page of five slow queries, and how many database connections a coroutine worker needs.
 
+FrankenPHP runs with two Go scheduler threads per CPU in this benchmark and the next. With Go's default of one it stalls once many workers wait: 16 workers on one CPU served 255 requests a second with it, and 1,621 with two.
+
 <!-- WAITING_RESULTS_START -->
 
 No complete run yet.

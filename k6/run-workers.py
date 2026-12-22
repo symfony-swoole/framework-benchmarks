@@ -154,6 +154,9 @@ def main():
             ci.compose('build', ci.VARIANTS[variants[0]][0] + '-latency')
         try:
             for cpus in (1, 2):
+                # Go runs one scheduler thread a CPU by default, which stalls FrankenPHP once many of its workers wait: with
+                # 16 on one CPU it served 255 requests a second at 16% CPU, and 1,621 with a second thread.
+                os.environ['FRANKENPHP_GOMAXPROCS'] = str(2 * cpus)
                 # What each application's coroutine runner served, for the load experiment's rate.
                 capacity = {}
                 for family, members in FAMILIES.items():
