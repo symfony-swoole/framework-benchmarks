@@ -15,6 +15,14 @@ on:
         description: Comma-separated experiments (workers, latency, load) or all
         default: all
         type: string
+      cpu:
+        description: Measure only on machines whose CPU model has this in its name
+        default: 'Xeon(R) 6975P-C'
+        type: string
+      machines:
+        description: Machines to start; those of another CPU model stop at once
+        default: '40'
+        type: string
       trials:
         description: How many times each measurement is repeated, each on a machine of its own
         default: '3'
@@ -34,7 +42,8 @@ jobs:
     outputs:
       variants: ${{ steps.select.outputs.variants }}
       builds: ${{ steps.select.outputs.builds }}
-      jobs: ${{ steps.select.outputs.jobs }}
+      tasks: ${{ steps.select.outputs.tasks }}
+      machines: ${{ steps.select.outputs.machines }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,21 +53,29 @@ jobs:
           VARIANTS: ${{ inputs.variants }}
           EXPERIMENTS: ${{ inputs.experiments }}
           TRIALS: ${{ inputs.trials }}
+          DURATION: ${{ inputs.duration }}
+          MACHINES: ${{ inputs.machines }}
         run: |
           if [ "$VARIANTS" = all ]; then
             VARIANTS=$(python3 -c 'import re, pathlib; print(",".join(re.findall(r"^    .([a-z-]+).: \(", pathlib.Path("k6/run-workers.py").read_text(), re.M)))')
           fi
           echo "variants=$VARIANTS" >> "$GITHUB_OUTPUT"
+          export VARIANTS
           echo "builds=$(python3 k6/build-matrix.py "$VARIANTS")" >> "$GITHUB_OUTPUT"
-          # One job for each experiment and database round trip (microseconds), three times over.
           python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
           import json, os
-          plan = {"workers": [0, 250], "latency": [0, 250, 1000, 2000, 5000], "load": [1000]}
+          # The database round trips (microseconds) of each experiment, and how many minutes one takes on all runners.
+          # The latency experiment is a curve over its round trips, so one machine measures them all.
+          plan = {"latency": ([[0, 250, 1000, 2000, 5000]], 230), "load": ([[1000]], 150), "workers": ([[0], [250]], 90)}
           chosen = list(plan) if os.environ["EXPERIMENTS"] == "all" else os.environ["EXPERIMENTS"].split(",")
           assert set(chosen) <= set(plan)
           # light: the benchmark's standard workload. heavy: every request also reads half a megabyte.
-          print("jobs=" + json.dumps([{"experiment": e, "db_latency_us": l, "trial": t, "payload": p} for e in chosen for l in plan[e]
-                                      for p in ("light", "heavy") for t in range(1, int(os.environ["TRIALS"]) + 1)]))
+          tasks = [{"id": f"{e}-{p}-{'-'.join(map(str, l))}us-{t}", "minutes": plan[e][1], "results": "results/workers",
+                    "command": ["python3", "k6/run-workers.py", "--payload", p, "--experiment", e, "--variants", os.environ["VARIANTS"],
+                                "--duration", os.environ["DURATION"], "--db-latency-us", ",".join(map(str, l)), "--trial", str(t), "--prebuilt"]}
+                   for t in range(1, int(os.environ["TRIALS"]) + 1) for e in plan if e in chosen for l in plan[e][0] for p in ("light", "heavy")]
+          print("tasks=" + json.dumps(tasks))
+          print("machines=" + json.dumps(list(range(int(os.environ["MACHINES"])))))
           PYTHON
   build:
     needs: select
@@ -89,57 +106,35 @@ jobs:
           path: ${{ runner.temp }}/image.tar.gz
           compression-level: 0
           retention-days: 1
-  benchmark:
+  machine:
     needs: [select, build]
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.select.outputs.jobs) }}
+        number: ${{ fromJSON(needs.select.outputs.machines) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 358
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: ./.github/actions/benchmark-machine
         with:
-          pattern: workers-image-*
-          path: ${{ runner.temp }}/images
-      - name: Load benchmark images
-        env:
-          IMAGES: ${{ runner.temp }}/images
-        run: |
-          mapfile -d "" images < <(find "$IMAGES" -type f -name image.tar.gz -print0)
-          (( ${#images[@]} > 0 ))
-          for image in "${images[@]}"; do
-            docker load --input "$image"
-            rm "$image"
-          done
-      - name: Install pinned zrk
-        run: |
-          curl --fail --location --silent --show-error -o "$RUNNER_TEMP/zrk.tar.gz" https://github.com/zoxy-io/zrk/releases/download/v3.0.5/zrk-3.0.5-x86_64-linux.tar.gz
-          echo "7416bf9260b262ffe748f58201fdb919dee295489945c954898a8ab26ec866d6  $RUNNER_TEMP/zrk.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/zrk.tar.gz" -C "$RUNNER_TEMP" zrk
-      - name: Measure each runner at each worker count
-        env:
-          VARIANTS: ${{ needs.select.outputs.variants }}
-          COMPOSE_PROJECT_NAME: chirper-benchmark
-          TRIAL: ${{ matrix.trial }}
-          DURATION: ${{ inputs.duration }}
-          DB_LATENCY_US: ${{ matrix.db_latency_us }}
-          EXPERIMENT: ${{ matrix.experiment }}
-          PAYLOAD: ${{ matrix.payload }}
-        run: python3 k6/run-workers.py --payload "$PAYLOAD" --experiment "$EXPERIMENT" --variants "$VARIANTS" --duration "$DURATION" --db-latency-us "$DB_LATENCY_US" --trial "$TRIAL" --prebuilt --zrk "$RUNNER_TEMP/zrk"
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: workers-results-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.experiment }}-${{ matrix.payload }}-${{ matrix.trial }}-db-${{ matrix.db_latency_us }}us
-          path: results/workers/
-          retention-days: 90
+          cpu: ${{ inputs.cpu }}
+          tasks: ${{ needs.select.outputs.tasks }}
+          images: workers-image-*
+          results: workers-results-${{ github.run_id }}
+          machine: ${{ matrix.number }}
+          static: ''
+          token: ${{ github.token }}
   summary:
-    needs: [select, benchmark]
-    if: always()
+    needs: [select, machine]
+    if: always() && needs.select.result == 'success'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -148,6 +143,11 @@ jobs:
         with:
           pattern: workers-results-${{ github.run_id }}-*
           path: ${{ runner.temp }}/workers-results
+      - name: Every task has results
+        env:
+          TASKS: ${{ needs.select.outputs.tasks }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 k6/pool.py verify "$RUNNER_TEMP/workers-results"
       - name: Aggregate
         run: python3 k6/run-workers.py --summarize-dir "$RUNNER_TEMP/workers-results" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
@@ -159,8 +159,8 @@ jobs:
             results/workers/charts/
   # The tables go into the README and the charts' data into site/, from a complete run of every experiment on main.
   publish:
-    needs: [benchmark, summary]
-    if: github.ref == 'refs/heads/main' && needs.benchmark.result == 'success' && inputs.experiments == 'all' && inputs.variants == 'all' && inputs.trials == '3'
+    needs: [summary]
+    if: always() && github.ref == 'refs/heads/main' && needs.summary.result == 'success' && inputs.experiments == 'all' && inputs.variants == 'all' && inputs.trials == '3'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

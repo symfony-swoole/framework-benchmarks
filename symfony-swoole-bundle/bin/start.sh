@@ -13,5 +13,10 @@ if [ -z "${SWOOLE_WORKERS:-}" ]; then
     export SWOOLE_WORKERS
 fi
 php bin/seed.php
+# Limits other than the image's: they are part of the compiled container (config/packages/coroutines.php).
+if [ -n "${SWOOLE_BUNDLE_CONCURRENCY:-}${SWOOLE_BUNDLE_CONNECTIONS:-}" ]; then
+    rm -rf var/cache
+    APP_ENV=prod APP_DEBUG=0 php bin/console cache:warmup
+fi
 exec php -d opcache.jit="${SWOOLE_JIT:-disable}" -d opcache.jit_buffer_size="${SWOOLE_JIT_BUFFER_SIZE:-0}" \
     bin/console swoole:server:run --env=prod --no-debug

@@ -101,6 +101,16 @@ def page_path(payload, key, variant, page):
     return path
 
 
+def machine(directory):
+    """The CPU model the results in a directory were measured on, in a sentence."""
+    models = set()
+    for path in directory.rglob('environment.txt'):
+        # A try that failed left its environment beside the ones that count.
+        if (path.parent / 'trials.json').exists() or any(path.parent.rglob('trials.json')):
+            models |= {line.split(':', 1)[1].strip() for line in path.read_text().splitlines() if line.startswith('Model name:')}
+    return f"All of it measured on one CPU type: {models.pop()}." if len(models) == 1 else f"Measured on several CPU types: {', '.join(sorted(models))}."
+
+
 def latencies(value):
     """One or more comma-separated round trips in microseconds."""
     values = [int(part) for part in value.split(',')]
@@ -127,7 +137,7 @@ def main():
         parser.error('Select unique benchmark variants')
     if args.summarize_dir:
         rows = [row for path in args.summarize_dir.rglob('trials.json') for row in json.loads(path.read_text())]
-        write_report(rows, variants, args.repeats)
+        write_report(rows, variants, args.repeats, machine(args.summarize_dir))
         return
     if not {0, 1, 2, 3} <= os.sched_getaffinity(0):
         parser.error('Need CPU IDs 0–3 available')
@@ -214,7 +224,7 @@ def main():
     write_report(rows, variants, args.repeats)
 
 
-def write_report(rows, variants, repeats):
+def write_report(rows, variants, repeats, measured_on=''):
     def trials(variant, cpus, phase, latency):
         selected = [r for r in rows if r['variant'] == variant and r['app_cpus'] == cpus and r['phase'] == phase
                     and r.get('db_latency_us', 0) == latency]
@@ -229,7 +239,7 @@ def write_report(rows, variants, repeats):
     def pair(variant, phase, metric, precision, latency):
         return ' / '.join(f'{median(variant, cpus, phase, metric, latency):.{precision}f}' for cpus in (1, 2))
 
-    lines = ['All paired values are **1 vCPU / 2 vCPU**. Ranked by 1 vCPU throughput.', '']
+    lines = [f'All paired values are **1 vCPU / 2 vCPU**. Ranked by 1 vCPU throughput. {measured_on}'.strip(), '']
     # Without database latency first, as before; then each latency's own tables.
     for latency in sorted({r.get('db_latency_us', 0) for r in rows}):
         if latency:

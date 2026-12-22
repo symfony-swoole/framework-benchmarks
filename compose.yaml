@@ -2,7 +2,7 @@ name: chirper-benchmark
 x-database: &database
   image: mysql:8.4
   # A like is committed without waiting for the disk, so that the runners are measured and not the host's storage.
-  command: --innodb-flush-log-at-trx-commit=2 --sync-binlog=0
+  command: --innodb-flush-log-at-trx-commit=2 --sync-binlog=0 --max-connections=600
   cpus: 1
   mem_limit: 4g
   environment:
@@ -116,6 +116,7 @@ services:
       DATABASE_URL: mysql://benchmark:benchmark@symfony-db:3306/benchmark
       BENCHMARK_HYDRATION: '${BENCHMARK_HYDRATION:-scalar}'
       FRANKENPHP_WORKERS: '${FRANKENPHP_WORKERS:-4}'
+      GOMAXPROCS: '${FRANKENPHP_GOMAXPROCS:-}'
       FRANKENPHP_MAX_REQUESTS: '${FRANKENPHP_MAX_REQUESTS:-0}'
       FRANKENPHP_JIT: '${FRANKENPHP_JIT:-tracing}'
       FRANKENPHP_JIT_BUFFER_SIZE: '${FRANKENPHP_JIT_BUFFER_SIZE:-64M}'
@@ -157,6 +158,7 @@ services:
       LOG_CHANNEL: stderr
       LOG_LEVEL: warning
       OCTANE_SERVER: frankenphp
+      GOMAXPROCS: '${FRANKENPHP_GOMAXPROCS:-}'
       OCTANE_WORKERS: '${OCTANE_WORKERS:-4}'
       BENCHMARK_CPU_PROFILE: 'false'
       BENCHMARK_PROJECTION: '${BENCHMARK_PROJECTION:-false}'
@@ -348,6 +350,7 @@ services:
       DATABASE_URL: mysql://benchmark:benchmark@symfony-db:3306/benchmark
       BENCHMARK_HYDRATION: object
       FRANKENPHP_WORKERS: '${FRANKENPHP_WORKERS:-4}'
+      GOMAXPROCS: '${FRANKENPHP_GOMAXPROCS:-}'
       FRANKENPHP_MAX_REQUESTS: '${FRANKENPHP_MAX_REQUESTS:-0}'
       FRANKENPHP_JIT: '${FRANKENPHP_JIT:-tracing}'
       FRANKENPHP_JIT_BUFFER_SIZE: '${FRANKENPHP_JIT_BUFFER_SIZE:-64M}'
@@ -491,6 +494,9 @@ services:
       DATABASE_URL: mysql://benchmark:benchmark@symfony-db:3306/benchmark
       # Empty: one worker per CPU the container may use (bin/start.sh).
       SWOOLE_WORKERS: '${SWOOLE_BUNDLE_WORKERS:-}'
+      # Requests a worker serves at once, and the database connections they share. Empty: 50 of each.
+      SWOOLE_BUNDLE_CONCURRENCY: '${SWOOLE_BUNDLE_CONCURRENCY:-}'
+      SWOOLE_BUNDLE_CONNECTIONS: '${SWOOLE_BUNDLE_CONNECTIONS:-}'
       SWOOLE_REACTORS: '1'
       SWOOLE_MAX_REQUESTS: '0'
       SWOOLE_JIT: '${SWOOLE_JIT:-tracing}'
@@ -552,6 +558,7 @@ services:
       DATABASE_URL: mysql://benchmark:benchmark@symfony-db:3306/benchmark
       BENCHMARK_HYDRATION: raw
       FRANKENPHP_WORKERS: '${FRANKENPHP_WORKERS:-4}'
+      GOMAXPROCS: '${FRANKENPHP_GOMAXPROCS:-}'
       FRANKENPHP_MAX_REQUESTS: '${FRANKENPHP_MAX_REQUESTS:-0}'
       FRANKENPHP_JIT: '${FRANKENPHP_JIT:-tracing}'
       FRANKENPHP_JIT_BUFFER_SIZE: '${FRANKENPHP_JIT_BUFFER_SIZE:-64M}'
@@ -696,8 +703,8 @@ services:
       NITRO_MODE: process
       # Empty: one worker per CPU the container may use (start.sh).
       NITRO_WORKERS: '${NITRO_WORKERS:-}'
-      NITRO_POOL_SIZE: '50'
-      NITRO_MAX_CONCURRENT_REQUESTS: '50'
+      NITRO_POOL_SIZE: '${NITRO_POOL_SIZE:-50}'
+      NITRO_MAX_CONCURRENT_REQUESTS: '${NITRO_MAX_CONCURRENT_REQUESTS:-50}'
       BENCHMARK_CPU_PROFILE: 'false'
       BENCHMARK_PROJECTION: 'false'
       LARAVEL_JIT: '${LARAVEL_JIT:-tracing}'
@@ -712,6 +719,10 @@ services:
       APP_URL: http://laravel-nitromethane-projection:8080
       BENCHMARK_PROJECTION: 'true'
     ports: ['127.0.0.1:28420:8080']
+  # The service the applications wait for in k6/run-wait.py.
+  slow-api:
+    build: ./slow-api
+    mem_limit: 512m
   k6:
     image: grafana/k6:2.3.0
     profiles: [tools]

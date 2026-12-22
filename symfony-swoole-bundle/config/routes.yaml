@@ -1,3 +1,6 @@
 controllers:
     resource: ../src/ChirpController.php
     type: attribute
+waiting:
+    resource: ../src/WaitController.php
+    type: attribute

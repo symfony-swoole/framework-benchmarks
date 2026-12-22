@@ -15,10 +15,14 @@ on:
         description: Also measure with every database reply held this many microseconds, as a round trip in a data center (0 for no second table)
         default: '250'
         type: string
-      same_runner:
-        description: Measure both latencies back to back on each runner, for a fair comparison between the tables (twice as long)
-        default: false
-        type: boolean
+      cpu:
+        description: Measure only on machines whose CPU model has this in its name
+        default: 'Xeon(R) 6975P-C'
+        type: string
+      machines:
+        description: Machines to start; those of another CPU model stop at once
+        default: '40'
+        type: string
   pull_request:
     paths:
       - '.github/workflows/multicpu.yml'
@@ -38,7 +42,8 @@ jobs:
     outputs:
       variants: ${{ steps.select.outputs.variants }}
       builds: ${{ steps.select.outputs.builds }}
-      latencies: ${{ steps.select.outputs.latencies }}
+      tasks: ${{ steps.select.outputs.tasks }}
+      machines: ${{ steps.select.outputs.machines }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,11 +52,23 @@ jobs:
         env:
           VARIANTS: ${{ inputs.variants || 'symfony,symfony-dbal,webman-swoole,rust' }}
           DB_LATENCY_US: ${{ inputs.db_latency_us || '250' }}
-          SAME_RUNNER: ${{ inputs.same_runner || false }}
+          DURATION: ${{ inputs.duration || '30' }}
+          MACHINES: ${{ inputs.machines }}
         run: |
           echo "variants=$VARIANTS" >> "$GITHUB_OUTPUT"
           echo "builds=$(python3 k6/build-matrix.py "$VARIANTS")" >> "$GITHUB_OUTPUT"
-          python3 -c 'import json, os; d = int(os.environ["DB_LATENCY_US"]); assert 0 <= d <= 5000; together = os.environ["SAME_RUNNER"] == "true"; print("latencies=" + json.dumps([f"0,{d}"] if d and together else [0, d] if d else [0]))' >> "$GITHUB_OUTPUT"
+          python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import json, os
+          delay = int(os.environ["DB_LATENCY_US"])
+          assert 0 <= delay <= 5000
+          tasks = [{"id": f"trial-{trial + 1}-db-{latency}us", "minutes": 235, "results": "results/multicpu",
+                    "command": ["python3", "k6/run-multicpu.py", "--variants", os.environ["VARIANTS"], "--duration", os.environ["DURATION"],
+                                "--db-latency-us", str(latency), "--prebuilt", "--repeats", "1", "--trial-offset", str(trial)]}
+                   for trial in range(3) for latency in ([0, delay] if delay else [0])]
+          print("tasks=" + json.dumps(tasks))
+          # A pull request's token cannot write claims: each of its machines does one task, whatever its CPU.
+          print("machines=" + json.dumps(list(range(int(os.environ["MACHINES"] or len(tasks))))))
+          PYTHON
   build:
     needs: select
     runs-on: ubuntu-24.04
@@ -81,65 +98,49 @@ jobs:
           path: ${{ runner.temp }}/image.tar.gz
           compression-level: 0
           retention-days: 1
-  benchmark:
+  machine:
     needs: [select, build]
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2]
-        # Every shard as it is and again behind the database latency, each on a runner of its own.
-        db_latency_us: ${{ fromJSON(needs.select.outputs.latencies) }}
+        number: ${{ fromJSON(needs.select.outputs.machines) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.same_runner && 355 || 300 }}
+    timeout-minutes: 358
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: ./.github/actions/benchmark-machine
         with:
-          pattern: multicpu-image-*
-          path: ${{ runner.temp }}/multicpu-images
-      - name: Load benchmark images
-        env:
-          IMAGES: ${{ runner.temp }}/multicpu-images
-        run: |
-          mapfile -d "" images < <(find "$IMAGES" -type f -name image.tar.gz -print0)
-          (( ${#images[@]} > 0 ))
-          for image in "${images[@]}"; do
-            docker load --input "$image"
-            rm "$image"
-          done
-      - name: Install pinned zrk
-        run: |
-          curl --fail --location --silent --show-error -o "$RUNNER_TEMP/zrk.tar.gz" https://github.com/zoxy-io/zrk/releases/download/v3.0.5/zrk-3.0.5-x86_64-linux.tar.gz
-          echo "7416bf9260b262ffe748f58201fdb919dee295489945c954898a8ab26ec866d6  $RUNNER_TEMP/zrk.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/zrk.tar.gz" -C "$RUNNER_TEMP" zrk
-          "$RUNNER_TEMP/zrk" --version
-      - name: Measure 1 and 2 application CPUs
-        env:
-          VARIANTS: ${{ needs.select.outputs.variants }}
-          COMPOSE_PROJECT_NAME: chirper-benchmark
-          SHARD: ${{ matrix.shard }}
-          DURATION: ${{ inputs.duration || '30' }}
-          DB_LATENCY_US: ${{ matrix.db_latency_us }}
-        run: python3 k6/run-multicpu.py --variants "$VARIANTS" --duration "$DURATION" --db-latency-us "$DB_LATENCY_US" --prebuilt --repeats 1 --trial-offset "$SHARD" --zrk "$RUNNER_TEMP/zrk"
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: multicpu-results-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}-db-${{ matrix.db_latency_us }}us
-          path: results/multicpu/
-          retention-days: 90
+          cpu: ${{ inputs.cpu }}
+          tasks: ${{ needs.select.outputs.tasks }}
+          images: multicpu-image-*
+          results: multicpu-results-${{ github.run_id }}
+          machine: ${{ matrix.number }}
+          static: ${{ github.event_name == 'pull_request' && matrix.number || '' }}
+          token: ${{ github.token }}
   summary:
-    needs: [select, benchmark]
+    needs: [select, machine]
+    if: always() && needs.select.result == 'success'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          pattern: multicpu-results-${{ github.run_id }}-${{ github.run_attempt }}-*
+          pattern: multicpu-results-${{ github.run_id }}-*
           path: ${{ runner.temp }}/multicpu-results
+      - name: Every task has results
+        env:
+          TASKS: ${{ needs.select.outputs.tasks }}
+          POOL_STATIC: ${{ github.event_name == 'pull_request' && '0' || '' }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 k6/pool.py verify "$RUNNER_TEMP/multicpu-results"
       - name: Aggregate paired rankings
         env:
           VARIANTS: ${{ needs.select.outputs.variants }}

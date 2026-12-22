@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "k6"))
 import charts  # noqa: E402  (k6/charts.py)
 OUTPUT = ROOT / "_site"
+PAGES = {"waiting": "When your app has to wait", "coroutines": "Workers against coroutines"}
 METRICS = [
     ("RPS", 1),
     ("p50 (ms)", 2),
@@ -130,19 +131,22 @@ def build():
     if not tables or len({re.search(r'<table id="([^"]+)"', one)[1] for one in tables}) != len(tables):
         raise ValueError("Expected one table for each category and latency")
 
-    # The front page links to the two sets of results: these tables (cpu/) and the coroutine benchmarks (coroutines/).
-    coroutines = SITE / "coroutines/summary.md"
-    coroutine_run = re.search(r"/actions/runs/(\d+)", coroutines.read_text())[1] if coroutines.exists() else ""
+    # The front page links to the sets of results: these tables (cpu/), and the reports there are of PAGES.
+    runs = {page: re.search(r"/actions/runs/(\d+)", (SITE / page / "summary.md").read_text())[1]
+            for page in PAGES if (SITE / page / "summary.md").exists()}
     # A fork's site is its own: its results, its repository and its address (GITHUB_REPOSITORY in a workflow).
     owner, _, name = os.environ.get("GITHUB_REPOSITORY", "ihxnnxs/framework-benchmarks").partition("/")
     for source, target in (("index.html", OUTPUT / "index.html"), ("cpu.html", OUTPUT / "cpu/index.html")):
         page = (SITE / source).read_text()
         page = page.replace("https://github.com/ihxnnxs/framework-benchmarks", f"https://github.com/{owner}/{name}")
         page = page.replace("https://ihxnnxs.github.io/framework-benchmarks", f"https://{owner.lower()}.github.io/{name}")
-        if not coroutine_run:
-            page = re.sub(r"<!-- COROUTINES -->.*?<!-- /COROUTINES -->", "", page, flags=re.S)
+        for name_, _ in PAGES.items():
+            mark = name_.upper()
+            if name_ not in runs:
+                page = re.sub(f"<!-- {mark} -->.*?<!-- /{mark} -->", "", page, flags=re.S)
+            page = page.replace("{{" + mark + "_RUN}}", runs.get(name_, ""))
         page = page.replace("{{TABLES}}", "\n".join(tables)).replace("{{COUNT}}", str(count))
-        page = page.replace("{{RUN}}", run).replace("{{COROUTINE_RUN}}", coroutine_run)
+        page = page.replace("{{RUN}}", run)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page)
     for asset in ("style.css", "app.js", "social-preview.png"):
@@ -158,14 +162,17 @@ def inline(text):
     return re.sub(r"\[([^]]+)\]\((https://[^)]+)\)", r'<a href="\2">\1</a>', text)
 
 
-def build_coroutines():
-    """site/coroutines (written by k6/publish-workers.py) as one page: its text, tables and charts."""
-    source = SITE / "coroutines"
+def build_report(page_name):
+    """site/<page> (written by k6/publish-workers.py) as one page: its text, tables and charts."""
+    source = SITE / page_name
     if not (source / "summary.md").exists():
         return False
-    body, table, open_panel = [], [], False
+    body, table, bullets, open_panel = [], [], [], False
 
     def flush():
+        if bullets:
+            body.append("<ul>" + "".join(f"<li>{inline(item)}</li>" for item in bullets) + "</ul>")
+            bullets.clear()
         if table:
             head, *rows = [[cell.strip() for cell in line.strip("|").split("|")] for line in table if not set(line) <= set("|-: ")]
             cells = lambda row, tag: "".join(f"<{tag}>{inline(cell)}</{tag}>" for cell in row)
@@ -176,6 +183,9 @@ def build_coroutines():
     for line in (source / "summary.md").read_text().splitlines():
         if line.startswith("|"):
             table.append(line)
+            continue
+        if line.startswith("- "):
+            bullets.append(line[2:])
             continue
         flush()
         image = re.fullmatch(r"!\[\]\((charts/[a-z0-9.-]+\.svg)\)", line)
@@ -193,12 +203,14 @@ def build_coroutines():
     if open_panel:
         body.append("</section>")
     owner, _, name = os.environ.get("GITHUB_REPOSITORY", "ihxnnxs/framework-benchmarks").partition("/")
+    links = "\n      ".join(f'<a href="../{name_}/"{" aria-current=" + chr(34) + "page" + chr(34) if name_ == page_name else ""}>{title}</a>'
+                          for name_, title in PAGES.items() if (SITE / name_ / "summary.md").exists())
     page = f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workers against coroutines · Framework Benchmarks</title>
+  <title>{PAGES[page_name]} · Framework Benchmarks</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -206,19 +218,19 @@ def build_coroutines():
     <a class="wordmark" href="../">Framework Benchmarks</a>
     <nav aria-label="Resources">
       <a href="../cpu/">All runners</a>
-      <a href="./" aria-current="page">Workers against coroutines</a>
+      {links}
       <a class="github-link" href="https://github.com/{owner}/{name}">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main class="article">
-    <div class="intro"><h1>Workers against coroutines<span>.</span></h1></div>
+    <div class="intro"><h1>{PAGES[page_name]}<span>.</span></h1></div>
     {chr(10).join(body)}
   </main>
   <footer><a href="https://github.com/{owner}/{name}">Open source. Reproducible benchmarks.</a></footer>
 </body>
 </html>
 '''
-    target = OUTPUT / "coroutines"
+    target = OUTPUT / page_name
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(source / "charts", target / "charts")
     (target / "index.html").write_text(page)
@@ -227,4 +239,5 @@ def build_coroutines():
 
 if __name__ == "__main__":
     build()
-    build_coroutines()
+    for page_name in PAGES:
+        build_report(page_name)

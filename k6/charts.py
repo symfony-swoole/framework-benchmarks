@@ -153,6 +153,69 @@ def styles(rows, with_per_cpu):
     return styled
 
 
+def waiting(rows, families):
+    """{file name: svg} for the benchmarks of requests that wait (k6/run-wait.py)."""
+    files = {}
+    # The coroutine runner green; a blocking runner has a color, brighter with more workers.
+    shades = (('#1f5fae', '#58a6ff', '#b6d8ff'), ('#a8551a', '#ffa657', '#ffd9b3'))
+
+    def chosen(experiment, family):
+        return [row for row in rows if row['experiment'] == experiment and row['family'] == family]
+
+    def series_of(selected):
+        """{(variant, workers): (label, color)} in the rows' order."""
+        blocking = list(dict.fromkeys(row['variant'] for row in selected if row['kind'] == 'blocking'))
+        counts = sorted({row['workers'] for row in selected if row['kind'] == 'blocking'})
+        return {(row['variant'], row['workers']): (
+            row['label'] + (f', {row["workers"]} workers' if row['kind'] == 'blocking' else ', 1 worker'),
+            COLORS['coroutines'] if row['kind'] == 'coroutines' else
+            shades[blocking.index(row['variant'])][counts.index(row['workers']) if len(counts) > 1 else 1]) for row in selected}
+
+    def draw(selected, key, values, value_labels, axis, metrics, columns, title, subtitle, kind, kept=lambda row: True):
+        styled = series_of(selected)
+        found = {(row['variant'], row['workers'], row[key]): row for row in selected}
+        panels = [dict(title=what, unit=unit, axis=axis, labels=value_labels, series=[
+            dict(color=color, values=[found.get((*who, value), {}).get(metric) for value in values],
+                 kept=[(*who, value) in found and kept(found[(*who, value)]) for value in values])
+            for who, (_, color) in styled.items()]) for metric, unit, what in metrics]
+        grid = [panels[start:start + columns] for start in range(0, len(panels), columns)]
+        return figure(title, subtitle, grid, [(label, color, False) for label, color in styled.values()], kind)
+
+    for family, title in families.items():
+        selected = chosen('external', family)
+        if selected:
+            waits = sorted({row['wait_ms'] for row in selected})
+            files[f'{family}-external.svg'] = draw(
+                selected, 'wait_ms', waits, [f'{wait / 1000:g} s' for wait in waits], 'how long the other service takes',
+                (('rps', 'req/s', 'Requests served'), ('failed_percent', '%', 'Requests given up after 10 s'),
+                 ('p50_ms', 'ms', 'p50 latency'), ('peak_app_memory_mib', 'MiB', 'Peak memory')), 2,
+                f'{title}: every request waits for another service', '400 users, 1 vCPU', 'line')
+        selected = chosen('isolation', family)
+        if selected:
+            files[f'{family}-isolation.svg'] = draw(
+                selected, 'state', ('fast', 'slow'), ('service answers in 20 ms', 'service takes 3 s'), '',
+                (('p50_ms', 'ms', 'p50 latency of the others'), ('p99_ms', 'ms', 'p99 latency of the others'),
+                 ('rps', 'req/s', 'Visitors served'), ('peak_app_memory_mib', 'MiB', 'Peak memory')), 2,
+                f'{title}: one service slows down, and the visitors who do not use it',
+                f'{selected[0]["rate"]} visitors a second, 1 vCPU. Dashed: some were not served, or gave up.', 'bar',
+                lambda row: row['failed_percent'] < 1 and row['rps'] >= 0.98 * row['rate'])
+        selected = chosen('report', family)
+        if selected:
+            users = sorted({row['users'] for row in selected})
+            files[f'{family}-report.svg'] = draw(
+                selected, 'users', users, [f'{count} user{"s" if count > 1 else ""}' for count in users], '',
+                (('p50_ms', 'ms', 'Time for the page (p50)'), ('rps', 'pages/s', 'Pages served')), 2,
+                f'{title}: a page of five 100 ms queries', '1 vCPU', 'bar')
+        selected = chosen('pool', family)
+        if selected:
+            pools = sorted({row['pool'] for row in selected})
+            files[f'{family}-pool.svg'] = draw(
+                selected, 'pool', pools, [str(pool) for pool in pools], 'database connections allowed',
+                (('rps', 'req/s', 'Throughput'), ('p50_ms', 'ms', 'p50 latency'), ('p99_ms', 'ms', 'p99 latency')), 3,
+                f'{title}: a coroutine worker with few database connections', '40 users, 1 vCPU, database 1 ms away', 'line')
+    return files
+
+
 METRICS = (('rps', 'req/s', 'Throughput'), ('p50', 'ms', 'p50 latency'), ('p99', 'ms', 'p99 latency'), ('ram', 'MiB', 'Peak memory'))
 
 

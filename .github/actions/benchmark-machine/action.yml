@@ -1,0 +1,74 @@
+name: Benchmark machine
+description: Take a run's measurements, on a machine of the CPU type they are all to be made on (k6/pool.py)
+inputs:
+  cpu:
+    description: Part of the CPU's model name; empty for any
+    required: true
+  tasks:
+    description: JSON list of the run's tasks
+    required: true
+  images:
+    description: Name pattern of the artifacts with the images
+    required: true
+  results:
+    description: Name of the artifact for the results, without the machine's number
+    required: true
+  machine:
+    description: This machine's number
+    required: true
+  static:
+    description: Do the task of this number and claim none
+    default: ''
+  token:
+    description: A token that may write contents, for the claims
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: machine
+      shell: bash
+      env:
+        CPU: ${{ inputs.cpu }}
+        TASKS: ${{ inputs.tasks }}
+        POOL_STATIC: ${{ inputs.static }}
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        model=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | xargs)
+        left=0
+        if [[ "$model" == *"$CPU"* ]]; then left=$(python3 k6/pool.py left); fi
+        echo "$model: $left tasks to take"
+        echo "::notice title=CPU::$model, $left tasks"
+        echo "model=$model" >> "$GITHUB_OUTPUT"
+        echo "work=$([ "$left" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+    - if: steps.machine.outputs.work == 'true'
+      uses: actions/download-artifact@v7
+      with:
+        pattern: ${{ inputs.images }}
+        path: ${{ runner.temp }}/images
+    - name: Load the images, and the pinned load generator
+      if: steps.machine.outputs.work == 'true'
+      shell: bash
+      run: |
+        mapfile -d "" images < <(find "$RUNNER_TEMP/images" -type f -name image.tar.gz -print0)
+        (( ${#images[@]} > 0 ))
+        for image in "${images[@]}"; do docker load --input "$image"; rm "$image"; done
+        curl --fail --location --silent --show-error -o "$RUNNER_TEMP/zrk.tar.gz" https://github.com/zoxy-io/zrk/releases/download/v3.0.5/zrk-3.0.5-x86_64-linux.tar.gz
+        echo "7416bf9260b262ffe748f58201fdb919dee295489945c954898a8ab26ec866d6  $RUNNER_TEMP/zrk.tar.gz" | sha256sum --check
+        sudo tar -xzf "$RUNNER_TEMP/zrk.tar.gz" -C /usr/local/bin zrk
+        zrk --version
+    - name: Measure
+      if: steps.machine.outputs.work == 'true'
+      shell: bash
+      env:
+        TASKS: ${{ inputs.tasks }}
+        POOL_STATIC: ${{ inputs.static }}
+        GH_TOKEN: ${{ inputs.token }}
+        COMPOSE_PROJECT_NAME: chirper-benchmark
+      run: python3 k6/pool.py work "$RUNNER_TEMP/results"
+    - if: always() && steps.machine.outputs.work == 'true'
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.results }}-${{ github.run_attempt }}-machine-${{ inputs.machine }}
+        path: ${{ runner.temp }}/results
+        if-no-files-found: ignore
+        retention-days: 90

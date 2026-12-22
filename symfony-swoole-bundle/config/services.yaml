@@ -1,10 +1,13 @@
 parameters:
     env(BENCHMARK_HYDRATION): scalar
+    slow_api_url: http://slow-api:8080
 
 services:
     _defaults:
         autowire: true
         autoconfigure: true
     App\ChirpController:
+        tags: ['controller.service_arguments']
+    App\WaitController:
         tags: ['controller.service_arguments']
     App\EventListener\VaryOnEncoding: ~

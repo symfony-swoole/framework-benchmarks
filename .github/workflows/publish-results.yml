@@ -29,7 +29,7 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v7
         with:
-          pattern: multicpu-*-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}*
+          pattern: multicpu-*-${{ github.event.workflow_run.id }}-*
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/benchmark-results

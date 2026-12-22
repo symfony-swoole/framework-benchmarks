@@ -127,3 +127,5 @@ nav a[aria-current] { color: #ededed; }
 .card p { color: var(--text); line-height: 1.55; font-size: .95rem; margin: 0; max-width: 62ch; }
 .card-meta { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .card-action { margin-top: auto; padding-top: 6px; font-size: .95rem; font-weight: 600; }
+.article ul { color: var(--text); max-width: 78ch; line-height: 1.6; font-size: .95rem; padding-left: 1.2em; }
+.article li { margin-bottom: 8px; }

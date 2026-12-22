@@ -72,10 +72,11 @@ def publish(directory, run_id, repository):
 
     # The trusted main-branch workflow generates this summary from the three
     # shards. Identify its artifact explicitly, rather than per-shard summaries.
-    summaries = list(directory.glob("multicpu-summary-*/summary.md"))
-    if len(summaries) != 1:
-        raise ValueError("Expected one aggregate multi-CPU summary")
-    summary = summaries[0].read_text().strip()
+    # A run done again for missing tasks has one of each attempt: the last has them all.
+    summaries = sorted(directory.glob("multicpu-summary-*/summary.md"), key=lambda path: int(path.parent.name.rpartition("-")[2]))
+    if not summaries:
+        raise ValueError("Expected an aggregate multi-CPU summary")
+    summary = summaries[-1].read_text().strip()
     if not summary.startswith("All paired values are **1 vCPU / 2 vCPU**."):
         raise ValueError("Unexpected multi-CPU summary format")
 

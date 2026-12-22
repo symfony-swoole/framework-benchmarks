@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ChirpController;
 use App\Http\Controllers\ProjectionChirpController;
+use App\Http\Controllers\WaitController;
 use Illuminate\Support\Facades\Route;
 
 $controller = env('BENCHMARK_PROJECTION', false) ? ProjectionChirpController::class : ChirpController::class;
@@ -9,3 +10,5 @@ $controller = env('BENCHMARK_PROJECTION', false) ? ProjectionChirpController::cl
 Route::get('/chirps', [$controller, 'index']);
 Route::get('/chirps/{chirp}', [$controller, 'show'])->whereNumber('chirp');
 Route::post('/chirps/{chirp}/likes', [$controller, 'like'])->whereNumber('chirp');
+Route::get('/chirps/{chirp}/external', [WaitController::class, 'external'])->whereNumber('chirp');
+Route::get('/report', [WaitController::class, 'report']);

@@ -22,6 +22,7 @@ import pathlib
 import resource
 import statistics
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -38,7 +39,7 @@ def load(name, file):
 multicpu = load('benchmark_multicpu', 'run-multicpu.py')
 charts = load('benchmark_charts', 'charts.py')
 ci, labels = multicpu.ci, multicpu.labels
-RESULTS = ROOT / 'results/workers'
+RESULTS = pathlib.Path(os.environ.get('WORKERS_RESULTS', ROOT / 'results/workers'))
 # variant: the variable its worker count is set with, and how its workers serve requests
 RUNNERS = {
     'symfony-swoole-bundle': ('SWOOLE_BUNDLE_WORKERS', 'coroutines'),
@@ -108,7 +109,7 @@ def main():
     parser.add_argument('--experiment', choices=list(PER_CPU), default='workers')
     parser.add_argument('--variants', default='all')
     parser.add_argument('--duration', type=int, default=30)
-    parser.add_argument('--db-latency-us', type=int, default=0)
+    parser.add_argument('--db-latency-us', type=multicpu.latencies, default=[0], help='One round trip, or several measured in turn')
     parser.add_argument('--trial', type=int, default=1)
     parser.add_argument('--payload', choices=['light', 'heavy'], default='heavy')
     parser.add_argument('--prebuilt', action='store_true')
@@ -119,8 +120,19 @@ def main():
     if not set(variants) <= RUNNERS.keys():
         parser.error('Select runners of the sweep: ' + ', '.join(RUNNERS))
     if args.summarize_dir:
-        write_report([row for path in args.summarize_dir.rglob('trials.json') for row in json.loads(path.read_text())])
+        write_report([row for path in args.summarize_dir.rglob('trials.json') for row in json.loads(path.read_text())],
+                     multicpu.machine(args.summarize_dir))
         return
+    if len(args.db_latency_us) > 1:
+        # In turn on this machine, starting from another one in each trial.
+        turn = args.trial % len(args.db_latency_us)
+        for latency in args.db_latency_us[turn:] + args.db_latency_us[:turn]:
+            subprocess.run([sys.executable, __file__, '--experiment', args.experiment, '--variants', ','.join(variants),
+                            '--duration', str(args.duration), '--db-latency-us', str(latency), '--trial', str(args.trial),
+                            '--payload', args.payload, '--zrk', args.zrk, *(['--prebuilt'] if args.prebuilt else [])],
+                           check=True, env={**os.environ, 'WORKERS_RESULTS': str(RESULTS / f'{latency}us')})
+        return
+    [args.db_latency_us] = args.db_latency_us
     # Blocking Swoole workers get their requests from the master process, each to a worker that is idle.
     os.environ.update(SWOOLE_MODE='process', SWOOLE_JIT='tracing', SWOOLE_JIT_BUFFER_SIZE='64M', LARAVEL_JIT='tracing',
                       FRANKENPHP_MAX_REQUESTS='0', SWOOLE_MAX_REQUESTS='0', BENCHMARK_PROJECTION='false',
@@ -204,7 +216,7 @@ def name(variant):
     return labels.LABELS.get(variant, variant)
 
 
-def write_report(rows):
+def write_report(rows, measured_on=''):
     """summary.md for the README, and data.json for the charts of the site."""
     def pick(**where):
         return [row for row in rows if all(row.get(key) == value for key, value in where.items())]
@@ -223,7 +235,7 @@ def write_report(rows):
              'A blocking worker serves one request at a time and is idle while it waits for the database; a coroutine '
              'worker serves many, so one worker for each CPU is all it needs. Each experiment runs twice: with the '
              "benchmark's standard workload, and with every request also reading half a megabyte from MySQL. Paired "
-             "values are **1 vCPU / 2 vCPU**; peak RAM is the application container's.", '']
+             "values are **1 vCPU / 2 vCPU**; peak RAM is the application container's. " + measured_on, '']
     data = {'workers': [], 'latency': [], 'load': []}
     all_rows = rows
     for payload, heading, about in (

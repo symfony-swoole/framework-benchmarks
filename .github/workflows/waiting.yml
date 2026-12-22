@@ -1,0 +1,164 @@
+name: When your app has to wait
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: Seconds per capacity measurement
+        default: '30'
+        type: string
+      cpu:
+        description: Measure only on machines whose CPU model has this in its name
+        default: 'Xeon(R) 6975P-C'
+        type: string
+      machines:
+        description: Machines to start; those of another CPU model stop at once
+        default: '24'
+        type: string
+      trials:
+        description: How many times each measurement is repeated, each on a machine of its own
+        default: '3'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: waiting-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      builds: ${{ steps.select.outputs.builds }}
+      tasks: ${{ steps.select.outputs.tasks }}
+      machines: ${{ steps.select.outputs.machines }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          TRIALS: ${{ inputs.trials }}
+          DURATION: ${{ inputs.duration }}
+          MACHINES: ${{ inputs.machines }}
+        run: |
+          echo "builds=$(python3 k6/build-matrix.py symfony-swoole-bundle,symfony-swoole-bundle-blocking,symfony-frankenphp,laravel-nitromethane,laravel-swoole,laravel)" >> "$GITHUB_OUTPUT"
+          python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import json, os
+          tasks = [{"id": f"waiting-{family}-{t}", "minutes": 75, "results": "results/waiting",
+                    "command": ["python3", "k6/run-wait.py", "--family", family, "--duration", os.environ["DURATION"], "--trial", str(t), "--prebuilt"]}
+                   for t in range(1, int(os.environ["TRIALS"]) + 1) for family in ("symfony", "laravel")]
+          print("tasks=" + json.dumps(tasks))
+          print("machines=" + json.dumps(list(range(int(os.environ["MACHINES"])))))
+          PYTHON
+  build:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.context }}/${{ matrix.dockerfile }}
+          build-args: ${{ matrix.args }}
+          tags: ${{ matrix.tags }}
+          outputs: type=docker,dest=${{ runner.temp }}/image.tar
+          cache-from: type=gha,scope=benchmark-${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=benchmark-${{ matrix.name }},ignore-error=true
+      - run: gzip -1 "${{ runner.temp }}/image.tar"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: waiting-image-${{ matrix.name }}
+          path: ${{ runner.temp }}/image.tar.gz
+          compression-level: 0
+          retention-days: 1
+  machine:
+    needs: [select, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        number: ${{ fromJSON(needs.select.outputs.machines) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/benchmark-machine
+        with:
+          cpu: ${{ inputs.cpu }}
+          tasks: ${{ needs.select.outputs.tasks }}
+          images: waiting-image-*
+          results: waiting-results-${{ github.run_id }}
+          machine: ${{ matrix.number }}
+          static: ''
+          token: ${{ github.token }}
+  summary:
+    needs: [select, machine]
+    if: always() && needs.select.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: waiting-results-${{ github.run_id }}-*
+          path: ${{ runner.temp }}/waiting-results
+      - name: Every task has results
+        env:
+          TASKS: ${{ needs.select.outputs.tasks }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 k6/pool.py verify "$RUNNER_TEMP/waiting-results"
+      - name: Aggregate
+        run: python3 k6/run-wait.py --summarize-dir "$RUNNER_TEMP/waiting-results" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: waiting-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/waiting/summary.md
+            results/waiting/data.json
+            results/waiting/charts/
+  # The tables go into the README and the charts' data into site/, from a complete run of every experiment on main.
+  publish:
+    needs: [summary]
+    if: always() && github.ref == 'refs/heads/main' && needs.summary.result == 'success' && inputs.trials == '3'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v7
+        with:
+          name: waiting-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary
+      - name: Update the README and the site's data
+        env:
+          RUN_ID: ${{ github.run_id }}
+          SUMMARY: ${{ runner.temp }}/summary
+        run: |
+          python3 k6/publish-workers.py "$SUMMARY" --run-id "$RUN_ID" --repository "$GITHUB_REPOSITORY" --page waiting
+          git add README.md site/waiting
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update the waiting benchmarks from run $RUN_ID"
+            git push origin HEAD:main
+          fi

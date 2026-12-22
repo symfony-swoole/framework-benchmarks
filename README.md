@@ -5,6 +5,7 @@ An open, community-driven benchmark project comparing web frameworks, runtimes, 
 Explore the results on the [benchmark site](https://symfony-swoole.github.io/framework-benchmarks/):
 
 - [All runners on 1 and 2 CPUs](https://symfony-swoole.github.io/framework-benchmarks/cpu/), as charts and interactive tables
+- [When your app has to wait](https://symfony-swoole.github.io/framework-benchmarks/waiting/), as charts and tables
 - [Workers against coroutines](https://symfony-swoole.github.io/framework-benchmarks/coroutines/), as charts and tables
 
 [![Benchmarks](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml/badge.svg)](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml)
@@ -134,6 +135,16 @@ Every database reply held 250 µs, as a network round trip between servers in on
 Median of three 60-second measurements per CPU profile.
 
 <!-- BENCHMARK_RESULTS_END -->
+
+## When your app has to wait
+
+What coroutines are for: requests that wait. The [workflow](.github/workflows/waiting.yml) measures, on the Symfony and Laravel applications with blocking workers and with coroutines, a slow call to another service in every request, one slow service beside visitors who do not need it, a page of five slow queries, and how many database connections a coroutine worker needs.
+
+<!-- WAITING_RESULTS_START -->
+
+No complete run yet.
+
+<!-- WAITING_RESULTS_END -->
 
 ## Workers against coroutines
 
