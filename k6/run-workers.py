@@ -248,13 +248,14 @@ def write_report(rows):
                         if not pick(app_cpus=1, **where) or not pick(app_cpus=2, **where):
                             continue
                         table.append(f'| {name(variant)}{mark(**where)} | {RUNNERS[variant][1]} | {per_cpu} | {pair("rps", 1, **where)} | '
-                                     f'{pair("p99_ms", 2, **where)} | {pair("app_cpu_percent", 0, **where)} | '
+                                     f'{pair("p50_ms", 2, **where)} | {pair("p99_ms", 2, **where)} | {pair("app_cpu_percent", 0, **where)} | '
                                      f'{pair("app_cpu_ms_per_request", 3, **where)} | {pair("peak_app_memory_mib", 1, **where)} |')
                         for cpus in (1, 2):
                             selected = pick(app_cpus=cpus, **where)
                             data['workers'].append(dict(family=family, variant=variant, label=name(variant), kind=RUNNERS[variant][1],
                                                         payload=payload, latency=latency, cpus=cpus, per_cpu=per_cpu, rps=median(selected, 'rps'),
-                                                        p99=median(selected, 'p99_ms'), ram=median(selected, 'peak_app_memory_mib'),
+                                                        p50=median(selected, 'p50_ms'), p99=median(selected, 'p99_ms'),
+                                                        ram=median(selected, 'peak_app_memory_mib'),
                                                         cpu=median(selected, 'app_cpu_percent')))
                 if table:
                     lines += [f'#### Workers: {family}' + (f', {latency} µs database round trip' if latency else ''), '',
@@ -263,10 +264,9 @@ def write_report(rows):
                               'and the difference moves to memory and to the p99.' if latency else
                               'With the database on the same host a query costs almost no waiting, so blocking workers keep '
                               'a CPU busy with few of them: this is the case coroutines gain least in.', '',
-                              '| Runner | Workers serve | Workers per CPU | RPS | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |',
-                              '|---|---|---:|---:|---:|---:|---:|---:|', *table, '',
-                              image(f'{charts.slug(family)}-workers-{latency}us-rps.svg'), '',
-                              image(f'{charts.slug(family)}-workers-{latency}us-ram.svg'), '']
+                              '| Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |',
+                              '|---|---|---:|---:|---:|---:|---:|---:|---:|', *table, '',
+                              image(f'{charts.slug(family)}-workers-{latency}us.svg'), '']
 
         # 2. Throughput as the database gets further away
         curve = pick(experiment='latency', phase='capacity')
@@ -286,7 +286,8 @@ def write_report(rows):
                             if selected:
                                 data['latency'].append(dict(family=family, variant=variant, label=name(variant), kind=RUNNERS[variant][1],
                                                             payload=payload, latency=latency, cpus=cpus, per_cpu=per_cpu, rps=median(selected, 'rps'),
-                                                            p99=median(selected, 'p99_ms')))
+                                                            p50=median(selected, 'p50_ms'), p99=median(selected, 'p99_ms'),
+                                                            ram=median(selected, 'peak_app_memory_mib')))
             if table:
                 lines += [f'#### Database latency: {family}', '',
                           'Requests a second, by the round trip to the database: 0 is the same host, 0.25 ms the same '
@@ -327,7 +328,7 @@ def write_report(rows):
                               'which worker counts sustain it, how long requests take, and what it costs.', '',
                               '| Runner | Workers per CPU | Requests/s asked | Sustained | p50 (ms) | p95 (ms) | p99 (ms) | Peak RAM (MiB) | DB connections |',
                               '|---|---:|---:|---|---:|---:|---:|---:|---:|', *table, '',
-                              image(f'{charts.slug(family)}-load-p99.svg'), '', image(f'{charts.slug(family)}-load-ram.svg'), '']
+                              image(f'{charts.slug(family)}-load.svg'), '']
     lines.append('⚠ A trial had failed requests or errors.')
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / 'summary.md').write_text('\n'.join(lines) + '\n')

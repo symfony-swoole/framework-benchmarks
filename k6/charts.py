@@ -5,7 +5,7 @@ import re
 
 COLORS = {'coroutines': '#3fb950', 0: '#58a6ff', 1: '#d2a8ff', 2: '#ffa657'}
 BACKGROUND, GRID, TEXT, MUTED = '#0d1117', '#30363d', '#e6edf3', '#8b949e'
-WIDTH, PANEL_HEIGHT, LEFT, RIGHT, TOP, BOTTOM = 1040, 330, 64, 18, 58, 46
+WIDTH, PANEL_HEIGHT, LEFT, RIGHT, TOP, BOTTOM = 1040, 280, 64, 18, 58, 46
 
 
 def slug(text):
@@ -16,7 +16,7 @@ def nice(maximum):
     if maximum <= 0:
         return 1
     power = 10 ** len(str(int(maximum))) / 10
-    for step in (1, 2, 2.5, 5, 10):
+    for step in (1, 2, 2.5, 4, 5, 8, 10):
         if maximum <= step * power:
             return step * power
     return maximum
@@ -27,26 +27,30 @@ def text(x, y, value, size=12, color=TEXT, anchor='start', weight='400'):
             f'font-weight="{weight}">{html.escape(str(value))}</text>')
 
 
-def figure(title, subtitle, panels, legend, kind):
-    """Two or more panels side by side, each {title, labels, series: [{name, color, dash, values}], unit}."""
-    panel_width = (WIDTH - 20) / len(panels)
+def figure(title, subtitle, grid, legend, kind):
+    """Rows of panels side by side, each {title, labels, series: [{name, color, dash, values}], unit}."""
+    panel_width = (WIDTH - 20) / len(grid[0])
     # Three names a row, or two when one of them would run into the next.
     columns = 2 if max((len(name) for name, _, _ in legend), default=0) > 46 else 3
     legend_rows = (len(legend) + columns - 1) // columns
-    height = TOP + PANEL_HEIGHT + 30 + legend_rows * 20
+    legend_top = TOP + PANEL_HEIGHT * len(grid)
+    height = legend_top + 30 + legend_rows * 20
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" width="{WIDTH}" height="{height}" '
            f'font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="{html.escape(title)}">',
            f'<rect width="{WIDTH}" height="{height}" rx="14" fill="{BACKGROUND}"/>',
            text(20, 28, title, 16, TEXT, weight='600'), text(20, 46, subtitle, 12, MUTED)]
-    for number, panel in enumerate(panels):
+    for line, number, panel in ((line, number, panel) for line, panels in enumerate(grid) for number, panel in enumerate(panels)):
+        top_edge = TOP + PANEL_HEIGHT * line
         x0 = 10 + number * panel_width + LEFT
         x1 = 10 + (number + 1) * panel_width - RIGHT
-        y0, y1 = TOP + 34, TOP + PANEL_HEIGHT - BOTTOM
-        # Latency bars are scaled by the runners that kept up: the others' are seconds, and run off the top.
-        values = ([v for series in panel['series'] for v, kept in zip(series['values'], series['kept']) if v is not None and kept]
-                  if panel['unit'] == 'ms' and kind == 'bar' else [v for series in panel['series'] for v in series['values'] if v is not None])
+        y0, y1 = top_edge + 34, top_edge + PANEL_HEIGHT - BOTTOM
+        # One scale for the panels of a row, to compare them by eye. Latency bars are scaled by the runners that kept
+        # up: the others' are seconds, and run off the top.
+        values = [v for beside in grid[line] for series in beside['series']
+                  for v, kept in zip(series['values'], series.get('kept', series['values']))
+                  if v is not None and (kept or kind != 'bar' or panel['unit'] != 'ms')]
         top = nice(max(values, default=1) * 1.05)
-        out.append(text(x0, TOP + 18, panel['title'], 13, TEXT, weight='600'))
+        out.append(text(x0, top_edge + 18, panel['title'], 13, TEXT, weight='600'))
         for tick in range(5):
             y = y1 - (y1 - y0) * tick / 4
             out.append(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>')
@@ -90,7 +94,7 @@ def figure(title, subtitle, panels, legend, kind):
                                f'fill="{BACKGROUND if inside and kept else TEXT}" transform="rotate(-90 {tx:.1f} {ty:.1f})">{label}</text>')
     for index, (name, color, dash) in enumerate(legend):
         x = 30 + (index % columns) * ((WIDTH - 40) / columns)
-        y = TOP + PANEL_HEIGHT + 22 + (index // columns) * 20
+        y = legend_top + 22 + (index // columns) * 20
         extra = ' stroke-dasharray="6 5"' if dash else ''
         out.append(f'<line x1="{x}" y1="{y - 4}" x2="{x + 26}" y2="{y - 4}" stroke="{color}" stroke-width="3"{extra}/>')
         out.append(text(x + 34, y, name, 12, TEXT))
@@ -149,66 +153,69 @@ def styles(rows, with_per_cpu):
     return styled
 
 
+METRICS = (('rps', 'req/s', 'Throughput'), ('p50', 'ms', 'p50 latency'), ('p99', 'ms', 'p99 latency'), ('ram', 'MiB', 'Peak memory'))
+
+
 def charts(data):
-    """{file name: svg} for everything in data.json."""
+    """{file name: svg} for everything in data.json: one figure a section, a row for each metric, 1 and 2 vCPU."""
     files = {}
-    for payload in sorted({row['payload'] for rows in (data['workers'], data['latency'], data['load']) for row in rows}):
-        note = 'every request reads 0.5 MB' if payload == 'heavy' else 'standard workload'
-        for family in dict.fromkeys(row['family'] for row in data['latency'] + data['workers'] + data['load']):
-            rows = [r for r in data['latency'] if r['family'] == family and r['payload'] == payload]
+    everything = [row for section in ('latency', 'workers', 'load') for row in data[section]]
+    for payload in sorted({row['payload'] for row in everything}):
+        note = 'Every request reads 0.5 MB' if payload == 'heavy' else 'Standard workload'
+        for family in dict.fromkeys(row['family'] for row in everything):
+            def section(name):
+                return [row for row in data[name] if row['family'] == family and row['payload'] == payload]
+
+            rows = section('latency')
             if rows:
-                latencies = sorted({r['latency'] for r in rows})
+                latencies = sorted({row['latency'] for row in rows})
                 styled = styles(rows, True)
-                panels = [dict(title=f'{cpus} vCPU', labels=[f'{l / 1000:g} ms' for l in latencies], unit='req/s',
-                               axis='round trip to the database',
-                               series=[dict(color=color, dash=dash, values=[next(
-                                   (r['rps'] for r in rows if (r['variant'], r['per_cpu']) == key and r['cpus'] == cpus and r['latency'] == l), None)
-                                   for l in latencies]) for key, (_, color, dash) in styled.items()]) for cpus in (1, 2)]
+                found = {(row['variant'], row['per_cpu'], row['cpus'], row['latency']): row for row in rows}
+                grid = [[dict(title=f'{what}, {cpus} vCPU', unit=unit, axis='round trip to the database',
+                              labels=[f'{latency / 1000:g} ms' for latency in latencies],
+                              series=[dict(color=color, dash=dash,
+                                           values=[found.get((*key, cpus, latency), {}).get(metric) for latency in latencies])
+                                      for key, (_, color, dash) in styled.items()])
+                         for cpus in (1, 2)] for metric, unit, what in METRICS]
                 files[f'{payload}-{slug(family)}-latency.svg'] = figure(
-                    f'{family}: throughput as the database gets further away', f'Requests a second, {note}',
-                    panels, list(styled.values()), 'line')
-            rows = [r for r in data['workers'] if r['family'] == family and r['payload'] == payload]
-            for latency in sorted({r['latency'] for r in rows}):
-                chosen = [r for r in rows if r['latency'] == latency]
-                styled = styles(chosen, False)
-                steps = sorted({r['per_cpu'] for r in chosen})
-                for metric, unit, what in (('rps', 'req/s', 'throughput'), ('ram', 'MiB', 'peak memory')):
-                    panels = []
-                    for cpus in (1, 2):
-                        series = []
-                        for (variant,), (_, color, _) in styled.items():
-                            own = {r['per_cpu']: r[metric] for r in chosen if r['variant'] == variant and r['cpus'] == cpus}
-                            coroutine = next(r for r in chosen if r['variant'] == variant)['kind'] == 'coroutines'
-                            # The coroutine runner at one worker a CPU is the line the others are read against.
-                            series.append(dict(color=color, dash=coroutine,
-                                               values=[own.get(1) if coroutine else own.get(step) for step in steps]))
-                        panels.append(dict(title=f'{cpus} vCPU', labels=[str(step) for step in steps], unit=unit,
-                                           axis='blocking workers per CPU', series=series))
-                    legend = [(label + (' (1 worker per CPU)' if dash_key else ''), color, dash_key)
-                              for (label, color, _), dash_key in ((style, next(r for r in chosen if r['variant'] == key[0])['kind'] == 'coroutines')
-                                                                  for key, style in styled.items())]
-                    files[f'{payload}-{slug(family)}-workers-{latency}us-{metric}.svg'] = figure(
-                        f'{family}: {what} by worker count' + (f', {latency / 1000:g} ms to the database' if latency else ', database on the same host'),
-                        f'{note}', panels, legend, 'line')
-            rows = [r for r in data['load'] if r['family'] == family and r['payload'] == payload]
+                    f'{family}: as the database gets further away', f'{note}, 40 connections', grid, list(styled.values()), 'line')
+
+            rows = section('workers')
+            for latency in sorted({row['latency'] for row in rows}):
+                chosen = [row for row in rows if row['latency'] == latency]
+                steps = sorted({row['per_cpu'] for row in chosen})
+                grid, legend = by_workers(chosen, steps, METRICS, lambda what, cpus: f'{what}, {cpus} vCPU')
+                where = f'{latency / 1000:g} ms to the database' if latency else 'database on the same host'
+                files[f'{payload}-{slug(family)}-workers-{latency}us.svg'] = figure(
+                    f'{family}: by worker count, {where}', f'{note}, 40 connections. The coroutine runner has 1 worker per CPU throughout.',
+                    grid, legend, 'line')
+
+            rows = section('load')
             if rows:
-                styled = styles(rows, False)
-                steps = sorted({r['per_cpu'] for r in rows})
-                for metric, unit, what in (('p99', 'ms', 'p99 latency at the same arrival rate'), ('ram', 'MiB', 'peak memory at the same arrival rate')):
-                    panels = []
-                    for cpus in (1, 2):
-                        series = []
-                        for (variant,), (_, color, _) in styled.items():
-                            own = {r['per_cpu']: r for r in rows if r['variant'] == variant and r['cpus'] == cpus}
-                            coroutine = next(r for r in rows if r['variant'] == variant)['kind'] == 'coroutines'
-                            chosen = [own.get(1 if coroutine else step) for step in steps]
-                            series.append(dict(color=color, values=[r[metric] if r else None for r in chosen],
-                                               kept=[bool(r and r['sustained']) for r in chosen]))
-                        rate = next((r['rate'] for r in rows if r['cpus'] == cpus), 0)
-                        panels.append(dict(title=f'{cpus} vCPU, {rate:,.0f} requests a second asked', labels=[f'{step} worker{"s" if step > 1 else ""}' for step in steps],
-                                           unit=unit, axis='blocking workers per CPU', series=series))
-                    files[f'{payload}-{slug(family)}-load-{metric}.svg'] = figure(
-                        f'{family}: {what}', f'{note[0].upper()}{note[1:]}. Dashed: did not keep up with that rate in every trial, so requests queued. '
-                        'Coroutines: 1 worker per CPU throughout.', panels,
-                        [(label, color, False) for label, color, _ in styled.values()], 'bar')
+                steps = sorted({row['per_cpu'] for row in rows})
+                rates = {cpus: next(row['rate'] for row in rows if row['cpus'] == cpus) for cpus in (1, 2)}
+                grid, legend = by_workers(rows, steps, METRICS[1:], lambda what, cpus: f'{what}, {cpus} vCPU at {rates[cpus]:,.0f} req/s')
+                files[f'{payload}-{slug(family)}-load.svg'] = figure(
+                    f'{family}: at the same arrival rate', f'{note}. Dashed: did not keep up with that rate in every trial, so requests '
+                    'queued. Coroutines: 1 worker per CPU throughout.', grid, [(label, color, False) for label, color, _ in legend], 'bar')
     return files
+
+
+def by_workers(rows, steps, metrics, title):
+    """The grid and legend of a figure over worker counts; the coroutine runner is the same one at every count."""
+    styled = styles(rows, False)
+    coroutines = {row['variant'] for row in rows if row['kind'] == 'coroutines'}
+    found = {(row['variant'], row['cpus'], row['per_cpu']): row for row in rows}
+    grid = []
+    for metric, unit, what in metrics:
+        panels = []
+        for cpus in (1, 2):
+            series = []
+            for (variant,), (_, color, _) in styled.items():
+                own = [found.get((variant, cpus, 1 if variant in coroutines else step)) for step in steps]
+                series.append(dict(color=color, dash=variant in coroutines, values=[row[metric] if row else None for row in own],
+                                   kept=[bool(row and row.get('sustained')) for row in own]))
+            panels.append(dict(title=title(what, cpus), unit=unit, axis='blocking workers per CPU', series=series,
+                               labels=[f'{step} worker{"s" if step > 1 else ""}' for step in steps]))
+        grid.append(panels)
+    return grid, [(label, color, variant in coroutines) for (variant,), (label, color, _) in styled.items()]
