@@ -2,7 +2,18 @@
 
 // Plain PDO seed: avoids booting the coroutine-aware kernel outside the Swoole server.
 $url = parse_url(getenv('DATABASE_URL'));
-$pdo = new PDO(sprintf('mysql:host=%s;port=%d;dbname=%s', $url['host'], $url['port'] ?? 3306, ltrim($url['path'], '/')), $url['user'], $url['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+// MySQL's health check passes while its first-start server still listens on the socket alone: wait for the port.
+for ($attempt = 1; ; $attempt++) {
+    try {
+        $pdo = new PDO(sprintf('mysql:host=%s;port=%d;dbname=%s', $url['host'], $url['port'] ?? 3306, ltrim($url['path'], '/')), $url['user'], $url['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        break;
+    } catch (PDOException $exception) {
+        if ($attempt === 60) {
+            throw $exception;
+        }
+        sleep(1);
+    }
+}
 $pdo->exec('CREATE TABLE IF NOT EXISTS authors (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, username VARCHAR(255) NOT NULL, created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL)');
 $pdo->exec('CREATE TABLE IF NOT EXISTS chirps (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, text VARCHAR(255) NOT NULL, likes INT UNSIGNED NOT NULL DEFAULT 0, author_id BIGINT UNSIGNED NOT NULL, created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL, FOREIGN KEY (author_id) REFERENCES authors(id))');
 $pdo->exec('CREATE TABLE IF NOT EXISTS payloads (id INT UNSIGNED PRIMARY KEY, data MEDIUMTEXT NOT NULL)');
