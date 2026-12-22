@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """When an application has to wait: what coroutines change once a request waits for something slow.
 
-Four experiments, on one vCPU, with the database a millisecond away:
+Five experiments, on one vCPU, with the database a millisecond away:
 
   external   every request calls another service first, which takes 100 ms to 2 s; 400 users, who give up after 10 s
+  users      the same with a service that takes 2 s and more and more users, until a runner cannot carry them
   isolation  a steady stream of visitors who need the database alone, beside 20 requests a second that call another
              service: while that answers in 20 ms, and while it takes 3 s
   report     a page made from five database queries of 100 ms: one after the other, or at once
@@ -17,6 +18,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import resource
 import statistics
 import subprocess
 import tempfile
@@ -41,6 +43,9 @@ FAMILIES = {
 }
 WORKERS = {'blocking': (8, 32, 128), 'coroutines': (1,)}
 EXTERNAL_MS, EXTERNAL_USERS, GIVE_UP_S = (100, 500, 1000, 2000), 400, 10
+USERS, USERS_MS = (400, 1000, 2000, 3000, 5000), 2000
+# A runner carries its users while nobody gives up and half of them wait at most this much longer than the service.
+CARRIED_EXTRA_MS = 500
 SLOW_RATE, SLOW_MS = 20, {'fast': 20, 'slow': 3000}
 VISITORS = {'symfony': 300, 'laravel': 60}
 REPORT_MS, REPORT_USERS = 100, (1, 20)
@@ -56,7 +61,11 @@ def start_zrk(binary, variant, port, path, seconds, connections, output, rate=No
                '-H', 'Accept: application/json', '-H', 'Accept-Encoding: gzip',
                *([f'-R{rate}'] if rate else ['--closed']), f'http://127.0.0.1:{port}{path}']
     output.unlink(missing_ok=True)
-    return subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+    # A connection is a file: thousands of them are more than a process may open by default.
+    hard = resource.getrlimit(resource.RLIMIT_NOFILE)[1]
+    limit = 20000 if hard == resource.RLIM_INFINITY else min(hard, 20000)
+    return subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+                            preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_NOFILE, (limit, hard)))
 
 
 def read_zrk(output):
@@ -166,6 +175,10 @@ def run_workers(args, variant, variable, kind, db, port, workers):
             app = start()
             record('external', measure(directory, f'external-{wait}', [
                 stream(f'/api/v1/chirps/200/external?wait={wait}', EXTERNAL_USERS)], app, args.duration), wait_ms=wait)
+        for users in USERS if workers != 8 else ():
+            app = start(concurrency=6000)
+            record('users', measure(directory, f'users-{users}', [
+                stream(f'/api/v1/chirps/200/external?wait={USERS_MS}', users)], app, args.duration), users=users, wait_ms=USERS_MS)
         for state, wait in SLOW_MS.items():
             app = start()
             record('isolation', measure(directory, f'isolation-{state}', [
@@ -217,12 +230,12 @@ def write_report(rows, machine):
     # Nobody can be served before the service has answered once, so that time does not count: with it, 400 users and
     # two seconds would come to 187 requests a second where all 200 were served.
     for row in rows:
-        if row['experiment'] == 'external' and row['served']:
+        if row['experiment'] in ('external', 'users') and row['served']:
             seconds_measured = row['served'] / row['rps']
             row['rps'] = row['served'] / (seconds_measured - row['wait_ms'] / 1000)
 
     data = []
-    keys = {'external': ('wait_ms', EXTERNAL_MS), 'isolation': ('state', tuple(SLOW_MS)), 'report': ('users', REPORT_USERS), 'pool': ('pool', POOLS)}
+    keys = {'external': ('wait_ms', EXTERNAL_MS), 'users': ('users', USERS), 'isolation': ('state', tuple(SLOW_MS)), 'report': ('users', REPORT_USERS), 'pool': ('pool', POOLS)}
     for experiment, (key, values) in keys.items():
         for family, (_, members) in FAMILIES.items():
             for variant in members:
@@ -248,7 +261,7 @@ def write_report(rows, machine):
 
     lines = ['Most requests of a real application wait: for a payment provider, a search service, an AI model, a slow query. '
              'A blocking worker waits with them and serves nobody else; with coroutines the worker serves other requests '
-             'meanwhile. These four experiments measure that, on one vCPU, with the database a millisecond away. Blocking '
+             'meanwhile. These five experiments measure that, on one vCPU, with the database a millisecond away. Blocking '
              'runners have 8, 32 and 128 workers, coroutine runners one.', '', machine, '']
     lines += ['The experiments are chosen for what coroutines are for. Where a request hardly waits they gain little: '
               'see the workers against coroutines benchmarks, on the same applications.', '']
@@ -264,6 +277,17 @@ def write_report(rows, machine):
             lines += [f'- **Another service takes a second:** one coroutine worker serves {co[0]["rps"]:,.0f} requests a second in '
                       f'{co[0]["peak_app_memory_mib"]:,.0f} MiB. The best blocking setup, {best["label"]} with {best["workers"]} workers, serves '
                       f'{best["rps"]:,.0f} in {best["peak_app_memory_mib"]:,.0f} MiB.']
+        carried = {}
+        for row in find('users', family):
+            fits = row['failed_percent'] < 1 and row['p50_ms'] <= USERS_MS + CARRIED_EXTRA_MS
+            carried[row['label'], row['kind'], row['workers']] = max(carried.get((row['label'], row['kind'], row['workers']), 0), row['users'] if fits else 0)
+        co = [users for (_, kind, _), users in carried.items() if kind == 'coroutines']
+        rest = [(users, label, workers) for (label, kind, workers), users in carried.items() if kind == 'blocking']
+        if co and rest:
+            users, label, workers = max(rest)
+            lines += [f'- **Users one CPU carries while each waits two seconds:** {co[0]:,} with one coroutine worker. ' + (
+                f'{users:,} with the best blocking setup, {label} with {workers} workers.' if users else
+                f'With blocking workers, 128 of them included, not even the {USERS[0]} of the smallest test.')]
         co = find('isolation', family, state='slow', kind='coroutines')
         rest = find('isolation', family, state='slow', kind='blocking')
         if co and rest:
@@ -287,6 +311,17 @@ def write_report(rows, machine):
                   f'{seconds(row["p99_ms"])} | {row["app_cpu_percent"]:.0f}% | {row["peak_app_memory_mib"]:,.0f} | {row["db_connections"]:.0f} |'
                   for row in find('external', family)]
         lines += ['', f'![](charts/{family}-external.svg)', '']
+
+        lines += [f'#### {title}: how many waiting users one CPU carries', '',
+                  f'Every request calls a service that takes {USERS_MS / 1000:g} seconds, and there are more and more users. "Of" is the most that many users '
+                  f'could be served. A runner carries them while nobody gives up and half of the answers come within {CARRIED_EXTRA_MS / 1000:g} seconds of the service\'s. '
+                  'Eight workers are left out: they serve four requests a second.', '',
+                  '| Runner | Workers | Users | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |',
+                  '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+        lines += [f'| {runner(row)} | {row["users"]:,} | {row["rps"]:,.0f} of {row["users"] * 1000 / USERS_MS:,.0f} | {row["failed_percent"]:.0f}% | {seconds(row["p50_ms"])} | '
+                  f'{seconds(row["p99_ms"])} | {row["app_cpu_percent"]:.0f}% | {row["peak_app_memory_mib"]:,.0f} | {row["db_connections"]:.0f} |'
+                  for row in find('users', family)]
+        lines += ['', f'![](charts/{family}-users.svg)', '']
 
         lines += [f'#### {title}: one slow service, everyone else', '',
                   f'{VISITORS[family]} visitors a second open a page that needs the database alone. Beside them, {SLOW_RATE} requests a second call another '

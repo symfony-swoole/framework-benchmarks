@@ -26,6 +26,8 @@ RUN printf 'opcache.enable_cli=1\nopcache.validate_timestamps=0\ndate.timezone=U
 # traces) hold: once they are used up, every new trace aborts with "too many side exits", is blacklisted, and its
 # code stays in the interpreter. These limits keep the hot code compiled.
 RUN printf 'opcache.jit_max_exit_counters=65536\nopcache.jit_max_root_traces=4096\n' > /usr/local/etc/php/conf.d/jit.ini
+# PHP's limit is for a process. A coroutine worker is one process with every request in flight in it.
+RUN printf 'memory_limit=3G\n' > /usr/local/etc/php/conf.d/memory.ini
 # swoole-bundle refuses to boot without it
 ENV APP_RUNTIME_MODE="web=1&worker=1"
 # Read as the container is compiled below (config/packages/coroutines.php).

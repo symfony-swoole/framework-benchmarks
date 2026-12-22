@@ -190,6 +190,14 @@ def waiting(rows, families):
                 (('rps', 'req/s', 'Requests served'), ('failed_percent', '%', 'Requests given up after 10 s'),
                  ('p50_ms', 'ms', 'p50 latency'), ('peak_app_memory_mib', 'MiB', 'Peak memory')), 2,
                 f'{title}: every request waits for another service', '400 users, 1 vCPU', 'line')
+        selected = chosen('users', family)
+        if selected:
+            users = sorted({row['users'] for row in selected})
+            files[f'{family}-users.svg'] = draw(
+                selected, 'users', users, [f'{count:,}' for count in users], 'users, each waiting 2 s for another service',
+                (('rps', 'req/s', 'Requests served'), ('failed_percent', '%', 'Requests given up after 10 s'),
+                 ('p50_ms', 'ms', 'p50 latency'), ('peak_app_memory_mib', 'MiB', 'Peak memory')), 2,
+                f'{title}: how many waiting users one CPU carries', '1 vCPU; the coroutine runner has 1 worker', 'line')
         selected = chosen('isolation', family)
         if selected:
             files[f'{family}-isolation.svg'] = draw(

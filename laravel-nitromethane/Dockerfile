@@ -26,6 +26,8 @@ RUN printf 'opcache.enable_cli=1\nopcache.validate_timestamps=0\ndate.timezone=U
 # With coroutines the tracing JIT needs more side exits than its default 8192 counters hold: once they are used up,
 # new traces abort and their code stays in the interpreter.
 RUN printf 'opcache.jit_max_exit_counters=65536\nopcache.jit_max_root_traces=4096\n' > /usr/local/etc/php/conf.d/jit.ini
+# PHP's limit is for a process. A coroutine worker is one process with every request in flight in it.
+RUN printf 'memory_limit=3G\n' > /usr/local/etc/php/conf.d/memory.ini
 WORKDIR /app
 COPY laravel-php/ ./
 COPY laravel-nitromethane/start.sh /app/nitro-start.sh
