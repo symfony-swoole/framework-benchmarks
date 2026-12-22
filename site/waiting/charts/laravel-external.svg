@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 708" width="1040" height="708" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Laravel: every request waits for another service">
-<rect width="1040" height="708" rx="14" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 688" width="1040" height="688" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Laravel: every request waits for another service">
+<rect width="1040" height="688" rx="14" fill="#0d1117"/>
 <text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Laravel: every request waits for another service</text>
 <text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">400 users, 1 vCPU</text>
 <text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Requests served</text>
@@ -19,39 +19,29 @@
 <text x="359.3" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1 s</text>
 <text x="502.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2 s</text>
 <text x="288.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">how long the other service takes</text>
-<path d="M74.0,167.3 L216.7,170.2 L359.3,194.4 L502.0,242.0" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="74.0" cy="167.3" r="3.4" fill="#3fb950"/>
-<circle cx="216.7" cy="170.2" r="3.4" fill="#3fb950"/>
-<circle cx="359.3" cy="194.4" r="3.4" fill="#3fb950"/>
+<path d="M74.0,166.9 L216.7,170.4 L359.3,194.6 L502.0,242.0" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="74.0" cy="166.9" r="3.4" fill="#3fb950"/>
+<circle cx="216.7" cy="170.4" r="3.4" fill="#3fb950"/>
+<circle cx="359.3" cy="194.6" r="3.4" fill="#3fb950"/>
 <circle cx="502.0" cy="242.0" r="3.4" fill="#3fb950"/>
-<path d="M74.0,274.6 L216.7,290.7 L359.3,291.4 L502.0,291.7" fill="none" stroke="#1f5fae" stroke-width="2.4"/>
-<circle cx="74.0" cy="274.6" r="3.4" fill="#1f5fae"/>
-<circle cx="216.7" cy="290.7" r="3.4" fill="#1f5fae"/>
-<circle cx="359.3" cy="291.4" r="3.4" fill="#1f5fae"/>
-<circle cx="502.0" cy="291.7" r="3.4" fill="#1f5fae"/>
-<path d="M74.0,230.0 L216.7,279.0 L359.3,287.8 L502.0,290.7" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="230.0" r="3.4" fill="#58a6ff"/>
-<circle cx="216.7" cy="279.0" r="3.4" fill="#58a6ff"/>
-<circle cx="359.3" cy="287.8" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,253.4 L216.7,278.6 L359.3,287.9 L502.0,290.7" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="253.4" r="3.4" fill="#58a6ff"/>
+<circle cx="216.7" cy="278.6" r="3.4" fill="#58a6ff"/>
+<circle cx="359.3" cy="287.9" r="3.4" fill="#58a6ff"/>
 <circle cx="502.0" cy="290.7" r="3.4" fill="#58a6ff"/>
-<path d="M74.0,227.2 L216.7,252.2 L359.3,266.0 L502.0,277.4" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="227.2" r="3.4" fill="#b6d8ff"/>
-<circle cx="216.7" cy="252.2" r="3.4" fill="#b6d8ff"/>
-<circle cx="359.3" cy="266.0" r="3.4" fill="#b6d8ff"/>
-<circle cx="502.0" cy="277.4" r="3.4" fill="#b6d8ff"/>
-<path d="M74.0,274.7 L216.7,290.7 L359.3,291.4 L502.0,291.7" fill="none" stroke="#a8551a" stroke-width="2.4"/>
-<circle cx="74.0" cy="274.7" r="3.4" fill="#a8551a"/>
-<circle cx="216.7" cy="290.7" r="3.4" fill="#a8551a"/>
-<circle cx="359.3" cy="291.4" r="3.4" fill="#a8551a"/>
-<circle cx="502.0" cy="291.7" r="3.4" fill="#a8551a"/>
-<path d="M74.0,223.3 L216.7,276.5 L359.3,289.5 L502.0,290.9" fill="none" stroke="#ffa657" stroke-width="2.4"/>
-<circle cx="74.0" cy="223.3" r="3.4" fill="#ffa657"/>
-<circle cx="216.7" cy="276.5" r="3.4" fill="#ffa657"/>
+<path d="M74.0,230.1 L216.7,252.6 L359.3,266.1 L502.0,277.3" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="230.1" r="3.4" fill="#b6d8ff"/>
+<circle cx="216.7" cy="252.6" r="3.4" fill="#b6d8ff"/>
+<circle cx="359.3" cy="266.1" r="3.4" fill="#b6d8ff"/>
+<circle cx="502.0" cy="277.3" r="3.4" fill="#b6d8ff"/>
+<path d="M74.0,222.7 L216.7,276.3 L359.3,289.5 L502.0,290.9" fill="none" stroke="#ffa657" stroke-width="2.4"/>
+<circle cx="74.0" cy="222.7" r="3.4" fill="#ffa657"/>
+<circle cx="216.7" cy="276.3" r="3.4" fill="#ffa657"/>
 <circle cx="359.3" cy="289.5" r="3.4" fill="#ffa657"/>
 <circle cx="502.0" cy="290.9" r="3.4" fill="#ffa657"/>
-<path d="M74.0,196.5 L216.7,230.5 L359.3,260.3 L502.0,276.0" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
-<circle cx="74.0" cy="196.5" r="3.4" fill="#ffd9b3"/>
-<circle cx="216.7" cy="230.5" r="3.4" fill="#ffd9b3"/>
+<path d="M74.0,197.3 L216.7,230.3 L359.3,260.3 L502.0,276.0" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
+<circle cx="74.0" cy="197.3" r="3.4" fill="#ffd9b3"/>
+<circle cx="216.7" cy="230.3" r="3.4" fill="#ffd9b3"/>
 <circle cx="359.3" cy="260.3" r="3.4" fill="#ffd9b3"/>
 <circle cx="502.0" cy="276.0" r="3.4" fill="#ffd9b3"/>
 <text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Requests given up after 10 s</text>
@@ -76,26 +66,16 @@
 <circle cx="726.7" cy="292.0" r="3.4" fill="#3fb950"/>
 <circle cx="869.3" cy="292.0" r="3.4" fill="#3fb950"/>
 <circle cx="1012.0" cy="292.0" r="3.4" fill="#3fb950"/>
-<path d="M584.0,292.0 L726.7,271.0 L869.3,269.1 L1012.0,268.0" fill="none" stroke="#1f5fae" stroke-width="2.4"/>
-<circle cx="584.0" cy="292.0" r="3.4" fill="#1f5fae"/>
-<circle cx="726.7" cy="271.0" r="3.4" fill="#1f5fae"/>
-<circle cx="869.3" cy="269.1" r="3.4" fill="#1f5fae"/>
-<circle cx="1012.0" cy="268.0" r="3.4" fill="#1f5fae"/>
-<path d="M584.0,292.0 L726.7,287.4 L869.3,277.8 L1012.0,270.9" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<path d="M584.0,292.0 L726.7,290.1 L869.3,277.8 L1012.0,271.0" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
 <circle cx="584.0" cy="292.0" r="3.4" fill="#58a6ff"/>
-<circle cx="726.7" cy="287.4" r="3.4" fill="#58a6ff"/>
+<circle cx="726.7" cy="290.1" r="3.4" fill="#58a6ff"/>
 <circle cx="869.3" cy="277.8" r="3.4" fill="#58a6ff"/>
-<circle cx="1012.0" cy="270.9" r="3.4" fill="#58a6ff"/>
-<path d="M584.0,291.9 L726.7,291.5 L869.3,290.8 L1012.0,287.6" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="291.9" r="3.4" fill="#b6d8ff"/>
-<circle cx="726.7" cy="291.5" r="3.4" fill="#b6d8ff"/>
-<circle cx="869.3" cy="290.8" r="3.4" fill="#b6d8ff"/>
-<circle cx="1012.0" cy="287.6" r="3.4" fill="#b6d8ff"/>
-<path d="M584.0,292.0 L726.7,271.0 L869.3,269.1 L1012.0,268.0" fill="none" stroke="#a8551a" stroke-width="2.4"/>
-<circle cx="584.0" cy="292.0" r="3.4" fill="#a8551a"/>
-<circle cx="726.7" cy="271.0" r="3.4" fill="#a8551a"/>
-<circle cx="869.3" cy="269.1" r="3.4" fill="#a8551a"/>
-<circle cx="1012.0" cy="268.0" r="3.4" fill="#a8551a"/>
+<circle cx="1012.0" cy="271.0" r="3.4" fill="#58a6ff"/>
+<path d="M584.0,291.8 L726.7,291.6 L869.3,290.4 L1012.0,287.8" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="291.8" r="3.4" fill="#b6d8ff"/>
+<circle cx="726.7" cy="291.6" r="3.4" fill="#b6d8ff"/>
+<circle cx="869.3" cy="290.4" r="3.4" fill="#b6d8ff"/>
+<circle cx="1012.0" cy="287.8" r="3.4" fill="#b6d8ff"/>
 <path d="M584.0,292.0 L726.7,292.0 L869.3,273.6 L1012.0,270.4" fill="none" stroke="#ffa657" stroke-width="2.4"/>
 <circle cx="584.0" cy="292.0" r="3.4" fill="#ffa657"/>
 <circle cx="726.7" cy="292.0" r="3.4" fill="#ffa657"/>
@@ -123,40 +103,30 @@
 <text x="359.3" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1 s</text>
 <text x="502.0" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2 s</text>
 <text x="288.0" y="608.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">how long the other service takes</text>
-<path d="M74.0,564.5 L216.7,563.5 L359.3,561.8 L502.0,551.9" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<path d="M74.0,564.5 L216.7,563.4 L359.3,561.8 L502.0,551.9" fill="none" stroke="#3fb950" stroke-width="2.4"/>
 <circle cx="74.0" cy="564.5" r="3.4" fill="#3fb950"/>
-<circle cx="216.7" cy="563.5" r="3.4" fill="#3fb950"/>
+<circle cx="216.7" cy="563.4" r="3.4" fill="#3fb950"/>
 <circle cx="359.3" cy="561.8" r="3.4" fill="#3fb950"/>
 <circle cx="502.0" cy="551.9" r="3.4" fill="#3fb950"/>
-<path d="M74.0,515.7 L216.7,472.0 L359.3,472.0 L502.0,472.0" fill="none" stroke="#1f5fae" stroke-width="2.4"/>
-<circle cx="74.0" cy="515.7" r="3.4" fill="#1f5fae"/>
-<circle cx="216.7" cy="472.0" r="3.4" fill="#1f5fae"/>
-<circle cx="359.3" cy="472.0" r="3.4" fill="#1f5fae"/>
-<circle cx="502.0" cy="472.0" r="3.4" fill="#1f5fae"/>
-<path d="M74.0,560.0 L216.7,524.7 L359.3,472.0 L502.0,472.0" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="560.0" r="3.4" fill="#58a6ff"/>
-<circle cx="216.7" cy="524.7" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,553.5 L216.7,504.9 L359.3,472.0 L502.0,472.0" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="553.5" r="3.4" fill="#58a6ff"/>
+<circle cx="216.7" cy="504.9" r="3.4" fill="#58a6ff"/>
 <circle cx="359.3" cy="472.0" r="3.4" fill="#58a6ff"/>
 <circle cx="502.0" cy="472.0" r="3.4" fill="#58a6ff"/>
-<path d="M74.0,561.5 L216.7,554.5 L359.3,544.7 L502.0,525.9" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="561.5" r="3.4" fill="#b6d8ff"/>
-<circle cx="216.7" cy="554.5" r="3.4" fill="#b6d8ff"/>
-<circle cx="359.3" cy="544.7" r="3.4" fill="#b6d8ff"/>
-<circle cx="502.0" cy="525.9" r="3.4" fill="#b6d8ff"/>
-<path d="M74.0,514.7 L216.7,472.0 L359.3,472.0 L502.0,472.0" fill="none" stroke="#a8551a" stroke-width="2.4"/>
-<circle cx="74.0" cy="514.7" r="3.4" fill="#a8551a"/>
-<circle cx="216.7" cy="472.0" r="3.4" fill="#a8551a"/>
-<circle cx="359.3" cy="472.0" r="3.4" fill="#a8551a"/>
-<circle cx="502.0" cy="472.0" r="3.4" fill="#a8551a"/>
-<path d="M74.0,557.5 L216.7,509.2 L359.3,472.0 L502.0,472.0" fill="none" stroke="#ffa657" stroke-width="2.4"/>
-<circle cx="74.0" cy="557.5" r="3.4" fill="#ffa657"/>
+<path d="M74.0,561.7 L216.7,555.1 L359.3,546.5 L502.0,525.3" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="561.7" r="3.4" fill="#b6d8ff"/>
+<circle cx="216.7" cy="555.1" r="3.4" fill="#b6d8ff"/>
+<circle cx="359.3" cy="546.5" r="3.4" fill="#b6d8ff"/>
+<circle cx="502.0" cy="525.3" r="3.4" fill="#b6d8ff"/>
+<path d="M74.0,557.6 L216.7,509.2 L359.3,472.0 L502.0,472.0" fill="none" stroke="#ffa657" stroke-width="2.4"/>
+<circle cx="74.0" cy="557.6" r="3.4" fill="#ffa657"/>
 <circle cx="216.7" cy="509.2" r="3.4" fill="#ffa657"/>
 <circle cx="359.3" cy="472.0" r="3.4" fill="#ffa657"/>
 <circle cx="502.0" cy="472.0" r="3.4" fill="#ffa657"/>
-<path d="M74.0,561.7 L216.7,555.9 L359.3,540.7 L502.0,510.8" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
-<circle cx="74.0" cy="561.7" r="3.4" fill="#ffd9b3"/>
+<path d="M74.0,561.6 L216.7,555.9 L359.3,540.8 L502.0,510.8" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
+<circle cx="74.0" cy="561.6" r="3.4" fill="#ffd9b3"/>
 <circle cx="216.7" cy="555.9" r="3.4" fill="#ffd9b3"/>
-<circle cx="359.3" cy="540.7" r="3.4" fill="#ffd9b3"/>
+<circle cx="359.3" cy="540.8" r="3.4" fill="#ffd9b3"/>
 <circle cx="502.0" cy="510.8" r="3.4" fill="#ffd9b3"/>
 <text x="584.0" y="356.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Peak memory</text>
 <line x1="584.0" y1="572.0" x2="1012.0" y2="572.0" stroke="#30363d" stroke-width="1"/>
@@ -175,53 +145,39 @@
 <text x="869.3" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1 s</text>
 <text x="1012.0" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2 s</text>
 <text x="798.0" y="608.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">how long the other service takes</text>
-<path d="M584.0,570.4 L726.7,569.7 L869.3,569.8 L1012.0,569.9" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="584.0" cy="570.4" r="3.4" fill="#3fb950"/>
+<path d="M584.0,570.3 L726.7,569.7 L869.3,569.8 L1012.0,569.9" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="584.0" cy="570.3" r="3.4" fill="#3fb950"/>
 <circle cx="726.7" cy="569.7" r="3.4" fill="#3fb950"/>
 <circle cx="869.3" cy="569.8" r="3.4" fill="#3fb950"/>
 <circle cx="1012.0" cy="569.9" r="3.4" fill="#3fb950"/>
-<path d="M584.0,569.0 L726.7,569.0 L869.3,569.0 L1012.0,569.0" fill="none" stroke="#1f5fae" stroke-width="2.4"/>
-<circle cx="584.0" cy="569.0" r="3.4" fill="#1f5fae"/>
-<circle cx="726.7" cy="569.0" r="3.4" fill="#1f5fae"/>
-<circle cx="869.3" cy="569.0" r="3.4" fill="#1f5fae"/>
-<circle cx="1012.0" cy="569.0" r="3.4" fill="#1f5fae"/>
 <path d="M584.0,562.7 L726.7,562.7 L869.3,562.7 L1012.0,562.7" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
 <circle cx="584.0" cy="562.7" r="3.4" fill="#58a6ff"/>
 <circle cx="726.7" cy="562.7" r="3.4" fill="#58a6ff"/>
 <circle cx="869.3" cy="562.7" r="3.4" fill="#58a6ff"/>
 <circle cx="1012.0" cy="562.7" r="3.4" fill="#58a6ff"/>
-<path d="M584.0,537.5 L726.7,537.5 L869.3,537.6 L1012.0,537.6" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
+<path d="M584.0,537.5 L726.7,537.6 L869.3,537.6 L1012.0,537.6" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
 <circle cx="584.0" cy="537.5" r="3.4" fill="#b6d8ff"/>
-<circle cx="726.7" cy="537.5" r="3.4" fill="#b6d8ff"/>
+<circle cx="726.7" cy="537.6" r="3.4" fill="#b6d8ff"/>
 <circle cx="869.3" cy="537.6" r="3.4" fill="#b6d8ff"/>
 <circle cx="1012.0" cy="537.6" r="3.4" fill="#b6d8ff"/>
-<path d="M584.0,570.0 L726.7,570.0 L869.3,570.1 L1012.0,570.0" fill="none" stroke="#a8551a" stroke-width="2.4"/>
-<circle cx="584.0" cy="570.0" r="3.4" fill="#a8551a"/>
-<circle cx="726.7" cy="570.0" r="3.4" fill="#a8551a"/>
-<circle cx="869.3" cy="570.1" r="3.4" fill="#a8551a"/>
-<circle cx="1012.0" cy="570.0" r="3.4" fill="#a8551a"/>
-<path d="M584.0,569.1 L726.7,569.2 L869.3,569.2 L1012.0,569.2" fill="none" stroke="#ffa657" stroke-width="2.4"/>
-<circle cx="584.0" cy="569.1" r="3.4" fill="#ffa657"/>
-<circle cx="726.7" cy="569.2" r="3.4" fill="#ffa657"/>
-<circle cx="869.3" cy="569.2" r="3.4" fill="#ffa657"/>
+<path d="M584.0,569.0 L726.7,569.1 L869.3,569.1 L1012.0,569.2" fill="none" stroke="#ffa657" stroke-width="2.4"/>
+<circle cx="584.0" cy="569.0" r="3.4" fill="#ffa657"/>
+<circle cx="726.7" cy="569.1" r="3.4" fill="#ffa657"/>
+<circle cx="869.3" cy="569.1" r="3.4" fill="#ffa657"/>
 <circle cx="1012.0" cy="569.2" r="3.4" fill="#ffa657"/>
-<path d="M584.0,565.5 L726.7,566.2 L869.3,566.4 L1012.0,566.4" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
-<circle cx="584.0" cy="565.5" r="3.4" fill="#ffd9b3"/>
-<circle cx="726.7" cy="566.2" r="3.4" fill="#ffd9b3"/>
+<path d="M584.0,565.6 L726.7,566.0 L869.3,566.4 L1012.0,566.5" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
+<circle cx="584.0" cy="565.6" r="3.4" fill="#ffd9b3"/>
+<circle cx="726.7" cy="566.0" r="3.4" fill="#ffd9b3"/>
 <circle cx="869.3" cy="566.4" r="3.4" fill="#ffd9b3"/>
-<circle cx="1012.0" cy="566.4" r="3.4" fill="#ffd9b3"/>
+<circle cx="1012.0" cy="566.5" r="3.4" fill="#ffd9b3"/>
 <line x1="30.0" y1="636" x2="56.0" y2="636" stroke="#3fb950" stroke-width="3"/>
 <text x="64.0" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Nitromethane (coroutines), 1 worker</text>
-<line x1="363.3333333333333" y1="636" x2="389.3333333333333" y2="636" stroke="#1f5fae" stroke-width="3"/>
-<text x="397.3" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 8 workers</text>
-<line x1="696.6666666666666" y1="636" x2="722.6666666666666" y2="636" stroke="#58a6ff" stroke-width="3"/>
-<text x="730.7" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 32 workers</text>
-<line x1="30.0" y1="656" x2="56.0" y2="656" stroke="#b6d8ff" stroke-width="3"/>
-<text x="64.0" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 128 workers</text>
-<line x1="363.3333333333333" y1="656" x2="389.3333333333333" y2="656" stroke="#a8551a" stroke-width="3"/>
-<text x="397.3" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 8 workers</text>
-<line x1="696.6666666666666" y1="656" x2="722.6666666666666" y2="656" stroke="#ffa657" stroke-width="3"/>
-<text x="730.7" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 32 workers</text>
-<line x1="30.0" y1="676" x2="56.0" y2="676" stroke="#ffd9b3" stroke-width="3"/>
-<text x="64.0" y="680.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 128 workers</text>
+<line x1="363.3333333333333" y1="636" x2="389.3333333333333" y2="636" stroke="#58a6ff" stroke-width="3"/>
+<text x="397.3" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 32 workers</text>
+<line x1="696.6666666666666" y1="636" x2="722.6666666666666" y2="636" stroke="#b6d8ff" stroke-width="3"/>
+<text x="730.7" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 128 workers</text>
+<line x1="30.0" y1="656" x2="56.0" y2="656" stroke="#ffa657" stroke-width="3"/>
+<text x="64.0" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 32 workers</text>
+<line x1="363.3333333333333" y1="656" x2="389.3333333333333" y2="656" stroke="#ffd9b3" stroke-width="3"/>
+<text x="397.3" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 128 workers</text>
 </svg>

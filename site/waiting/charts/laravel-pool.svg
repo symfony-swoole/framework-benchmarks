@@ -19,10 +19,10 @@
 <text x="246.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">16</text>
 <text x="332.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">50</text>
 <text x="203.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">database connections allowed</text>
-<path d="M74.0,142.2 L160.0,108.0 L246.0,102.5 L332.0,103.8" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="74.0" cy="142.2" r="3.4" fill="#3fb950"/>
-<circle cx="160.0" cy="108.0" r="3.4" fill="#3fb950"/>
-<circle cx="246.0" cy="102.5" r="3.4" fill="#3fb950"/>
+<path d="M74.0,141.1 L160.0,108.4 L246.0,101.9 L332.0,103.8" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="74.0" cy="141.1" r="3.4" fill="#3fb950"/>
+<circle cx="160.0" cy="108.4" r="3.4" fill="#3fb950"/>
+<circle cx="246.0" cy="101.9" r="3.4" fill="#3fb950"/>
 <circle cx="332.0" cy="103.8" r="3.4" fill="#3fb950"/>
 <text x="414.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p50 latency</text>
 <line x1="414.0" y1="292.0" x2="672.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
@@ -41,10 +41,10 @@
 <text x="586.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">16</text>
 <text x="672.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">50</text>
 <text x="543.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">database connections allowed</text>
-<path d="M414.0,226.0 L500.0,237.7 L586.0,239.3 L672.0,239.0" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="414.0" cy="226.0" r="3.4" fill="#3fb950"/>
-<circle cx="500.0" cy="237.7" r="3.4" fill="#3fb950"/>
-<circle cx="586.0" cy="239.3" r="3.4" fill="#3fb950"/>
+<path d="M414.0,226.2 L500.0,237.6 L586.0,239.4 L672.0,239.0" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="414.0" cy="226.2" r="3.4" fill="#3fb950"/>
+<circle cx="500.0" cy="237.6" r="3.4" fill="#3fb950"/>
+<circle cx="586.0" cy="239.4" r="3.4" fill="#3fb950"/>
 <circle cx="672.0" cy="239.0" r="3.4" fill="#3fb950"/>
 <text x="754.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p99 latency</text>
 <line x1="754.0" y1="292.0" x2="1012.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
@@ -63,11 +63,11 @@
 <text x="926.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">16</text>
 <text x="1012.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">50</text>
 <text x="883.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">database connections allowed</text>
-<path d="M754.0,221.1 L840.0,234.8 L926.0,236.8 L1012.0,236.4" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="754.0" cy="221.1" r="3.4" fill="#3fb950"/>
-<circle cx="840.0" cy="234.8" r="3.4" fill="#3fb950"/>
-<circle cx="926.0" cy="236.8" r="3.4" fill="#3fb950"/>
-<circle cx="1012.0" cy="236.4" r="3.4" fill="#3fb950"/>
+<path d="M754.0,221.5 L840.0,234.4 L926.0,236.9 L1012.0,236.3" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="754.0" cy="221.5" r="3.4" fill="#3fb950"/>
+<circle cx="840.0" cy="234.4" r="3.4" fill="#3fb950"/>
+<circle cx="926.0" cy="236.9" r="3.4" fill="#3fb950"/>
+<circle cx="1012.0" cy="236.3" r="3.4" fill="#3fb950"/>
 <line x1="30.0" y1="356" x2="56.0" y2="356" stroke="#3fb950" stroke-width="3"/>
 <text x="64.0" y="360.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Nitromethane (coroutines), 1 worker</text>
 </svg>

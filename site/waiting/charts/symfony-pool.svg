@@ -19,11 +19,11 @@
 <text x="246.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">16</text>
 <text x="332.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">50</text>
 <text x="203.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">database connections allowed</text>
-<path d="M74.0,186.7 L160.0,128.3 L246.0,110.8 L332.0,121.8" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="74.0" cy="186.7" r="3.4" fill="#3fb950"/>
-<circle cx="160.0" cy="128.3" r="3.4" fill="#3fb950"/>
-<circle cx="246.0" cy="110.8" r="3.4" fill="#3fb950"/>
-<circle cx="332.0" cy="121.8" r="3.4" fill="#3fb950"/>
+<path d="M74.0,187.4 L160.0,133.7 L246.0,114.7 L332.0,121.3" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="74.0" cy="187.4" r="3.4" fill="#3fb950"/>
+<circle cx="160.0" cy="133.7" r="3.4" fill="#3fb950"/>
+<circle cx="246.0" cy="114.7" r="3.4" fill="#3fb950"/>
+<circle cx="332.0" cy="121.3" r="3.4" fill="#3fb950"/>
 <text x="414.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p50 latency</text>
 <line x1="414.0" y1="292.0" x2="672.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
 <text x="406.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -63,9 +63,9 @@
 <text x="926.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">16</text>
 <text x="1012.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">50</text>
 <text x="883.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">database connections allowed</text>
-<path d="M754.0,289.3 L840.0,290.2 L926.0,290.4 L1012.0,290.4" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="754.0" cy="289.3" r="3.4" fill="#3fb950"/>
-<circle cx="840.0" cy="290.2" r="3.4" fill="#3fb950"/>
+<path d="M754.0,289.2 L840.0,290.1 L926.0,290.4 L1012.0,290.4" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="754.0" cy="289.2" r="3.4" fill="#3fb950"/>
+<circle cx="840.0" cy="290.1" r="3.4" fill="#3fb950"/>
 <circle cx="926.0" cy="290.4" r="3.4" fill="#3fb950"/>
 <circle cx="1012.0" cy="290.4" r="3.4" fill="#3fb950"/>
 <line x1="30.0" y1="356" x2="56.0" y2="356" stroke="#3fb950" stroke-width="3"/>
