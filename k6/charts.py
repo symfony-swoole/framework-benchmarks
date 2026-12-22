@@ -189,7 +189,7 @@ def waiting(rows, families):
             waits = sorted({row['wait_ms'] for row in selected})
             files[f'{family}-external.svg'] = draw(
                 selected, 'wait_ms', waits, [f'{wait / 1000:g} s' for wait in waits], 'how long the other service takes',
-                (('rps', 'req/s', 'Requests served'), ('failed_percent', '%', 'Requests given up after 10 s'),
+                (('rps', 'req/s', 'Requests served'), ('failed_percent', '%', 'Requests that failed or were given up'),
                  ('p50_ms', 'ms', 'p50 latency'), ('peak_app_memory_mib', 'MiB', 'Peak memory')), 2,
                 f'{title}: every request waits for another service', '400 users, 1 vCPU', 'line')
         selected = chosen('users', family)
@@ -197,7 +197,7 @@ def waiting(rows, families):
             users = sorted({row['users'] for row in selected})
             files[f'{family}-users.svg'] = draw(
                 selected, 'users', users, [f'{count:,}' for count in users], 'users, each waiting 2 s for another service',
-                (('rps', 'req/s', 'Requests served'), ('failed_percent', '%', 'Requests given up after 10 s'),
+                (('rps', 'req/s', 'Requests served'), ('failed_percent', '%', 'Requests that failed or were given up'),
                  ('p50_ms', 'ms', 'p50 latency'), ('peak_app_memory_mib', 'MiB', 'Peak memory')), 2,
                 f'{title}: how many waiting users one CPU carries', '1 vCPU; the coroutine runner has 1 worker', 'line')
         selected = chosen('isolation', family)
@@ -207,7 +207,7 @@ def waiting(rows, families):
                 (('p50_ms', 'ms', 'p50 latency of the others'), ('p99_ms', 'ms', 'p99 latency of the others'),
                  ('rps', 'req/s', 'Visitors served'), ('peak_app_memory_mib', 'MiB', 'Peak memory')), 2,
                 f'{title}: one service slows down, and the visitors who do not use it',
-                f'{selected[0]["rate"]} visitors a second, 1 vCPU. Dashed: some were not served, or gave up.', 'bar',
+                f'{selected[0]["rate"]} visitors a second, 1 vCPU. Dashed: some were not served, or failed.', 'bar',
                 lambda row: row['failed_percent'] < 1 and row['rps'] >= 0.98 * row['rate'])
         selected = chosen('report', family)
         if selected:

@@ -163,7 +163,7 @@ The experiments are chosen for what coroutines are for. Where a request hardly w
 
 400 users, each sending the next request when the last one is answered, and giving up after 10 seconds. Every request first calls a service that takes this long, then reads the database. The most anyone could serve is 400 divided by the wait: 400 requests a second at one second, 200 at two. A runner that reaches that has nobody waiting for the application itself; its CPU shows how many more users it could take.
 
-| Runner | Workers | Service takes | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
+| Runner | Workers | Service takes | Served/s | Failed | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Symfony + swoole-bundle (coroutines) | 1 | 100 ms | 1,759.6 | 0% | 226 ms | 249 ms | 100% | 172 | 21 |
 | Symfony + swoole-bundle (coroutines) | 1 | 500 ms | 790.4 | 0% | 506 ms | 683 ms | 54% | 173 | 21 |
@@ -214,9 +214,9 @@ The experiments are chosen for what coroutines are for. Where a request hardly w
 
 #### Symfony: how many waiting users one CPU carries
 
-Every request calls a service that takes 2 seconds, and there are more and more users. "Of" is the most that many users could be served. A runner carries them while nobody gives up and half of the answers come within 0.5 seconds of the service's. Eight workers are left out: they serve four requests a second.
+Every request calls a service that takes 2 seconds, and there are more and more users. "Of" is the most that many users could be served. A runner carries them while no request fails and half of the answers come within 0.5 seconds of the service's. Eight workers are left out: they serve four requests a second.
 
-| Runner | Workers | Users | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
+| Runner | Workers | Users | Served/s | Failed | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Symfony + swoole-bundle (coroutines) | 1 | 400 | 200 of 200 | 0% | 2.0 s | 2.3 s | 14% | 162 | 21 |
 | Symfony + swoole-bundle (coroutines) | 1 | 1,000 | 500 of 500 | 0% | 2.0 s | 3.2 s | 37% | 294 | 21 |
@@ -265,7 +265,7 @@ Every request calls a service that takes 2 seconds, and there are more and more 
 
 300 visitors a second open a page that needs the database alone. Beside them, 20 requests a second call another service, which answers in 20 ms, and then slows down to 3 seconds. The numbers are the visitors': nothing they asked for became slower.
 
-| Runner | Workers | Service | Visitors served/s | Gave up | p50 | p99 | Peak RAM (MiB) |
+| Runner | Workers | Service | Visitors served/s | Failed | p50 | p99 | Peak RAM (MiB) |
 |---|---:|---|---:|---:|---:|---:|---:|
 | Symfony + swoole-bundle (coroutines) | 1 | answers in 20 ms | 300 of 300 | 0% | 4 ms | 5 ms | 96 |
 | Symfony + swoole-bundle (coroutines) | 1 | takes 3 s | 300 of 300 | 0% | 4 ms | 5 ms | 104 |
@@ -333,7 +333,7 @@ The standard feed, 40 users, one coroutine worker that may open this many connec
 
 400 users, each sending the next request when the last one is answered, and giving up after 10 seconds. Every request first calls a service that takes this long, then reads the database. The most anyone could serve is 400 divided by the wait: 400 requests a second at one second, 200 at two. A runner that reaches that has nobody waiting for the application itself; its CPU shows how many more users it could take.
 
-| Runner | Workers | Service takes | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
+| Runner | Workers | Service takes | Served/s | Failed | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Laravel + Nitromethane (coroutines) | 1 | 100 ms | 500.5 | 0% | 748 ms | 1.0 s | 100% | 165 | 20 |
 | Laravel + Nitromethane (coroutines) | 1 | 500 ms | 486.4 | 0% | 858 ms | 1.1 s | 99% | 231 | 20 |
@@ -368,9 +368,9 @@ The standard feed, 40 users, one coroutine worker that may open this many connec
 
 #### Laravel: how many waiting users one CPU carries
 
-Every request calls a service that takes 2 seconds, and there are more and more users. "Of" is the most that many users could be served. A runner carries them while nobody gives up and half of the answers come within 0.5 seconds of the service's. Eight workers are left out: they serve four requests a second.
+Every request calls a service that takes 2 seconds, and there are more and more users. "Of" is the most that many users could be served. A runner carries them while no request fails and half of the answers come within 0.5 seconds of the service's. Eight workers are left out: they serve four requests a second.
 
-| Runner | Workers | Users | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
+| Runner | Workers | Users | Served/s | Failed | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Laravel + Nitromethane (coroutines) | 1 | 400 | 200 of 200 | 0% | 2.0 s | 2.5 s | 38% | 215 | 20 |
 | Laravel + Nitromethane (coroutines) | 1 | 1,000 | 426 of 500 | 0% | 2.4 s | 3.2 s | 85% | 340 | 20 |
@@ -404,7 +404,7 @@ Every request calls a service that takes 2 seconds, and there are more and more 
 
 60 visitors a second open a page that needs the database alone. Beside them, 20 requests a second call another service, which answers in 20 ms, and then slows down to 3 seconds. The numbers are the visitors': nothing they asked for became slower.
 
-| Runner | Workers | Service | Visitors served/s | Gave up | p50 | p99 | Peak RAM (MiB) |
+| Runner | Workers | Service | Visitors served/s | Failed | p50 | p99 | Peak RAM (MiB) |
 |---|---:|---|---:|---:|---:|---:|---:|
 | Laravel + Nitromethane (coroutines) | 1 | answers in 20 ms | 60 of 60 | 0% | 10 ms | 12 ms | 138 |
 | Laravel + Nitromethane (coroutines) | 1 | takes 3 s | 60 of 60 | 0% | 10 ms | 12 ms | 146 |
@@ -451,7 +451,7 @@ The standard feed, 40 users, one coroutine worker that may open this many connec
 
 ![](site/waiting/charts/laravel-pool.svg)
 
-Medians of three trials. A request that was given up counts with the time its user waited.
+Medians of three trials. Failed: the user gave up after 10 seconds, or the server answered with an error or refused the request. Failed requests count in p50 and p99 with the time until they failed, so a server that refuses most requests at once shows a short p50.
 
 <!-- WAITING_RESULTS_END -->
 

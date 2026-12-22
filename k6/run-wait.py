@@ -51,7 +51,7 @@ def worker_counts(variant):
 
 EXTERNAL_MS, EXTERNAL_USERS, GIVE_UP_S = (100, 500, 1000, 2000), 400, 10
 USERS, USERS_MS = (400, 1000, 2000, 3000, 5000), 2000
-# A runner carries its users while nobody gives up and half of them wait at most this much longer than the service.
+# A runner carries its users while no request fails and half of them wait at most this much longer than the service.
 CARRIED_EXTRA_MS = 500
 SLOW_RATE, SLOW_MS = 20, {'fast': 20, 'slow': 3000}
 VISITORS = {'symfony': 300, 'laravel': 60}
@@ -312,7 +312,7 @@ def write_report(rows, machine):
                   'request first calls a service that takes this long, then reads the database. The most anyone could serve is '
                   f'{EXTERNAL_USERS} divided by the wait: {EXTERNAL_USERS} requests a second at one second, {EXTERNAL_USERS // 2} at two. A runner that '
                   'reaches that has nobody waiting for the application itself; its CPU shows how many more users it could take.', '',
-                  '| Runner | Workers | Service takes | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |',
+                  '| Runner | Workers | Service takes | Served/s | Failed | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |',
                   '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
         lines += [f'| {runner(row)} | {seconds(row["wait_ms"])} | {row["rps"]:,.1f} | {row["failed_percent"]:.0f}% | {seconds(row["p50_ms"])} | '
                   f'{seconds(row["p99_ms"])} | {row["app_cpu_percent"]:.0f}% | {row["peak_app_memory_mib"]:,.0f} | {row["db_connections"]:.0f} |'
@@ -321,9 +321,9 @@ def write_report(rows, machine):
 
         lines += [f'#### {title}: how many waiting users one CPU carries', '',
                   f'Every request calls a service that takes {USERS_MS / 1000:g} seconds, and there are more and more users. "Of" is the most that many users '
-                  f'could be served. A runner carries them while nobody gives up and half of the answers come within {CARRIED_EXTRA_MS / 1000:g} seconds of the service\'s. '
+                  f'could be served. A runner carries them while no request fails and half of the answers come within {CARRIED_EXTRA_MS / 1000:g} seconds of the service\'s. '
                   'Eight workers are left out: they serve four requests a second.', '',
-                  '| Runner | Workers | Users | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |',
+                  '| Runner | Workers | Users | Served/s | Failed | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |',
                   '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
         lines += [f'| {runner(row)} | {row["users"]:,} | {row["rps"]:,.0f} of {row["users"] * 1000 / USERS_MS:,.0f} | {row["failed_percent"]:.0f}% | {seconds(row["p50_ms"])} | '
                   f'{seconds(row["p99_ms"])} | {row["app_cpu_percent"]:.0f}% | {row["peak_app_memory_mib"]:,.0f} | {row["db_connections"]:.0f} |'
@@ -334,7 +334,7 @@ def write_report(rows, machine):
                   f'{VISITORS[family]} visitors a second open a page that needs the database alone. Beside them, {SLOW_RATE} requests a second call another '
                   f'service, which answers in {SLOW_MS["fast"]} ms, and then slows down to {SLOW_MS["slow"] / 1000:g} seconds. The numbers are the visitors\': '
                   'nothing they asked for became slower.', '',
-                  '| Runner | Workers | Service | Visitors served/s | Gave up | p50 | p99 | Peak RAM (MiB) |', '|---|---:|---|---:|---:|---:|---:|---:|']
+                  '| Runner | Workers | Service | Visitors served/s | Failed | p50 | p99 | Peak RAM (MiB) |', '|---|---:|---|---:|---:|---:|---:|---:|']
         lines += [f'| {runner(row)} | {"answers in 20 ms" if row["state"] == "fast" else "takes 3 s"} | {row["rps"]:,.0f} of {row["rate"]} | '
                   f'{row["failed_percent"]:.0f}% | {seconds(row["p50_ms"])} | {seconds(row["p99_ms"])} | {row["peak_app_memory_mib"]:,.0f} |'
                   for row in find('isolation', family)]
@@ -356,7 +356,7 @@ def write_report(rows, machine):
         lines += [f'| {row["label"]} | {row["pool"]} | {row["rps"]:,.0f} | {seconds(row["p50_ms"])} | {seconds(row["p99_ms"])} | {row["app_cpu_percent"]:.0f}% | '
                   f'{row["db_connections"]:.0f} |' for row in find('pool', family)]
         lines += ['', f'![](charts/{family}-pool.svg)', '']
-    lines.append('Medians of three trials. A request that was given up counts with the time its user waited.')
+    lines.append('Medians of three trials. Failed: the user gave up after 10 seconds, or the server answered with an error or refused the request. Failed requests count in p50 and p99 with the time until they failed, so a server that refuses most requests at once shows a short p50.')
     (RESULTS / 'charts').mkdir(parents=True, exist_ok=True)
     (RESULTS / 'summary.md').write_text('\n'.join(lines) + '\n')
     (RESULTS / 'data.json').write_text(json.dumps({'rows': data}, indent=1) + '\n')
