@@ -2,7 +2,10 @@
 
 An open, community-driven benchmark project comparing web frameworks, runtimes, and programming languages under identical workloads and resource constraints.
 
-[Explore the interactive benchmark tables](https://symfony-swoole.github.io/framework-benchmarks/).
+Explore the results on the [benchmark site](https://symfony-swoole.github.io/framework-benchmarks/):
+
+- [All runners on 1 and 2 CPUs](https://symfony-swoole.github.io/framework-benchmarks/cpu/), as interactive tables
+- [Workers against coroutines](https://symfony-swoole.github.io/framework-benchmarks/coroutines/), as charts and tables
 
 [![Benchmarks](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml/badge.svg)](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml)
 

@@ -117,3 +117,13 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12
 .article .chart { display: block; width: 100%; max-width: 1040px; height: auto; margin: 18px 0; border: 1px solid var(--border); border-radius: 14px; }
 .article table.plain { min-inline-size: 760px; }
 .article code { background: #161616; border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: .85em; }
+
+/* The front page: two cards, one for each set of results. */
+nav a[aria-current] { color: #ededed; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; margin-bottom: 64px; }
+.card { display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+.card:hover { border-color: #555; text-decoration: none; }
+.card h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: -.045em; font-weight: 650; margin: 0; }
+.card p { color: var(--text); line-height: 1.55; font-size: .95rem; margin: 0; max-width: 62ch; }
+.card-meta { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.card-action { margin-top: auto; padding-top: 6px; font-size: .95rem; font-weight: 600; }

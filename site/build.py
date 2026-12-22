@@ -101,17 +101,21 @@ def build():
     if not tables or len({re.search(r'<table id="([^"]+)"', one)[1] for one in tables}) != len(tables):
         raise ValueError("Expected one table for each category and latency")
 
-    template = (SITE / "index.html").read_text()
+    # The front page links to the two sets of results: these tables (cpu/) and the coroutine benchmarks (coroutines/).
+    coroutines = SITE / "coroutines/summary.md"
+    coroutine_run = re.search(r"/actions/runs/(\d+)", coroutines.read_text())[1] if coroutines.exists() else ""
     # A fork's site is its own: its results, its repository and its address (GITHUB_REPOSITORY in a workflow).
     owner, _, name = os.environ.get("GITHUB_REPOSITORY", "ihxnnxs/framework-benchmarks").partition("/")
-    template = template.replace("https://github.com/ihxnnxs/framework-benchmarks", f"https://github.com/{owner}/{name}")
-    template = template.replace("https://ihxnnxs.github.io/framework-benchmarks", f"https://{owner.lower()}.github.io/{name}")
-    page = template.replace("{{TABLES}}", "\n".join(tables))
-    page = page.replace("{{COUNT}}", str(count)).replace("{{RUN}}", run)
-    if (SITE / "coroutines/summary.md").exists():
-        page = page.replace('<nav aria-label="Resources">', '<nav aria-label="Resources">\n      <a href="coroutines/">Workers against coroutines</a>')
-    OUTPUT.mkdir(exist_ok=True)
-    (OUTPUT / "index.html").write_text(page)
+    for source, target in (("index.html", OUTPUT / "index.html"), ("cpu.html", OUTPUT / "cpu/index.html")):
+        page = (SITE / source).read_text()
+        page = page.replace("https://github.com/ihxnnxs/framework-benchmarks", f"https://github.com/{owner}/{name}")
+        page = page.replace("https://ihxnnxs.github.io/framework-benchmarks", f"https://{owner.lower()}.github.io/{name}")
+        if not coroutine_run:
+            page = re.sub(r"<!-- COROUTINES -->.*?<!-- /COROUTINES -->", "", page, flags=re.S)
+        page = page.replace("{{TABLES}}", "\n".join(tables)).replace("{{COUNT}}", str(count))
+        page = page.replace("{{RUN}}", run).replace("{{COROUTINE_RUN}}", coroutine_run)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page)
     for asset in ("style.css", "app.js", "social-preview.png"):
         shutil.copyfile(SITE / asset, OUTPUT / asset)
     (OUTPUT / ".nojekyll").touch()
@@ -172,7 +176,8 @@ def build_coroutines():
   <header class="site-header">
     <a class="wordmark" href="../">Framework Benchmarks</a>
     <nav aria-label="Resources">
-      <a href="../">All runners</a>
+      <a href="../cpu/">All runners</a>
+      <a href="./" aria-current="page">Workers against coroutines</a>
       <a class="github-link" href="https://github.com/{owner}/{name}">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>

@@ -40,13 +40,15 @@ def figure(title, subtitle, panels, legend, kind):
         x0 = 10 + number * panel_width + LEFT
         x1 = 10 + (number + 1) * panel_width - RIGHT
         y0, y1 = TOP + 34, TOP + PANEL_HEIGHT - BOTTOM
-        values = [v for series in panel['series'] for v in series['values'] if v is not None]
+        # Latency bars are scaled by the runners that kept up: the others' are seconds, and run off the top.
+        values = ([v for series in panel['series'] for v, kept in zip(series['values'], series['kept']) if v is not None and kept]
+                  if panel['unit'] == 'ms' and kind == 'bar' else [v for series in panel['series'] for v in series['values'] if v is not None])
         top = nice(max(values, default=1) * 1.05)
         out.append(text(x0, TOP + 18, panel['title'], 13, TEXT, weight='600'))
         for tick in range(5):
             y = y1 - (y1 - y0) * tick / 4
             out.append(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>')
-            out.append(text(x0 - 8, y + 4, f'{top * tick / 4:,.0f}', 11, MUTED, 'end'))
+            out.append(text(x0 - 8, y + 4, f'{top * tick / 4:,.1f}'.removesuffix('.0'), 11, MUTED, 'end'))
         out.append(text(x0 - 8, y0 - 12, panel['unit'], 11, MUTED, 'end'))
         labels = panel['labels']
         count = len(labels)
@@ -75,7 +77,15 @@ def figure(title, subtitle, panels, legend, kind):
                     if value is None:
                         continue
                     h = (y1 - y0) * min(value, top) / top
-                    out.append(f'<rect x="{x:.1f}" y="{y1 - h:.1f}" width="{bar - 2:.1f}" height="{h:.1f}" rx="2" fill="{series["color"]}"/>')
+                    kept, color = series['kept'][index], series['color']
+                    fill = f'fill="{color}"' if kept else f'fill="{color}" fill-opacity="0.12" stroke="{color}" stroke-dasharray="3 3"'
+                    out.append(f'<rect x="{x:.1f}" y="{y1 - h:.1f}" width="{bar - 2:.1f}" height="{h:.1f}" rx="2" {fill}/>')
+                    # Its value, upright: in the bar where it fits, above it where it does not.
+                    label = f'{value / 1000:.1f} s' if panel['unit'] == 'ms' and value >= 1000 else f'{value:.1f}' if value < 10 else f'{value:.0f}'
+                    inside = h > 44
+                    tx, ty = x + (bar - 2) / 2 + 3.5, y1 - h + 6 if inside else y1 - h - 5
+                    out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="10.5" font-weight="600" text-anchor="{"end" if inside else "start"}" '
+                               f'fill="{BACKGROUND if inside and kept else TEXT}" transform="rotate(-90 {tx:.1f} {ty:.1f})">{label}</text>')
     for index, (name, color, dash) in enumerate(legend):
         x = 30 + (index % 3) * ((WIDTH - 40) / 3)
         y = TOP + PANEL_HEIGHT + 22 + (index // 3) * 20
@@ -153,13 +163,14 @@ def charts(data):
                         for (variant,), (_, color, _) in styled.items():
                             own = {r['per_cpu']: r for r in rows if r['variant'] == variant and r['cpus'] == cpus}
                             coroutine = next(r for r in rows if r['variant'] == variant)['kind'] == 'coroutines'
-                            series.append(dict(color=color, values=[
-                                (lambda r: r[metric] if r and r['sustained'] else None)(own.get(1) if coroutine else own.get(step))
-                                for step in steps]))
+                            chosen = [own.get(1 if coroutine else step) for step in steps]
+                            series.append(dict(color=color, values=[r[metric] if r else None for r in chosen],
+                                               kept=[bool(r and r['sustained']) for r in chosen]))
                         rate = next((r['rate'] for r in rows if r['cpus'] == cpus), 0)
-                        panels.append(dict(title=f'{cpus} vCPU, {rate:,.0f} requests a second asked', labels=[str(step) for step in steps],
-                                           unit=unit, axis='blocking workers per CPU (no bar: the rate was not sustained)', series=series))
+                        panels.append(dict(title=f'{cpus} vCPU, {rate:,.0f} requests a second asked', labels=[f'{step} worker{"s" if step > 1 else ""}' for step in steps],
+                                           unit=unit, axis='blocking workers per CPU', series=series))
                     files[f'{payload}-{slug(family)}-load-{metric}.svg'] = figure(
-                        f'{family}: {what}', f'{note}; the coroutine runner has 1 worker per CPU throughout', panels,
+                        f'{family}: {what}', f'{note[0].upper()}{note[1:]}. Dashed: did not keep up with that rate in every trial, so requests queued. '
+                        'Coroutines: 1 worker per CPU throughout.', panels,
                         [(label, color, False) for label, color, _ in styled.values()], 'bar')
     return files

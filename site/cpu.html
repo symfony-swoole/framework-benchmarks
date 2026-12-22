@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Reproducible web framework benchmarks on one and two vCPUs, comparing full ORM, ORM projection and raw SQL performance.">
+  <title>All runners on 1 and 2 CPUs · Framework Benchmarks</title>
+  <link rel="canonical" href="https://ihxnnxs.github.io/framework-benchmarks/cpu/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ihxnnxs.github.io/framework-benchmarks/cpu/">
+  <meta property="og:title" content="Framework Benchmarks">
+  <meta property="og:description" content="Reproducible web framework benchmarks on one and two vCPUs, comparing full ORM, ORM projection and raw SQL performance.">
+  <meta property="og:image" content="https://ihxnnxs.github.io/framework-benchmarks/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Framework Benchmarks: compare 1 and 2 vCPU profiles, with separate Full ORM, ORM projection and Raw SQL rankings.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Framework Benchmarks">
+  <meta name="twitter:description" content="Reproducible web framework benchmarks on one and two vCPUs, comparing full ORM, ORM projection and raw SQL performance.">
+  <meta name="twitter:image" content="https://ihxnnxs.github.io/framework-benchmarks/social-preview.png">
+  <meta name="twitter:image:alt" content="Framework Benchmarks: compare 1 and 2 vCPU profiles, with separate Full ORM, ORM projection and Raw SQL rankings.">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../app.js" defer></script>
+</head>
+<body data-view="both">
+  <header class="site-header">
+    <a class="wordmark" href="../">Framework Benchmarks</a>
+    <nav aria-label="Resources">
+      <a href="./" aria-current="page">All runners</a>
+      <!-- COROUTINES --><a href="../coroutines/">Workers against coroutines</a><!-- /COROUTINES -->
+      <a href="https://github.com/ihxnnxs/framework-benchmarks#methodology">Methodology</a>
+      <a class="github-link" href="https://github.com/ihxnnxs/framework-benchmarks">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow"><span class="status-dot"></span> Latest complete benchmark <a href="https://github.com/ihxnnxs/framework-benchmarks/actions/runs/{{RUN}}">#{{RUN}}</a></div>
+      <h1>HTTP benchmarks<span>.</span></h1>
+      <p class="intro-description">Same workload, same resources. Compare {{COUNT}} framework and runtime configurations across one and two vCPUs.</p>
+      <div class="facts" aria-label="Benchmark environment">
+        <span>1 / 2 vCPU</span><span>4 GiB application</span><span>MySQL 8.4</span><span>zrk 3.0.5</span><span>3 × 60s runs</span>
+      </div>
+    </div>
+    <div class="toolbar" hidden>
+      <fieldset class="view-selector">
+        <legend>CPU profile</legend>
+        <div class="segmented">
+          <label><input type="radio" name="view" value="both" checked><span>Both</span></label>
+          <label><input type="radio" name="view" value="1"><span>1 vCPU</span></label>
+          <label><input type="radio" name="view" value="2"><span>2 vCPU</span></label>
+        </div>
+      </fieldset>
+      <label class="sort-core">Sort paired values by
+        <select id="sort-core">
+          <option value="1">1 vCPU</option>
+          <option value="2">2 vCPU</option>
+        </select>
+      </label>
+      <span class="pair-key"><b>1 vCPU</b> / <b>2 vCPU</b></span>
+    </div>
+    {{TABLES}}
+    <p class="footnote"><span class="limit-mark">*</span> Database or load generator reached 85% CPU in at least one capacity trial; scaling may be limited. Results are medians of three independent 60-second measurements per CPU profile.</p>
+    <p class="sr-only" role="status" id="sort-status"></p>
+  </main>
+  <footer><a href="https://github.com/ihxnnxs/framework-benchmarks">Open source. Reproducible benchmarks.</a><a href="https://github.com/ihxnnxs/framework-benchmarks/pulls">Contribute ↗</a></footer>
+</body>
+</html>
