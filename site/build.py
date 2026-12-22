@@ -1,5 +1,6 @@
 """Build the static leaderboard from the published README results."""
 
+import hashlib
 import html
 import os
 import pathlib
@@ -157,7 +158,9 @@ def build_coroutines():
             body.append(("</section>" if open_panel else "") + f'<section class="panel"><div class="panel-heading"><h2>{inline(line[5:])}</h2></div>')
             open_panel = True
         elif image:
-            body.append(f'<img class="chart" src="{image[1]}" alt="" loading="lazy">')
+            # The address changes with the chart, so that no browser shows a saved copy of an older one.
+            version = hashlib.sha256((source / image[1]).read_bytes()).hexdigest()[:10]
+            body.append(f'<img class="chart" src="{image[1]}?v={version}" alt="" loading="lazy">')
         elif line.strip():
             body.append(f"<p>{inline(line)}</p>")
     flush()

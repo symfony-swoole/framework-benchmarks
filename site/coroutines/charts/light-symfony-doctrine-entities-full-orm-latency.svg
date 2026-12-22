@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 478" width="1040" height="478" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Symfony, Doctrine entities (full ORM): throughput as the database gets further away">
-<rect width="1040" height="478" rx="14" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 498" width="1040" height="498" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Symfony, Doctrine entities (full ORM): throughput as the database gets further away">
+<rect width="1040" height="498" rx="14" fill="#0d1117"/>
 <text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Symfony, Doctrine entities (full ORM): throughput as the database gets further away</text>
 <text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">Requests a second, standard workload</text>
 <text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">1 vCPU</text>
@@ -124,16 +124,16 @@
 <circle cx="1012.0" cy="253.2" r="3.4" fill="#ffa657"/>
 <line x1="30.0" y1="406" x2="56.0" y2="406" stroke="#3fb950" stroke-width="3"/>
 <text x="64.0" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (coroutines, entities), 1 per CPU</text>
-<line x1="363.3333333333333" y1="406" x2="389.3333333333333" y2="406" stroke="#58a6ff" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="397.3" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (no coroutines, entities), 1 per CPU</text>
-<line x1="696.6666666666666" y1="406" x2="722.6666666666666" y2="406" stroke="#58a6ff" stroke-width="3"/>
-<text x="730.7" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (no coroutines, entities), 8 per CPU</text>
-<line x1="30.0" y1="426" x2="56.0" y2="426" stroke="#d2a8ff" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="64.0" y="430.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + Swoole (objects), 1 per CPU</text>
-<line x1="363.3333333333333" y1="426" x2="389.3333333333333" y2="426" stroke="#d2a8ff" stroke-width="3"/>
-<text x="397.3" y="430.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + Swoole (objects), 8 per CPU</text>
-<line x1="696.6666666666666" y1="426" x2="722.6666666666666" y2="426" stroke="#ffa657" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="730.7" y="430.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + FrankenPHP (objects), 1 per CPU</text>
-<line x1="30.0" y1="446" x2="56.0" y2="446" stroke="#ffa657" stroke-width="3"/>
-<text x="64.0" y="450.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + FrankenPHP (objects), 8 per CPU</text>
+<line x1="530.0" y1="406" x2="556.0" y2="406" stroke="#58a6ff" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="564.0" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (no coroutines, entities), 1 per CPU</text>
+<line x1="30.0" y1="426" x2="56.0" y2="426" stroke="#58a6ff" stroke-width="3"/>
+<text x="64.0" y="430.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (no coroutines, entities), 8 per CPU</text>
+<line x1="530.0" y1="426" x2="556.0" y2="426" stroke="#d2a8ff" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="564.0" y="430.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + Swoole (objects), 1 per CPU</text>
+<line x1="30.0" y1="446" x2="56.0" y2="446" stroke="#d2a8ff" stroke-width="3"/>
+<text x="64.0" y="450.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + Swoole (objects), 8 per CPU</text>
+<line x1="530.0" y1="446" x2="556.0" y2="446" stroke="#ffa657" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="564.0" y="450.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + FrankenPHP (objects), 1 per CPU</text>
+<line x1="30.0" y1="466" x2="56.0" y2="466" stroke="#ffa657" stroke-width="3"/>
+<text x="64.0" y="470.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + FrankenPHP (objects), 8 per CPU</text>
 </svg>

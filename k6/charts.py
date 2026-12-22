@@ -30,7 +30,9 @@ def text(x, y, value, size=12, color=TEXT, anchor='start', weight='400'):
 def figure(title, subtitle, panels, legend, kind):
     """Two or more panels side by side, each {title, labels, series: [{name, color, dash, values}], unit}."""
     panel_width = (WIDTH - 20) / len(panels)
-    legend_rows = (len(legend) + 2) // 3
+    # Three names a row, or two when one of them would run into the next.
+    columns = 2 if max((len(name) for name, _, _ in legend), default=0) > 46 else 3
+    legend_rows = (len(legend) + columns - 1) // columns
     height = TOP + PANEL_HEIGHT + 30 + legend_rows * 20
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" width="{WIDTH}" height="{height}" '
            f'font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="{html.escape(title)}">',
@@ -87,8 +89,8 @@ def figure(title, subtitle, panels, legend, kind):
                     out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="10.5" font-weight="600" text-anchor="{"end" if inside else "start"}" '
                                f'fill="{BACKGROUND if inside and kept else TEXT}" transform="rotate(-90 {tx:.1f} {ty:.1f})">{label}</text>')
     for index, (name, color, dash) in enumerate(legend):
-        x = 30 + (index % 3) * ((WIDTH - 40) / 3)
-        y = TOP + PANEL_HEIGHT + 22 + (index // 3) * 20
+        x = 30 + (index % columns) * ((WIDTH - 40) / columns)
+        y = TOP + PANEL_HEIGHT + 22 + (index // columns) * 20
         extra = ' stroke-dasharray="6 5"' if dash else ''
         out.append(f'<line x1="{x}" y1="{y - 4}" x2="{x + 26}" y2="{y - 4}" stroke="{color}" stroke-width="3"{extra}/>')
         out.append(text(x + 34, y, name, 12, TEXT))

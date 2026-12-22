@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 438" width="1040" height="438" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Laravel, Eloquent (full ORM): peak memory by worker count, database on the same host">
-<rect width="1040" height="438" rx="14" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 458" width="1040" height="458" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Laravel, Eloquent (full ORM): peak memory by worker count, database on the same host">
+<rect width="1040" height="458" rx="14" fill="#0d1117"/>
 <text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Laravel, Eloquent (full ORM): peak memory by worker count, database on the same host</text>
 <text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">standard workload</text>
 <text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">1 vCPU</text>
@@ -68,8 +68,8 @@
 <circle cx="1012.0" cy="238.8" r="3.4" fill="#d2a8ff"/>
 <line x1="30.0" y1="406" x2="56.0" y2="406" stroke="#3fb950" stroke-width="3" stroke-dasharray="6 5"/>
 <text x="64.0" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Nitromethane (coroutines) (1 worker per CPU)</text>
-<line x1="363.3333333333333" y1="406" x2="389.3333333333333" y2="406" stroke="#58a6ff" stroke-width="3"/>
-<text x="397.3" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole)</text>
-<line x1="696.6666666666666" y1="406" x2="722.6666666666666" y2="406" stroke="#d2a8ff" stroke-width="3"/>
-<text x="730.7" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP)</text>
+<line x1="530.0" y1="406" x2="556.0" y2="406" stroke="#58a6ff" stroke-width="3"/>
+<text x="564.0" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole)</text>
+<line x1="30.0" y1="426" x2="56.0" y2="426" stroke="#d2a8ff" stroke-width="3"/>
+<text x="64.0" y="430.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP)</text>
 </svg>
