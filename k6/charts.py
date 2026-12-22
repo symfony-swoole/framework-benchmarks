@@ -3,7 +3,7 @@
 import html
 import re
 
-COLORS = {'coroutines': '#3fb950', 0: '#58a6ff', 1: '#d2a8ff', 2: '#ffa657'}
+COLORS = {'coroutines': '#3fb950', 0: '#58a6ff', 1: '#d2a8ff', 2: '#ffa657', 3: '#ff7b72'}
 BACKGROUND, GRID, TEXT, MUTED = '#0d1117', '#30363d', '#e6edf3', '#8b949e'
 WIDTH, PANEL_HEIGHT, LEFT, RIGHT, TOP, BOTTOM = 1040, 280, 64, 18, 58, 46
 
@@ -147,7 +147,7 @@ def styles(rows, with_per_cpu):
         if row['variant'] not in order:
             order.append(row['variant'])
         blocking = [v for v in order if next(r for r in rows if r['variant'] == v)['kind'] != 'coroutines']
-        color = COLORS['coroutines'] if row['kind'] == 'coroutines' else COLORS[blocking.index(row['variant']) % 3]
+        color = COLORS['coroutines'] if row['kind'] == 'coroutines' else COLORS[blocking.index(row['variant']) % 4]
         label = row['label'] + (f', {row["per_cpu"]} per CPU' if with_per_cpu else '')
         styled[key] = (label, color, with_per_cpu and row['kind'] != 'coroutines' and row['per_cpu'] == 1)
     return styled
@@ -157,19 +157,21 @@ def waiting(rows, families):
     """{file name: svg} for the benchmarks of requests that wait (k6/run-wait.py)."""
     files = {}
     # The coroutine runner green; a blocking runner has a color, brighter with more workers.
-    shades = (('#1f5fae', '#58a6ff', '#b6d8ff'), ('#a8551a', '#ffa657', '#ffd9b3'))
+    shades = (('#1f5fae', '#58a6ff', '#b6d8ff'), ('#a8551a', '#ffa657', '#ffd9b3'), ('#8a2c86', '#c65fc1', '#e9a5e5', '#f8dcf6'))
 
     def chosen(experiment, family):
-        return [row for row in rows if row['experiment'] == experiment and row['family'] == family]
+        # Eight workers are in the tables: with them the charts would have a dozen lines.
+        return [row for row in rows if row['experiment'] == experiment and row['family'] == family and row['workers'] != 8]
 
     def series_of(selected):
         """{(variant, workers): (label, color)} in the rows' order."""
         blocking = list(dict.fromkeys(row['variant'] for row in selected if row['kind'] == 'blocking'))
-        counts = sorted({row['workers'] for row in selected if row['kind'] == 'blocking'})
+        counts = {variant: sorted({row['workers'] for row in selected if row['variant'] == variant}) for variant in blocking}
         return {(row['variant'], row['workers']): (
             row['label'] + (f', {row["workers"]} workers' if row['kind'] == 'blocking' else ', 1 worker'),
             COLORS['coroutines'] if row['kind'] == 'coroutines' else
-            shades[blocking.index(row['variant'])][counts.index(row['workers']) if len(counts) > 1 else 1]) for row in selected}
+            shades[blocking.index(row['variant'])][min(counts[row['variant']].index(row['workers']) + (counts[row['variant']][0] > 8), 3 if row['variant'] == 'symfony-fpm' else 2)
+                                                   if len(counts[row['variant']]) > 1 else 1]) for row in selected}
 
     def draw(selected, key, values, value_labels, axis, metrics, columns, title, subtitle, kind, kept=lambda row: True):
         styled = series_of(selected)

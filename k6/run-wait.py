@@ -10,7 +10,7 @@ Five experiments, on one vCPU, with the database a millisecond away:
   report     a page made from five database queries of 100 ms: one after the other, or at once
   pool       how many database connections a coroutine worker needs: 40 users share 4 to 50 of them
 
-Blocking runners have 8, 32 and 128 workers, coroutine runners one.
+Blocking runners have 8, 32 and 128 workers, PHP-FPM 256 as well, and coroutine runners one.
 """
 
 import argparse
@@ -38,10 +38,17 @@ sweep = load('benchmark_workers', 'run-workers.py')
 multicpu, ci, labels, charts = sweep.multicpu, sweep.ci, sweep.labels, sweep.charts
 RESULTS = ROOT / 'results/waiting'
 FAMILIES = {
-    'symfony': ('Symfony', ['symfony-swoole-bundle', 'symfony-swoole-bundle-blocking', 'symfony-frankenphp']),
+    'symfony': ('Symfony', ['symfony-swoole-bundle', 'symfony-swoole-bundle-blocking', 'symfony-frankenphp', 'symfony-fpm']),
     'laravel': ('Laravel', ['laravel-nitromethane', 'laravel-swoole', 'laravel']),
 }
 WORKERS = {'blocking': (8, 32, 128), 'coroutines': (1,)}
+
+
+def worker_counts(variant):
+    # PHP-FPM is what most PHP applications run on, so it gets the most workers.
+    return (8, 32, 128, 256) if variant == 'symfony-fpm' else WORKERS[sweep.RUNNERS[variant][1]]
+
+
 EXTERNAL_MS, EXTERNAL_USERS, GIVE_UP_S = (100, 500, 1000, 2000), 400, 10
 USERS, USERS_MS = (400, 1000, 2000, 3000, 5000), 2000
 # A runner carries its users while nobody gives up and half of them wait at most this much longer than the service.
@@ -129,7 +136,7 @@ def main():
                     variant: {'cpus': 1, 'cpuset': multicpu.APPLICATION_CPUSET[1]},
                     db: {'cpus': multicpu.DATABASE_CPUS, **rest}, db + '-latency': rest, 'slow-api': rest}}))
                 ci.compose('up', '-d', '--no-build', 'slow-api')
-                for workers in WORKERS[kind]:
+                for workers in worker_counts(variant):
                     rows += run_workers(args, variant, variable, kind, db, port, workers)
                     (RESULTS / 'trials.json').write_text(json.dumps(rows, indent=2) + '\n')
                 ci.compose('stop', capture_output=True)
@@ -240,7 +247,7 @@ def write_report(rows, machine):
         for family, (_, members) in FAMILIES.items():
             for variant in members:
                 kind = sweep.RUNNERS[variant][1]
-                for workers in WORKERS[kind]:
+                for workers in worker_counts(variant):
                     for value in values:
                         selected = pick(experiment=experiment, variant=variant, workers=workers, **{key: value})
                         if selected:
@@ -262,7 +269,7 @@ def write_report(rows, machine):
     lines = ['Most requests of a real application wait: for a payment provider, a search service, an AI model, a slow query. '
              'A blocking worker waits with them and serves nobody else; with coroutines the worker serves other requests '
              'meanwhile. These five experiments measure that, on one vCPU, with the database a millisecond away. Blocking '
-             'runners have 8, 32 and 128 workers, coroutine runners one.', '', machine, '']
+             'runners have 8, 32 and 128 workers (PHP-FPM 256 as well), coroutine runners one.', '', machine, '']
     lines += ['The experiments are chosen for what coroutines are for. Where a request hardly waits they gain little: '
               'see the workers against coroutines benchmarks, on the same applications.', '']
     for family, (title, _) in FAMILIES.items():
@@ -287,7 +294,7 @@ def write_report(rows, machine):
             users, label, workers = max(rest)
             lines += [f'- **Users one CPU carries while each waits two seconds:** {co[0]:,} with one coroutine worker. ' + (
                 f'{users:,} with the best blocking setup, {label} with {workers} workers.' if users else
-                f'With blocking workers, 128 of them included, not even the {USERS[0]} of the smallest test.')]
+                f'With blocking workers, however many, not even the {USERS[0]} of the smallest test.')]
         co = find('isolation', family, state='slow', kind='coroutines')
         rest = find('isolation', family, state='slow', kind='blocking')
         if co and rest:

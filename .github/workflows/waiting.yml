@@ -45,10 +45,10 @@ jobs:
           DURATION: ${{ inputs.duration }}
           MACHINES: ${{ inputs.machines }}
         run: |
-          echo "builds=$(python3 k6/build-matrix.py symfony-swoole-bundle,symfony-swoole-bundle-blocking,symfony-frankenphp,laravel-nitromethane,laravel-swoole,laravel)" >> "$GITHUB_OUTPUT"
+          echo "builds=$(python3 k6/build-matrix.py symfony-swoole-bundle,symfony-swoole-bundle-blocking,symfony-frankenphp,symfony-fpm,laravel-nitromethane,laravel-swoole,laravel)" >> "$GITHUB_OUTPUT"
           python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
           import json, os
-          tasks = [{"id": f"waiting-{family}-{t}", "minutes": 110, "results": "results/waiting",
+          tasks = [{"id": f"waiting-{family}-{t}", "minutes": 170 if family == "symfony" else 110, "results": "results/waiting",
                     "command": ["python3", "k6/run-wait.py", "--family", family, "--duration", os.environ["DURATION"], "--trial", str(t), "--prebuilt"]}
                    for t in range(1, int(os.environ["TRIALS"]) + 1) for family in ("symfony", "laravel")]
           print("tasks=" + json.dumps(tasks))

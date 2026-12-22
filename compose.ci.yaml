@@ -111,5 +111,7 @@ services:
     cpuset: "0"
   laravel-nitromethane-db:
     cpuset: "1"
+  symfony-fpm:
+    cpuset: "0"
   k6:
     cpuset: "2,3"

@@ -1,0 +1,17 @@
+# The Symfony application on nginx and PHP-FPM, tuned as FPM is for production: a fixed number of workers, OPcache
+# without timestamps and with the container preloaded, the tracing JIT, a unix socket, and database connections that
+# a worker keeps between requests. FPM boots the kernel for every request.
+FROM php:8.5-fpm-bookworm
+COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
+RUN install-php-extensions pdo_mysql opcache zip \
+    && apt-get update && apt-get install -y --no-install-recommends nginx-light && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+WORKDIR /app
+COPY . .
+# `persistent`: without it every request would connect to MySQL anew.
+RUN sed -i "s/^        server_version: .*/&\n        persistent: true/" config/packages/doctrine.yaml \
+    && composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --classmap-authoritative \
+    && DATABASE_URL=mysql://benchmark:benchmark@localhost:3306/benchmark php bin/console cache:warmup \
+    && cp fpm/nginx.conf /etc/nginx/nginx.conf && cp fpm/pool.conf /usr/local/etc/php-fpm.d/zz-benchmark.conf
+RUN printf 'opcache.enable_cli=1\nopcache.validate_timestamps=0\nopcache.memory_consumption=256\nopcache.max_accelerated_files=20000\nopcache.preload=/app/fpm/preload.php\nopcache.preload_user=root\nrealpath_cache_size=4096K\nrealpath_cache_ttl=600\ndate.timezone=UTC\n' > /usr/local/etc/php/conf.d/benchmark.ini
+CMD ["sh", "fpm/start.sh"]
