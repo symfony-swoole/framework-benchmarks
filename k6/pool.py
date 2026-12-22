@@ -83,7 +83,8 @@ def main():
         print(1 if static else len(open_tasks(tasks)))
         return
     if mode == 'verify':
-        found = {path.name for path in pathlib.Path(sys.argv[2]).glob('*/*') if path.is_dir() and next(path.rglob('trials.json'), None)}
+        # A task's directory is one or two levels down: one artifact alone is unpacked without a directory of its own.
+        found = {part for path in pathlib.Path(sys.argv[2]).rglob('trials.json') for part in path.parts}
         missing = [task['id'] for task in tasks if task['id'] not in found]
         if missing:
             raise SystemExit(f"No results for {len(missing)} of {len(tasks)} tasks; run this again for them: {', '.join(missing)}")
