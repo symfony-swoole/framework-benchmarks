@@ -214,6 +214,13 @@ def write_report(rows, machine):
     def name(variant):
         return labels.LABELS.get(variant, variant)
 
+    # Nobody can be served before the service has answered once, so that time does not count: with it, 400 users and
+    # two seconds would come to 187 requests a second where all 200 were served.
+    for row in rows:
+        if row['experiment'] == 'external' and row['served']:
+            seconds_measured = row['served'] / row['rps']
+            row['rps'] = row['served'] / (seconds_measured - row['wait_ms'] / 1000)
+
     data = []
     keys = {'external': ('wait_ms', EXTERNAL_MS), 'isolation': ('state', tuple(SLOW_MS)), 'report': ('users', REPORT_USERS), 'pool': ('pool', POOLS)}
     for experiment, (key, values) in keys.items():
@@ -272,7 +279,8 @@ def write_report(rows, machine):
         lines += [f'#### {title}: waiting for another service', '',
                   f'{EXTERNAL_USERS} users, each sending the next request when the last one is answered, and giving up after {GIVE_UP_S} seconds. Every '
                   'request first calls a service that takes this long, then reads the database. The most anyone could serve is '
-                  f'{EXTERNAL_USERS} divided by the wait: {EXTERNAL_USERS} requests a second at one second.', '',
+                  f'{EXTERNAL_USERS} divided by the wait: {EXTERNAL_USERS} requests a second at one second, {EXTERNAL_USERS // 2} at two. A runner that '
+                  'reaches that has nobody waiting for the application itself; its CPU shows how many more users it could take.', '',
                   '| Runner | Workers | Service takes | Served/s | Gave up | p50 | p99 | CPU used | Peak RAM (MiB) | DB connections |',
                   '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
         lines += [f'| {runner(row)} | {seconds(row["wait_ms"])} | {row["rps"]:,.1f} | {row["failed_percent"]:.0f}% | {seconds(row["p50_ms"])} | '

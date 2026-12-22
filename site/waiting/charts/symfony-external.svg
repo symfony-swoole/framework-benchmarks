@@ -19,41 +19,41 @@
 <text x="359.3" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1 s</text>
 <text x="502.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2 s</text>
 <text x="288.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">how long the other service takes</text>
-<path d="M74.0,117.3 L216.7,214.2 L359.3,253.3 L502.0,273.3" fill="none" stroke="#3fb950" stroke-width="2.4"/>
-<circle cx="74.0" cy="117.3" r="3.4" fill="#3fb950"/>
-<circle cx="216.7" cy="214.2" r="3.4" fill="#3fb950"/>
-<circle cx="359.3" cy="253.3" r="3.4" fill="#3fb950"/>
-<circle cx="502.0" cy="273.3" r="3.4" fill="#3fb950"/>
+<path d="M74.0,116.7 L216.7,212.9 L359.3,252.0 L502.0,272.0" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+<circle cx="74.0" cy="116.7" r="3.4" fill="#3fb950"/>
+<circle cx="216.7" cy="212.9" r="3.4" fill="#3fb950"/>
+<circle cx="359.3" cy="252.0" r="3.4" fill="#3fb950"/>
+<circle cx="502.0" cy="272.0" r="3.4" fill="#3fb950"/>
 <path d="M74.0,284.5 L216.7,291.3 L359.3,291.7 L502.0,291.9" fill="none" stroke="#1f5fae" stroke-width="2.4"/>
 <circle cx="74.0" cy="284.5" r="3.4" fill="#1f5fae"/>
 <circle cx="216.7" cy="291.3" r="3.4" fill="#1f5fae"/>
 <circle cx="359.3" cy="291.7" r="3.4" fill="#1f5fae"/>
 <circle cx="502.0" cy="291.9" r="3.4" fill="#1f5fae"/>
-<path d="M74.0,261.9 L216.7,285.7 L359.3,290.7 L502.0,291.5" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="261.9" r="3.4" fill="#58a6ff"/>
-<circle cx="216.7" cy="285.7" r="3.4" fill="#58a6ff"/>
-<circle cx="359.3" cy="290.7" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,261.8 L216.7,285.6 L359.3,290.6 L502.0,291.5" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="261.8" r="3.4" fill="#58a6ff"/>
+<circle cx="216.7" cy="285.6" r="3.4" fill="#58a6ff"/>
+<circle cx="359.3" cy="290.6" r="3.4" fill="#58a6ff"/>
 <circle cx="502.0" cy="291.5" r="3.4" fill="#58a6ff"/>
-<path d="M74.0,177.4 L216.7,266.9 L359.3,279.6 L502.0,286.4" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="177.4" r="3.4" fill="#b6d8ff"/>
-<circle cx="216.7" cy="266.9" r="3.4" fill="#b6d8ff"/>
-<circle cx="359.3" cy="279.6" r="3.4" fill="#b6d8ff"/>
-<circle cx="502.0" cy="286.4" r="3.4" fill="#b6d8ff"/>
-<path d="M74.0,284.5 L216.7,291.5 L359.3,291.8 L502.0,291.9" fill="none" stroke="#a8551a" stroke-width="2.4"/>
-<circle cx="74.0" cy="284.5" r="3.4" fill="#a8551a"/>
+<path d="M74.0,177.1 L216.7,266.5 L359.3,279.2 L502.0,286.0" fill="none" stroke="#b6d8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="177.1" r="3.4" fill="#b6d8ff"/>
+<circle cx="216.7" cy="266.5" r="3.4" fill="#b6d8ff"/>
+<circle cx="359.3" cy="279.2" r="3.4" fill="#b6d8ff"/>
+<circle cx="502.0" cy="286.0" r="3.4" fill="#b6d8ff"/>
+<path d="M74.0,284.4 L216.7,291.5 L359.3,291.8 L502.0,291.9" fill="none" stroke="#a8551a" stroke-width="2.4"/>
+<circle cx="74.0" cy="284.4" r="3.4" fill="#a8551a"/>
 <circle cx="216.7" cy="291.5" r="3.4" fill="#a8551a"/>
 <circle cx="359.3" cy="291.8" r="3.4" fill="#a8551a"/>
 <circle cx="502.0" cy="291.9" r="3.4" fill="#a8551a"/>
-<path d="M74.0,261.7 L216.7,285.7 L359.3,291.0 L502.0,291.6" fill="none" stroke="#ffa657" stroke-width="2.4"/>
-<circle cx="74.0" cy="261.7" r="3.4" fill="#ffa657"/>
-<circle cx="216.7" cy="285.7" r="3.4" fill="#ffa657"/>
+<path d="M74.0,261.6 L216.7,285.6 L359.3,291.0 L502.0,291.5" fill="none" stroke="#ffa657" stroke-width="2.4"/>
+<circle cx="74.0" cy="261.6" r="3.4" fill="#ffa657"/>
+<circle cx="216.7" cy="285.6" r="3.4" fill="#ffa657"/>
 <circle cx="359.3" cy="291.0" r="3.4" fill="#ffa657"/>
-<circle cx="502.0" cy="291.6" r="3.4" fill="#ffa657"/>
-<path d="M74.0,187.9 L216.7,267.2 L359.3,279.6 L502.0,286.0" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
-<circle cx="74.0" cy="187.9" r="3.4" fill="#ffd9b3"/>
-<circle cx="216.7" cy="267.2" r="3.4" fill="#ffd9b3"/>
-<circle cx="359.3" cy="279.6" r="3.4" fill="#ffd9b3"/>
-<circle cx="502.0" cy="286.0" r="3.4" fill="#ffd9b3"/>
+<circle cx="502.0" cy="291.5" r="3.4" fill="#ffa657"/>
+<path d="M74.0,187.5 L216.7,266.7 L359.3,279.2 L502.0,285.6" fill="none" stroke="#ffd9b3" stroke-width="2.4"/>
+<circle cx="74.0" cy="187.5" r="3.4" fill="#ffd9b3"/>
+<circle cx="216.7" cy="266.7" r="3.4" fill="#ffd9b3"/>
+<circle cx="359.3" cy="279.2" r="3.4" fill="#ffd9b3"/>
+<circle cx="502.0" cy="285.6" r="3.4" fill="#ffd9b3"/>
 <text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Requests given up after 10 s</text>
 <line x1="584.0" y1="292.0" x2="1012.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
 <text x="576.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>

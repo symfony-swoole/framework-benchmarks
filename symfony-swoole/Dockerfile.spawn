@@ -5,7 +5,11 @@ COPY . .
 
 # Seeding runs outside the HTTP coroutine lifecycle, without Spawn's PDO pool.
 # Spawn 0.2.3 does not expose the native compression size threshold.
-RUN cp spawn/composer.json spawn/composer.lock . \
+# This runner is not in the benchmarks of requests that wait, and has no HTTP client for their endpoints.
+RUN rm src/WaitController.php \
+    && sed -i '/^waiting:/,$d' config/routes.yaml \
+    && sed -i '/App.WaitController:/,+1d' config/services.yaml \
+    && cp spawn/composer.json spawn/composer.lock . \
     && cp spawn/server.php bin/spawn-server.php \
     && sed -i '/DoctrineBundle::class/a\    Spawn\\Symfony\\TrueAsyncBundle::class => ["prod" => true],' config/bundles.php \
     && sed -i "s/Kernel('prod', false)/Kernel('seed', false)/" bin/seed.php \
