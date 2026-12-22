@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 408" width="1040" height="408" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Symfony: a page of five 100 ms queries">
+<rect width="1040" height="408" rx="14" fill="#0d1117"/>
+<text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Symfony: a page of five 100 ms queries</text>
+<text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">1 vCPU</text>
+<text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Time for the page (p50)</text>
+<line x1="74.0" y1="292.0" x2="502.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="74.0" y1="242.0" x2="502.0" y2="242.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="246.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">200</text>
+<line x1="74.0" y1="192.0" x2="502.0" y2="192.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="196.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">400</text>
+<line x1="74.0" y1="142.0" x2="502.0" y2="142.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="146.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">600</text>
+<line x1="74.0" y1="92.0" x2="502.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">800</text>
+<text x="66.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">ms</text>
+<text x="181.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1 user</text>
+<text x="395.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">20 users</text>
+<text x="288.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="142.0" y="266.3" width="24.0" height="25.7" rx="2" fill="#3fb950"/>
+<text x="157.5" y="261.3" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 157.5 261.3)">103</text>
+<rect x="356.0" y="266.3" width="24.0" height="25.7" rx="2" fill="#3fb950"/>
+<text x="371.5" y="261.3" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 371.5 261.3)">103</text>
+<rect x="168.0" y="164.5" width="24.0" height="127.5" rx="2" fill="#58a6ff"/>
+<text x="183.5" y="170.5" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 183.5 170.5)">510</text>
+<rect x="382.0" y="164.1" width="24.0" height="127.9" rx="2" fill="#58a6ff"/>
+<text x="397.5" y="170.1" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 397.5 170.1)">512</text>
+<rect x="194.0" y="164.4" width="24.0" height="127.6" rx="2" fill="#ffa657"/>
+<text x="209.5" y="170.4" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 209.5 170.4)">510</text>
+<rect x="408.0" y="164.2" width="24.0" height="127.8" rx="2" fill="#ffa657"/>
+<text x="423.5" y="170.2" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 423.5 170.2)">511</text>
+<text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Pages served</text>
+<line x1="584.0" y1="292.0" x2="1012.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="584.0" y1="242.0" x2="1012.0" y2="242.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="246.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">200</text>
+<line x1="584.0" y1="192.0" x2="1012.0" y2="192.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="196.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">400</text>
+<line x1="584.0" y1="142.0" x2="1012.0" y2="142.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="146.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">600</text>
+<line x1="584.0" y1="92.0" x2="1012.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">800</text>
+<text x="576.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">pages/s</text>
+<text x="691.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1 user</text>
+<text x="905.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">20 users</text>
+<text x="798.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="652.0" y="289.6" width="24.0" height="2.4" rx="2" fill="#3fb950"/>
+<text x="667.5" y="284.6" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 667.5 284.6)">9.7</text>
+<rect x="866.0" y="243.4" width="24.0" height="48.5" rx="2" fill="#3fb950"/>
+<text x="881.5" y="249.4" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 881.5 249.4)">194</text>
+<rect x="678.0" y="291.5" width="24.0" height="0.5" rx="2" fill="#58a6ff"/>
+<text x="693.5" y="286.5" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 693.5 286.5)">1.9</text>
+<rect x="892.0" y="282.3" width="24.0" height="9.7" rx="2" fill="#58a6ff"/>
+<text x="907.5" y="277.3" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 907.5 277.3)">39</text>
+<rect x="704.0" y="291.5" width="24.0" height="0.5" rx="2" fill="#ffa657"/>
+<text x="719.5" y="286.5" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 719.5 286.5)">1.9</text>
+<rect x="918.0" y="282.3" width="24.0" height="9.7" rx="2" fill="#ffa657"/>
+<text x="933.5" y="277.3" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 933.5 277.3)">39</text>
+<line x1="30.0" y1="356" x2="56.0" y2="356" stroke="#3fb950" stroke-width="3"/>
+<text x="64.0" y="360.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (coroutines), 1 worker</text>
+<line x1="530.0" y1="356" x2="556.0" y2="356" stroke="#58a6ff" stroke-width="3"/>
+<text x="564.0" y="360.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (no coroutines), 32 workers</text>
+<line x1="30.0" y1="376" x2="56.0" y2="376" stroke="#ffa657" stroke-width="3"/>
+<text x="64.0" y="380.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + FrankenPHP, 32 workers</text>
+</svg>

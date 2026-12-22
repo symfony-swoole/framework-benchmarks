@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 708" width="1040" height="708" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Laravel: one service slows down, and the visitors who do not use it">
+<rect width="1040" height="708" rx="14" fill="#0d1117"/>
+<text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Laravel: one service slows down, and the visitors who do not use it</text>
+<text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">60 visitors a second, 1 vCPU. Dashed: some were not served, or gave up.</text>
+<text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p50 latency of the others</text>
+<line x1="74.0" y1="292.0" x2="502.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="74.0" y1="242.0" x2="502.0" y2="242.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="246.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">5</text>
+<line x1="74.0" y1="192.0" x2="502.0" y2="192.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="196.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">10</text>
+<line x1="74.0" y1="142.0" x2="502.0" y2="142.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="146.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">15</text>
+<line x1="74.0" y1="92.0" x2="502.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">20</text>
+<text x="66.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">ms</text>
+<text x="181.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service answers in 20 ms</text>
+<text x="395.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service takes 3 s</text>
+<text x="288.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="95.4" y="196.5" width="22.5" height="95.5" rx="2" fill="#3fb950"/>
+<text x="110.1" y="202.5" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 110.1 202.5)">9.5</text>
+<rect x="309.4" y="195.1" width="22.5" height="96.9" rx="2" fill="#3fb950"/>
+<text x="324.1" y="201.1" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 324.1 201.1)">9.7</text>
+<rect x="119.9" y="181.6" width="22.5" height="110.4" rx="2" fill="#1f5fae"/>
+<text x="134.6" y="187.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 134.6 187.6)">11</text>
+<rect x="333.9" y="92.0" width="22.5" height="200.0" rx="2" fill="#1f5fae" fill-opacity="0.12" stroke="#1f5fae" stroke-dasharray="3 3"/>
+<text x="348.6" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 348.6 98.0)">10.2 s</text>
+<rect x="144.3" y="179.6" width="22.5" height="112.4" rx="2" fill="#58a6ff"/>
+<text x="159.0" y="185.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 159.0 185.6)">11</text>
+<rect x="358.3" y="92.0" width="22.5" height="200.0" rx="2" fill="#58a6ff" fill-opacity="0.12" stroke="#58a6ff" stroke-dasharray="3 3"/>
+<text x="373.0" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 373.0 98.0)">1.9 s</text>
+<rect x="168.8" y="178.6" width="22.5" height="113.4" rx="2" fill="#b6d8ff"/>
+<text x="183.5" y="184.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 183.5 184.6)">11</text>
+<rect x="382.8" y="178.6" width="22.5" height="113.4" rx="2" fill="#b6d8ff"/>
+<text x="397.5" y="184.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 397.5 184.6)">11</text>
+<rect x="193.2" y="189.6" width="22.5" height="102.4" rx="2" fill="#a8551a"/>
+<text x="208.0" y="195.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 208.0 195.6)">10</text>
+<rect x="407.2" y="92.0" width="22.5" height="200.0" rx="2" fill="#a8551a" fill-opacity="0.12" stroke="#a8551a" stroke-dasharray="3 3"/>
+<text x="422.0" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 422.0 98.0)">13.6 s</text>
+<rect x="217.7" y="187.6" width="22.5" height="104.4" rx="2" fill="#ffa657"/>
+<text x="232.4" y="193.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 232.4 193.6)">10</text>
+<rect x="431.7" y="92.0" width="22.5" height="200.0" rx="2" fill="#ffa657" fill-opacity="0.12" stroke="#ffa657" stroke-dasharray="3 3"/>
+<text x="446.4" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 446.4 98.0)">2.9 s</text>
+<rect x="242.1" y="185.6" width="22.5" height="106.4" rx="2" fill="#ffd9b3"/>
+<text x="256.9" y="191.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 256.9 191.6)">11</text>
+<rect x="456.1" y="184.3" width="22.5" height="107.7" rx="2" fill="#ffd9b3"/>
+<text x="470.9" y="190.3" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 470.9 190.3)">11</text>
+<text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p99 latency of the others</text>
+<line x1="584.0" y1="292.0" x2="1012.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="584.0" y1="242.0" x2="1012.0" y2="242.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="246.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">5</text>
+<line x1="584.0" y1="192.0" x2="1012.0" y2="192.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="196.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">10</text>
+<line x1="584.0" y1="142.0" x2="1012.0" y2="142.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="146.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">15</text>
+<line x1="584.0" y1="92.0" x2="1012.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">20</text>
+<text x="576.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">ms</text>
+<text x="691.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service answers in 20 ms</text>
+<text x="905.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service takes 3 s</text>
+<text x="798.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="605.4" y="178.8" width="22.5" height="113.2" rx="2" fill="#3fb950"/>
+<text x="620.1" y="184.8" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 620.1 184.8)">11</text>
+<rect x="819.4" y="178.2" width="22.5" height="113.8" rx="2" fill="#3fb950"/>
+<text x="834.1" y="184.2" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 834.1 184.2)">11</text>
+<rect x="629.9" y="159.6" width="22.5" height="132.4" rx="2" fill="#1f5fae"/>
+<text x="644.6" y="165.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 644.6 165.6)">13</text>
+<rect x="843.9" y="92.0" width="22.5" height="200.0" rx="2" fill="#1f5fae" fill-opacity="0.12" stroke="#1f5fae" stroke-dasharray="3 3"/>
+<text x="858.6" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 858.6 98.0)">24.1 s</text>
+<rect x="654.3" y="156.4" width="22.5" height="135.6" rx="2" fill="#58a6ff"/>
+<text x="669.0" y="162.4" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 669.0 162.4)">14</text>
+<rect x="868.3" y="92.0" width="22.5" height="200.0" rx="2" fill="#58a6ff" fill-opacity="0.12" stroke="#58a6ff" stroke-dasharray="3 3"/>
+<text x="883.0" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 883.0 98.0)">20.4 s</text>
+<rect x="678.8" y="151.3" width="22.5" height="140.7" rx="2" fill="#b6d8ff"/>
+<text x="693.5" y="157.3" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 693.5 157.3)">14</text>
+<rect x="892.8" y="148.7" width="22.5" height="143.3" rx="2" fill="#b6d8ff"/>
+<text x="907.5" y="154.7" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 907.5 154.7)">14</text>
+<rect x="703.2" y="166.7" width="22.5" height="125.3" rx="2" fill="#a8551a"/>
+<text x="718.0" y="172.7" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 718.0 172.7)">13</text>
+<rect x="917.2" y="92.0" width="22.5" height="200.0" rx="2" fill="#a8551a" fill-opacity="0.12" stroke="#a8551a" stroke-dasharray="3 3"/>
+<text x="932.0" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 932.0 98.0)">24.6 s</text>
+<rect x="727.7" y="158.7" width="22.5" height="133.3" rx="2" fill="#ffa657"/>
+<text x="742.4" y="164.7" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 742.4 164.7)">13</text>
+<rect x="941.7" y="92.0" width="22.5" height="200.0" rx="2" fill="#ffa657" fill-opacity="0.12" stroke="#ffa657" stroke-dasharray="3 3"/>
+<text x="956.4" y="98.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 956.4 98.0)">20.8 s</text>
+<rect x="752.1" y="161.0" width="22.5" height="131.0" rx="2" fill="#ffd9b3"/>
+<text x="766.9" y="167.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 766.9 167.0)">13</text>
+<rect x="966.1" y="150.7" width="22.5" height="141.3" rx="2" fill="#ffd9b3"/>
+<text x="980.9" y="156.7" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 980.9 156.7)">14</text>
+<text x="74.0" y="356.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Visitors served</text>
+<line x1="74.0" y1="572.0" x2="502.0" y2="572.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="576.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="74.0" y1="522.0" x2="502.0" y2="522.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="526.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">1,000</text>
+<line x1="74.0" y1="472.0" x2="502.0" y2="472.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="476.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">2,000</text>
+<line x1="74.0" y1="422.0" x2="502.0" y2="422.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="426.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">3,000</text>
+<line x1="74.0" y1="372.0" x2="502.0" y2="372.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="376.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">4,000</text>
+<text x="66.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">req/s</text>
+<text x="181.0" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service answers in 20 ms</text>
+<text x="395.0" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service takes 3 s</text>
+<text x="288.0" y="608.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="95.4" y="569.0" width="22.5" height="3.0" rx="2" fill="#3fb950"/>
+<text x="110.1" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 110.1 564.0)">60</text>
+<rect x="309.4" y="569.0" width="22.5" height="3.0" rx="2" fill="#3fb950"/>
+<text x="324.1" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 324.1 564.0)">60</text>
+<rect x="119.9" y="569.0" width="22.5" height="3.0" rx="2" fill="#1f5fae"/>
+<text x="134.6" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 134.6 564.0)">60</text>
+<rect x="333.9" y="571.7" width="22.5" height="0.3" rx="2" fill="#1f5fae" fill-opacity="0.12" stroke="#1f5fae" stroke-dasharray="3 3"/>
+<text x="348.6" y="566.7" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 348.6 566.7)">5.0</text>
+<rect x="144.3" y="569.0" width="22.5" height="3.0" rx="2" fill="#58a6ff"/>
+<text x="159.0" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 159.0 564.0)">60</text>
+<rect x="358.3" y="571.2" width="22.5" height="0.8" rx="2" fill="#58a6ff" fill-opacity="0.12" stroke="#58a6ff" stroke-dasharray="3 3"/>
+<text x="373.0" y="566.2" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 373.0 566.2)">16</text>
+<rect x="168.8" y="569.0" width="22.5" height="3.0" rx="2" fill="#b6d8ff"/>
+<text x="183.5" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 183.5 564.0)">60</text>
+<rect x="382.8" y="569.0" width="22.5" height="3.0" rx="2" fill="#b6d8ff"/>
+<text x="397.5" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 397.5 564.0)">60</text>
+<rect x="193.2" y="569.0" width="22.5" height="3.0" rx="2" fill="#a8551a"/>
+<text x="208.0" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 208.0 564.0)">60</text>
+<rect x="407.2" y="571.8" width="22.5" height="0.2" rx="2" fill="#a8551a" fill-opacity="0.12" stroke="#a8551a" stroke-dasharray="3 3"/>
+<text x="422.0" y="566.8" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 422.0 566.8)">3.1</text>
+<rect x="217.7" y="569.0" width="22.5" height="3.0" rx="2" fill="#ffa657"/>
+<text x="232.4" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 232.4 564.0)">60</text>
+<rect x="431.7" y="571.3" width="22.5" height="0.7" rx="2" fill="#ffa657" fill-opacity="0.12" stroke="#ffa657" stroke-dasharray="3 3"/>
+<text x="446.4" y="566.3" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 446.4 566.3)">15</text>
+<rect x="242.1" y="569.0" width="22.5" height="3.0" rx="2" fill="#ffd9b3"/>
+<text x="256.9" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 256.9 564.0)">60</text>
+<rect x="456.1" y="569.0" width="22.5" height="3.0" rx="2" fill="#ffd9b3"/>
+<text x="470.9" y="564.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 470.9 564.0)">60</text>
+<text x="584.0" y="356.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Peak memory</text>
+<line x1="584.0" y1="572.0" x2="1012.0" y2="572.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="576.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="584.0" y1="522.0" x2="1012.0" y2="522.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="526.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">1,000</text>
+<line x1="584.0" y1="472.0" x2="1012.0" y2="472.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="476.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">2,000</text>
+<line x1="584.0" y1="422.0" x2="1012.0" y2="422.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="426.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">3,000</text>
+<line x1="584.0" y1="372.0" x2="1012.0" y2="372.0" stroke="#30363d" stroke-width="1"/>
+<text x="576.0" y="376.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">4,000</text>
+<text x="576.0" y="360.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">MiB</text>
+<text x="691.0" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service answers in 20 ms</text>
+<text x="905.0" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">service takes 3 s</text>
+<text x="798.0" y="608.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="605.4" y="565.1" width="22.5" height="6.9" rx="2" fill="#3fb950"/>
+<text x="620.1" y="560.1" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 620.1 560.1)">138</text>
+<rect x="819.4" y="564.7" width="22.5" height="7.3" rx="2" fill="#3fb950"/>
+<text x="834.1" y="559.7" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 834.1 559.7)">146</text>
+<rect x="629.9" y="556.8" width="22.5" height="15.2" rx="2" fill="#1f5fae"/>
+<text x="644.6" y="551.8" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 644.6 551.8)">304</text>
+<rect x="843.9" y="556.8" width="22.5" height="15.2" rx="2" fill="#1f5fae" fill-opacity="0.12" stroke="#1f5fae" stroke-dasharray="3 3"/>
+<text x="858.6" y="551.8" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 858.6 551.8)">304</text>
+<rect x="654.3" y="525.3" width="22.5" height="46.7" rx="2" fill="#58a6ff"/>
+<text x="669.0" y="531.3" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 669.0 531.3)">934</text>
+<rect x="868.3" y="525.3" width="22.5" height="46.7" rx="2" fill="#58a6ff" fill-opacity="0.12" stroke="#58a6ff" stroke-dasharray="3 3"/>
+<text x="883.0" y="531.3" font-size="10.5" font-weight="600" text-anchor="end" fill="#e6edf3" transform="rotate(-90 883.0 531.3)">934</text>
+<rect x="678.8" y="398.5" width="22.5" height="173.5" rx="2" fill="#b6d8ff"/>
+<text x="693.5" y="404.5" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 693.5 404.5)">3470</text>
+<rect x="892.8" y="398.4" width="22.5" height="173.6" rx="2" fill="#b6d8ff"/>
+<text x="907.5" y="404.4" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 907.5 404.4)">3471</text>
+<rect x="703.2" y="562.6" width="22.5" height="9.4" rx="2" fill="#a8551a"/>
+<text x="718.0" y="557.6" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 718.0 557.6)">189</text>
+<rect x="917.2" y="562.7" width="22.5" height="9.3" rx="2" fill="#a8551a" fill-opacity="0.12" stroke="#a8551a" stroke-dasharray="3 3"/>
+<text x="932.0" y="557.7" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 932.0 557.7)">186</text>
+<rect x="727.7" y="558.4" width="22.5" height="13.6" rx="2" fill="#ffa657"/>
+<text x="742.4" y="553.4" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 742.4 553.4)">273</text>
+<rect x="941.7" y="558.5" width="22.5" height="13.5" rx="2" fill="#ffa657" fill-opacity="0.12" stroke="#ffa657" stroke-dasharray="3 3"/>
+<text x="956.4" y="553.5" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 956.4 553.5)">270</text>
+<rect x="752.1" y="547.8" width="22.5" height="24.2" rx="2" fill="#ffd9b3"/>
+<text x="766.9" y="542.8" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 766.9 542.8)">485</text>
+<rect x="966.1" y="547.0" width="22.5" height="25.0" rx="2" fill="#ffd9b3"/>
+<text x="980.9" y="542.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 980.9 542.0)">500</text>
+<line x1="30.0" y1="636" x2="56.0" y2="636" stroke="#3fb950" stroke-width="3"/>
+<text x="64.0" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Nitromethane (coroutines), 1 worker</text>
+<line x1="363.3333333333333" y1="636" x2="389.3333333333333" y2="636" stroke="#1f5fae" stroke-width="3"/>
+<text x="397.3" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 8 workers</text>
+<line x1="696.6666666666666" y1="636" x2="722.6666666666666" y2="636" stroke="#58a6ff" stroke-width="3"/>
+<text x="730.7" y="640.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 32 workers</text>
+<line x1="30.0" y1="656" x2="56.0" y2="656" stroke="#b6d8ff" stroke-width="3"/>
+<text x="64.0" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (Swoole), 128 workers</text>
+<line x1="363.3333333333333" y1="656" x2="389.3333333333333" y2="656" stroke="#a8551a" stroke-width="3"/>
+<text x="397.3" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 8 workers</text>
+<line x1="696.6666666666666" y1="656" x2="722.6666666666666" y2="656" stroke="#ffa657" stroke-width="3"/>
+<text x="730.7" y="660.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 32 workers</text>
+<line x1="30.0" y1="676" x2="56.0" y2="676" stroke="#ffd9b3" stroke-width="3"/>
+<text x="64.0" y="680.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Octane (FrankenPHP), 128 workers</text>
+</svg>
