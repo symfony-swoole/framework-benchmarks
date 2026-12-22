@@ -16,6 +16,7 @@ import charts  # noqa: E402  (k6/charts.py)
 OUTPUT = ROOT / "_site"
 METRICS = [
     ("RPS", 1),
+    ("p50 (ms)", 2),
     ("p95 (ms)", 2),
     ("p99 (ms)", 2),
     ("CPU/request (ms)", 3),
@@ -57,15 +58,16 @@ def versioned(path, content):
 
 
 def chart(title, identifier, rows):
-    """The table's throughput, p99 and memory as one chart, written beside the page; its address."""
+    """The table's throughput, p50, p99 and memory as one chart, written beside the page; its address."""
     def column(index):
         return [[float(part) for part in row[index].split("/")] for row in rows]
 
     names = [re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", row[0]).removesuffix(" ⚠") for row in rows]
     metrics = [dict(title=name, unit=unit, format=form, one=[v[0] for v in column(index)], two=[v[1] for v in column(index)])
-               for index, name, unit, form in ((1, "Throughput", "requests a second, more is better", ",.0f"),
-                                               (3, "p99 latency", "ms, less is better", ",.0f"),
-                                               (5, "Peak memory", "MiB, less is better", ",.0f"))]
+               for index, name, unit, form in ((1, "Throughput", "req/s, more is better", ",.0f"),
+                                               (2, "p50 latency", "ms, less is better", ",.0f"),
+                                               (4, "p99 latency", "ms, less is better", ",.0f"),
+                                               (6, "Peak memory", "MiB, less is better", ",.0f"))]
     svg = charts.ranking(title, "Ranked by 1 vCPU throughput; medians of three runs, 40 connections", names, metrics).encode()
     (OUTPUT / "cpu/charts").mkdir(parents=True, exist_ok=True)
     (OUTPUT / "cpu/charts" / f"{identifier}.svg").write_bytes(svg)
@@ -90,7 +92,7 @@ def table(title, identifier, rows):
     </div>
     <span class="sort-hint" data-sort-hint>Ranked by 1 vCPU throughput</span>
   </div>
-  <img class="chart" src="{chart(title, identifier, rows)}" alt="{html.escape(title)}: throughput, p99 latency and peak memory; the values are in the table below" loading="lazy">
+  <img class="chart" src="{chart(title, identifier, rows)}" alt="{html.escape(title)}: throughput, p50 and p99 latency and peak memory; the values are in the table below" loading="lazy">
   <div class="table-scroll" role="region" aria-labelledby="{identifier}-title" tabindex="0">
     <table id="{identifier}" data-leaderboard="true">
       <caption class="sr-only">{html.escape(title)} benchmark results</caption>

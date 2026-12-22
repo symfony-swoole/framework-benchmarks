@@ -77,7 +77,7 @@ def measure(variant, port, cpus, phase, duration, directory, app, db, binary, pa
     p95 = next(line.split('=', 1)[1] for line in (directory / f'{phase}.log').read_text().splitlines()
                if line.startswith('p95_us='))
     result = dict(variant=variant, app_cpus=cpus, phase=phase, rps=report['achieved_rate'],
-                  p95_ms=float(p95)/1000, p99_ms=report['latency_us']['p99']/1000,
+                  p50_ms=report['latency_us']['p50']/1000, p95_ms=float(p95)/1000, p99_ms=report['latency_us']['p99']/1000,
                   app_cpu_ms_per_request=app_cpu/1000/report['requests'],
                   app_cpu_percent=app_cpu/1e6/elapsed*100, db_cpu_percent=db_cpu/1e6/elapsed*100,
                   generator_cpu_percent=client_cpu, peak_app_memory_mib=peak,
@@ -241,11 +241,11 @@ def write_report(rows, variants, repeats):
             if not ordered:
                 continue
             lines.extend([f'### {title}{ci.latency_title(latency)}', '',
-                          '| Framework/runtime | RPS | p95 (ms) | p99 (ms) | CPU/request (ms) | Peak RAM (MiB) | p95 at 50 RPS (ms) | zrk CPU % | DB CPU % |',
-                          '|---|---:|---:|---:|---:|---:|---:|---:|---:|'])
+                          '| Framework/runtime | RPS | p50 (ms) | p95 (ms) | p99 (ms) | CPU/request (ms) | Peak RAM (MiB) | p95 at 50 RPS (ms) | zrk CPU % | DB CPU % |',
+                          '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|'])
             for variant in ordered:
                 metrics = [pair(variant, 'capacity', metric, precision, latency) for metric, precision in
-                           [('rps', 1), ('p95_ms', 2), ('p99_ms', 2), ('app_cpu_ms_per_request', 3), ('peak_app_memory_mib', 1)]]
+                           [('rps', 1), ('p50_ms', 2), ('p95_ms', 2), ('p99_ms', 2), ('app_cpu_ms_per_request', 3), ('peak_app_memory_mib', 1)]]
                 metrics.append(pair(variant, 'latency', 'p95_ms', 2, latency))
                 metrics.extend(pair(variant, 'capacity', metric, 1, latency) for metric in ['generator_cpu_percent', 'db_cpu_percent'])
                 limited = any(not r['generator_headroom'] or not r['database_headroom']
