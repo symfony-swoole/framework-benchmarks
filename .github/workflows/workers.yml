@@ -146,7 +146,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          pattern: workers-results-${{ github.run_id }}-${{ github.run_attempt }}-*
+          pattern: workers-results-${{ github.run_id }}-*
           path: ${{ runner.temp }}/workers-results
       - name: Aggregate
         run: python3 k6/run-workers.py --summarize-dir "$RUNNER_TEMP/workers-results" >> "$GITHUB_STEP_SUMMARY"

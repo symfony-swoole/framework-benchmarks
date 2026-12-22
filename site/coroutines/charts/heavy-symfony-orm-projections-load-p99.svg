@@ -2,17 +2,17 @@
 <rect width="1040" height="458" rx="14" fill="#0d1117"/>
 <text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">Symfony, ORM projections: p99 latency at the same arrival rate</text>
 <text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">every request reads 0.5 MB; the coroutine runner has 1 worker per CPU throughout</text>
-<text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">1 vCPU, 734 requests a second asked</text>
+<text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">1 vCPU, 654 requests a second asked</text>
 <line x1="74.0" y1="342.0" x2="502.0" y2="342.0" stroke="#30363d" stroke-width="1"/>
 <text x="66.0" y="346.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
 <line x1="74.0" y1="279.5" x2="502.0" y2="279.5" stroke="#30363d" stroke-width="1"/>
-<text x="66.0" y="283.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">12</text>
+<text x="66.0" y="283.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">125</text>
 <line x1="74.0" y1="217.0" x2="502.0" y2="217.0" stroke="#30363d" stroke-width="1"/>
-<text x="66.0" y="221.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">25</text>
+<text x="66.0" y="221.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">250</text>
 <line x1="74.0" y1="154.5" x2="502.0" y2="154.5" stroke="#30363d" stroke-width="1"/>
-<text x="66.0" y="158.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">38</text>
+<text x="66.0" y="158.5" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">375</text>
 <line x1="74.0" y1="92.0" x2="502.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
-<text x="66.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">50</text>
+<text x="66.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">500</text>
 <text x="66.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">ms</text>
 <text x="116.8" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">1</text>
 <text x="202.4" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">2</text>
@@ -20,16 +20,16 @@
 <text x="373.6" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8</text>
 <text x="459.2" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">16</text>
 <text x="288.0" y="378.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU (no bar: the rate was not sustained)</text>
-<rect x="82.6" y="273.5" width="15.1" height="68.5" rx="2" fill="#3fb950"/>
-<rect x="168.2" y="273.5" width="15.1" height="68.5" rx="2" fill="#3fb950"/>
-<rect x="253.8" y="273.5" width="15.1" height="68.5" rx="2" fill="#3fb950"/>
-<rect x="339.4" y="273.5" width="15.1" height="68.5" rx="2" fill="#3fb950"/>
-<rect x="425.0" y="273.5" width="15.1" height="68.5" rx="2" fill="#3fb950"/>
-<rect x="356.5" y="221.7" width="15.1" height="120.3" rx="2" fill="#58a6ff"/>
-<rect x="442.1" y="263.4" width="15.1" height="78.6" rx="2" fill="#58a6ff"/>
-<rect x="373.6" y="235.7" width="15.1" height="106.3" rx="2" fill="#d2a8ff"/>
-<rect x="459.2" y="258.1" width="15.1" height="83.9" rx="2" fill="#d2a8ff"/>
-<text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">2 vCPU, 918 requests a second asked</text>
+<rect x="82.6" y="331.9" width="15.1" height="10.1" rx="2" fill="#3fb950"/>
+<rect x="168.2" y="331.9" width="15.1" height="10.1" rx="2" fill="#3fb950"/>
+<rect x="253.8" y="331.9" width="15.1" height="10.1" rx="2" fill="#3fb950"/>
+<rect x="339.4" y="331.9" width="15.1" height="10.1" rx="2" fill="#3fb950"/>
+<rect x="425.0" y="331.9" width="15.1" height="10.1" rx="2" fill="#3fb950"/>
+<rect x="356.5" y="204.2" width="15.1" height="137.8" rx="2" fill="#58a6ff"/>
+<rect x="442.1" y="329.8" width="15.1" height="12.2" rx="2" fill="#58a6ff"/>
+<rect x="373.6" y="312.7" width="15.1" height="29.3" rx="2" fill="#d2a8ff"/>
+<rect x="459.2" y="327.3" width="15.1" height="14.7" rx="2" fill="#d2a8ff"/>
+<text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">2 vCPU, 646 requests a second asked</text>
 <line x1="584.0" y1="342.0" x2="1012.0" y2="342.0" stroke="#30363d" stroke-width="1"/>
 <text x="576.0" y="346.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
 <line x1="584.0" y1="279.5" x2="1012.0" y2="279.5" stroke="#30363d" stroke-width="1"/>
@@ -47,17 +47,16 @@
 <text x="883.6" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8</text>
 <text x="969.2" y="360.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">16</text>
 <text x="798.0" y="378.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU (no bar: the rate was not sustained)</text>
-<rect x="592.6" y="245.6" width="15.1" height="96.4" rx="2" fill="#3fb950"/>
-<rect x="678.2" y="245.6" width="15.1" height="96.4" rx="2" fill="#3fb950"/>
-<rect x="763.8" y="245.6" width="15.1" height="96.4" rx="2" fill="#3fb950"/>
-<rect x="849.4" y="245.6" width="15.1" height="96.4" rx="2" fill="#3fb950"/>
-<rect x="935.0" y="245.6" width="15.1" height="96.4" rx="2" fill="#3fb950"/>
-<rect x="780.9" y="196.3" width="15.1" height="145.7" rx="2" fill="#58a6ff"/>
-<rect x="866.5" y="263.3" width="15.1" height="78.7" rx="2" fill="#58a6ff"/>
-<rect x="952.1" y="240.0" width="15.1" height="102.0" rx="2" fill="#58a6ff"/>
-<rect x="883.6" y="255.6" width="15.1" height="86.4" rx="2" fill="#d2a8ff"/>
-<rect x="969.2" y="251.6" width="15.1" height="90.4" rx="2" fill="#d2a8ff"/>
-<rect x="900.7" y="235.7" width="15.1" height="106.3" rx="2" fill="#ffa657"/>
+<rect x="592.6" y="243.9" width="15.1" height="98.1" rx="2" fill="#3fb950"/>
+<rect x="678.2" y="243.9" width="15.1" height="98.1" rx="2" fill="#3fb950"/>
+<rect x="763.8" y="243.9" width="15.1" height="98.1" rx="2" fill="#3fb950"/>
+<rect x="849.4" y="243.9" width="15.1" height="98.1" rx="2" fill="#3fb950"/>
+<rect x="935.0" y="243.9" width="15.1" height="98.1" rx="2" fill="#3fb950"/>
+<rect x="866.5" y="243.6" width="15.1" height="98.4" rx="2" fill="#58a6ff"/>
+<rect x="952.1" y="236.0" width="15.1" height="106.0" rx="2" fill="#58a6ff"/>
+<rect x="798.0" y="167.4" width="15.1" height="174.6" rx="2" fill="#d2a8ff"/>
+<rect x="883.6" y="245.8" width="15.1" height="96.2" rx="2" fill="#d2a8ff"/>
+<rect x="969.2" y="247.8" width="15.1" height="94.2" rx="2" fill="#d2a8ff"/>
 <line x1="30.0" y1="406" x2="56.0" y2="406" stroke="#3fb950" stroke-width="3"/>
 <text x="64.0" y="410.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony + swoole-bundle (coroutines)</text>
 <line x1="363.3333333333333" y1="406" x2="389.3333333333333" y2="406" stroke="#58a6ff" stroke-width="3"/>
