@@ -19,21 +19,21 @@
 <text x="359.3" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4 workers</text>
 <text x="502.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8 workers</text>
 <text x="288.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
-<path d="M74.0,208.1 L216.7,208.1 L359.3,208.1 L502.0,208.1" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
-<circle cx="74.0" cy="208.1" r="3.4" fill="#3fb950"/>
-<circle cx="216.7" cy="208.1" r="3.4" fill="#3fb950"/>
-<circle cx="359.3" cy="208.1" r="3.4" fill="#3fb950"/>
-<circle cx="502.0" cy="208.1" r="3.4" fill="#3fb950"/>
-<path d="M74.0,255.0 L216.7,241.6 L359.3,235.5 L502.0,238.9" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<path d="M74.0,208.2 L216.7,208.2 L359.3,208.2 L502.0,208.2" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="74.0" cy="208.2" r="3.4" fill="#3fb950"/>
+<circle cx="216.7" cy="208.2" r="3.4" fill="#3fb950"/>
+<circle cx="359.3" cy="208.2" r="3.4" fill="#3fb950"/>
+<circle cx="502.0" cy="208.2" r="3.4" fill="#3fb950"/>
+<path d="M74.0,255.0 L216.7,242.1 L359.3,235.5 L502.0,237.7" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
 <circle cx="74.0" cy="255.0" r="3.4" fill="#58a6ff"/>
-<circle cx="216.7" cy="241.6" r="3.4" fill="#58a6ff"/>
+<circle cx="216.7" cy="242.1" r="3.4" fill="#58a6ff"/>
 <circle cx="359.3" cy="235.5" r="3.4" fill="#58a6ff"/>
-<circle cx="502.0" cy="238.9" r="3.4" fill="#58a6ff"/>
-<path d="M74.0,251.5 L216.7,234.7 L359.3,225.1 L502.0,224.9" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="251.5" r="3.4" fill="#d2a8ff"/>
-<circle cx="216.7" cy="234.7" r="3.4" fill="#d2a8ff"/>
-<circle cx="359.3" cy="225.1" r="3.4" fill="#d2a8ff"/>
-<circle cx="502.0" cy="224.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="502.0" cy="237.7" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,253.2 L216.7,236.1 L359.3,228.1 L502.0,227.9" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="253.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="216.7" cy="236.1" r="3.4" fill="#d2a8ff"/>
+<circle cx="359.3" cy="228.1" r="3.4" fill="#d2a8ff"/>
+<circle cx="502.0" cy="227.9" r="3.4" fill="#d2a8ff"/>
 <text x="584.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Throughput, 2 vCPU</text>
 <line x1="584.0" y1="292.0" x2="1012.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
 <text x="576.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -51,21 +51,21 @@
 <text x="869.3" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4 workers</text>
 <text x="1012.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8 workers</text>
 <text x="798.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
-<path d="M584.0,171.6 L726.7,171.6 L869.3,171.6 L1012.0,171.6" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
-<circle cx="584.0" cy="171.6" r="3.4" fill="#3fb950"/>
-<circle cx="726.7" cy="171.6" r="3.4" fill="#3fb950"/>
-<circle cx="869.3" cy="171.6" r="3.4" fill="#3fb950"/>
-<circle cx="1012.0" cy="171.6" r="3.4" fill="#3fb950"/>
-<path d="M584.0,230.7 L726.7,217.6 L869.3,218.1 L1012.0,221.3" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="230.7" r="3.4" fill="#58a6ff"/>
-<circle cx="726.7" cy="217.6" r="3.4" fill="#58a6ff"/>
-<circle cx="869.3" cy="218.1" r="3.4" fill="#58a6ff"/>
-<circle cx="1012.0" cy="221.3" r="3.4" fill="#58a6ff"/>
-<path d="M584.0,220.3 L726.7,200.6 L869.3,192.3 L1012.0,191.4" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="220.3" r="3.4" fill="#d2a8ff"/>
-<circle cx="726.7" cy="200.6" r="3.4" fill="#d2a8ff"/>
-<circle cx="869.3" cy="192.3" r="3.4" fill="#d2a8ff"/>
-<circle cx="1012.0" cy="191.4" r="3.4" fill="#d2a8ff"/>
+<path d="M584.0,170.3 L726.7,170.3 L869.3,170.3 L1012.0,170.3" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="584.0" cy="170.3" r="3.4" fill="#3fb950"/>
+<circle cx="726.7" cy="170.3" r="3.4" fill="#3fb950"/>
+<circle cx="869.3" cy="170.3" r="3.4" fill="#3fb950"/>
+<circle cx="1012.0" cy="170.3" r="3.4" fill="#3fb950"/>
+<path d="M584.0,230.5 L726.7,217.0 L869.3,213.0 L1012.0,216.4" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="230.5" r="3.4" fill="#58a6ff"/>
+<circle cx="726.7" cy="217.0" r="3.4" fill="#58a6ff"/>
+<circle cx="869.3" cy="213.0" r="3.4" fill="#58a6ff"/>
+<circle cx="1012.0" cy="216.4" r="3.4" fill="#58a6ff"/>
+<path d="M584.0,220.9 L726.7,202.2 L869.3,193.9 L1012.0,190.8" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="220.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="726.7" cy="202.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="869.3" cy="193.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="1012.0" cy="190.8" r="3.4" fill="#d2a8ff"/>
 <text x="74.0" y="356.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p50 latency, 1 vCPU</text>
 <line x1="74.0" y1="572.0" x2="502.0" y2="572.0" stroke="#30363d" stroke-width="1"/>
 <text x="66.0" y="576.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -88,16 +88,16 @@
 <circle cx="216.7" cy="512.8" r="3.4" fill="#3fb950"/>
 <circle cx="359.3" cy="512.8" r="3.4" fill="#3fb950"/>
 <circle cx="502.0" cy="512.8" r="3.4" fill="#3fb950"/>
-<path d="M74.0,437.4 L216.7,473.5 L359.3,524.1 L502.0,486.0" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<path d="M74.0,437.4 L216.7,472.3 L359.3,483.1 L502.0,502.4" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
 <circle cx="74.0" cy="437.4" r="3.4" fill="#58a6ff"/>
-<circle cx="216.7" cy="473.5" r="3.4" fill="#58a6ff"/>
-<circle cx="359.3" cy="524.1" r="3.4" fill="#58a6ff"/>
-<circle cx="502.0" cy="486.0" r="3.4" fill="#58a6ff"/>
-<path d="M74.0,449.1 L216.7,485.1 L359.3,497.4 L502.0,497.7" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="449.1" r="3.4" fill="#d2a8ff"/>
-<circle cx="216.7" cy="485.1" r="3.4" fill="#d2a8ff"/>
-<circle cx="359.3" cy="497.4" r="3.4" fill="#d2a8ff"/>
-<circle cx="502.0" cy="497.7" r="3.4" fill="#d2a8ff"/>
+<circle cx="216.7" cy="472.3" r="3.4" fill="#58a6ff"/>
+<circle cx="359.3" cy="483.1" r="3.4" fill="#58a6ff"/>
+<circle cx="502.0" cy="502.4" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,443.5 L216.7,482.9 L359.3,494.0 L502.0,494.2" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="443.5" r="3.4" fill="#d2a8ff"/>
+<circle cx="216.7" cy="482.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="359.3" cy="494.0" r="3.4" fill="#d2a8ff"/>
+<circle cx="502.0" cy="494.2" r="3.4" fill="#d2a8ff"/>
 <text x="584.0" y="356.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p50 latency, 2 vCPU</text>
 <line x1="584.0" y1="572.0" x2="1012.0" y2="572.0" stroke="#30363d" stroke-width="1"/>
 <text x="576.0" y="576.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -115,21 +115,21 @@
 <text x="869.3" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4 workers</text>
 <text x="1012.0" y="590.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8 workers</text>
 <text x="798.0" y="608.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
-<path d="M584.0,530.7 L726.7,530.7 L869.3,530.7 L1012.0,530.7" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
-<circle cx="584.0" cy="530.7" r="3.4" fill="#3fb950"/>
-<circle cx="726.7" cy="530.7" r="3.4" fill="#3fb950"/>
-<circle cx="869.3" cy="530.7" r="3.4" fill="#3fb950"/>
-<circle cx="1012.0" cy="530.7" r="3.4" fill="#3fb950"/>
-<path d="M584.0,491.3 L726.7,501.7 L869.3,511.3 L1012.0,508.3" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="491.3" r="3.4" fill="#58a6ff"/>
-<circle cx="726.7" cy="501.7" r="3.4" fill="#58a6ff"/>
-<circle cx="869.3" cy="511.3" r="3.4" fill="#58a6ff"/>
-<circle cx="1012.0" cy="508.3" r="3.4" fill="#58a6ff"/>
-<path d="M584.0,502.7 L726.7,517.4 L869.3,522.0 L1012.0,522.6" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="502.7" r="3.4" fill="#d2a8ff"/>
-<circle cx="726.7" cy="517.4" r="3.4" fill="#d2a8ff"/>
-<circle cx="869.3" cy="522.0" r="3.4" fill="#d2a8ff"/>
-<circle cx="1012.0" cy="522.6" r="3.4" fill="#d2a8ff"/>
+<path d="M584.0,531.0 L726.7,531.0 L869.3,531.0 L1012.0,531.0" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="584.0" cy="531.0" r="3.4" fill="#3fb950"/>
+<circle cx="726.7" cy="531.0" r="3.4" fill="#3fb950"/>
+<circle cx="869.3" cy="531.0" r="3.4" fill="#3fb950"/>
+<circle cx="1012.0" cy="531.0" r="3.4" fill="#3fb950"/>
+<path d="M584.0,490.9 L726.7,526.1 L869.3,514.5 L1012.0,514.0" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="490.9" r="3.4" fill="#58a6ff"/>
+<circle cx="726.7" cy="526.1" r="3.4" fill="#58a6ff"/>
+<circle cx="869.3" cy="514.5" r="3.4" fill="#58a6ff"/>
+<circle cx="1012.0" cy="514.0" r="3.4" fill="#58a6ff"/>
+<path d="M584.0,502.1 L726.7,516.4 L869.3,521.2 L1012.0,522.7" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="502.1" r="3.4" fill="#d2a8ff"/>
+<circle cx="726.7" cy="516.4" r="3.4" fill="#d2a8ff"/>
+<circle cx="869.3" cy="521.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="1012.0" cy="522.7" r="3.4" fill="#d2a8ff"/>
 <text x="74.0" y="636.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p99 latency, 1 vCPU</text>
 <line x1="74.0" y1="852.0" x2="502.0" y2="852.0" stroke="#30363d" stroke-width="1"/>
 <text x="66.0" y="856.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -152,16 +152,16 @@
 <circle cx="216.7" cy="819.7" r="3.4" fill="#3fb950"/>
 <circle cx="359.3" cy="819.7" r="3.4" fill="#3fb950"/>
 <circle cx="502.0" cy="819.7" r="3.4" fill="#3fb950"/>
-<path d="M74.0,782.9 L216.7,753.3 L359.3,710.9 L502.0,704.0" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="782.9" r="3.4" fill="#58a6ff"/>
-<circle cx="216.7" cy="753.3" r="3.4" fill="#58a6ff"/>
-<circle cx="359.3" cy="710.9" r="3.4" fill="#58a6ff"/>
-<circle cx="502.0" cy="704.0" r="3.4" fill="#58a6ff"/>
-<path d="M74.0,788.3 L216.7,805.9 L359.3,811.0 L502.0,808.4" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="788.3" r="3.4" fill="#d2a8ff"/>
-<circle cx="216.7" cy="805.9" r="3.4" fill="#d2a8ff"/>
-<circle cx="359.3" cy="811.0" r="3.4" fill="#d2a8ff"/>
-<circle cx="502.0" cy="808.4" r="3.4" fill="#d2a8ff"/>
+<path d="M74.0,782.2 L216.7,752.3 L359.3,771.2 L502.0,723.8" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="782.2" r="3.4" fill="#58a6ff"/>
+<circle cx="216.7" cy="752.3" r="3.4" fill="#58a6ff"/>
+<circle cx="359.3" cy="771.2" r="3.4" fill="#58a6ff"/>
+<circle cx="502.0" cy="723.8" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,785.2 L216.7,803.8 L359.3,809.1 L502.0,806.9" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="785.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="216.7" cy="803.8" r="3.4" fill="#d2a8ff"/>
+<circle cx="359.3" cy="809.1" r="3.4" fill="#d2a8ff"/>
+<circle cx="502.0" cy="806.9" r="3.4" fill="#d2a8ff"/>
 <text x="584.0" y="636.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p99 latency, 2 vCPU</text>
 <line x1="584.0" y1="852.0" x2="1012.0" y2="852.0" stroke="#30363d" stroke-width="1"/>
 <text x="576.0" y="856.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -179,21 +179,21 @@
 <text x="869.3" y="870.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4 workers</text>
 <text x="1012.0" y="870.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8 workers</text>
 <text x="798.0" y="888.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
-<path d="M584.0,825.8 L726.7,825.8 L869.3,825.8 L1012.0,825.8" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
-<circle cx="584.0" cy="825.8" r="3.4" fill="#3fb950"/>
-<circle cx="726.7" cy="825.8" r="3.4" fill="#3fb950"/>
-<circle cx="869.3" cy="825.8" r="3.4" fill="#3fb950"/>
-<circle cx="1012.0" cy="825.8" r="3.4" fill="#3fb950"/>
-<path d="M584.0,779.8 L726.7,789.1 L869.3,764.9 L1012.0,761.7" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="779.8" r="3.4" fill="#58a6ff"/>
-<circle cx="726.7" cy="789.1" r="3.4" fill="#58a6ff"/>
-<circle cx="869.3" cy="764.9" r="3.4" fill="#58a6ff"/>
-<circle cx="1012.0" cy="761.7" r="3.4" fill="#58a6ff"/>
-<path d="M584.0,814.4 L726.7,822.6 L869.3,823.2 L1012.0,818.5" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="814.4" r="3.4" fill="#d2a8ff"/>
-<circle cx="726.7" cy="822.6" r="3.4" fill="#d2a8ff"/>
-<circle cx="869.3" cy="823.2" r="3.4" fill="#d2a8ff"/>
-<circle cx="1012.0" cy="818.5" r="3.4" fill="#d2a8ff"/>
+<path d="M584.0,826.0 L726.7,826.0 L869.3,826.0 L1012.0,826.0" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="584.0" cy="826.0" r="3.4" fill="#3fb950"/>
+<circle cx="726.7" cy="826.0" r="3.4" fill="#3fb950"/>
+<circle cx="869.3" cy="826.0" r="3.4" fill="#3fb950"/>
+<circle cx="1012.0" cy="826.0" r="3.4" fill="#3fb950"/>
+<path d="M584.0,795.1 L726.7,764.7 L869.3,752.6 L1012.0,763.4" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="795.1" r="3.4" fill="#58a6ff"/>
+<circle cx="726.7" cy="764.7" r="3.4" fill="#58a6ff"/>
+<circle cx="869.3" cy="752.6" r="3.4" fill="#58a6ff"/>
+<circle cx="1012.0" cy="763.4" r="3.4" fill="#58a6ff"/>
+<path d="M584.0,814.1 L726.7,822.0 L869.3,822.9 L1012.0,819.8" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="814.1" r="3.4" fill="#d2a8ff"/>
+<circle cx="726.7" cy="822.0" r="3.4" fill="#d2a8ff"/>
+<circle cx="869.3" cy="822.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="1012.0" cy="819.8" r="3.4" fill="#d2a8ff"/>
 <text x="74.0" y="916.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Peak memory, 1 vCPU</text>
 <line x1="74.0" y1="1132.0" x2="502.0" y2="1132.0" stroke="#30363d" stroke-width="1"/>
 <text x="66.0" y="1136.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -211,21 +211,21 @@
 <text x="359.3" y="1150.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4 workers</text>
 <text x="502.0" y="1150.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8 workers</text>
 <text x="288.0" y="1168.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
-<path d="M74.0,1098.3 L216.7,1098.3 L359.3,1098.3 L502.0,1098.3" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
-<circle cx="74.0" cy="1098.3" r="3.4" fill="#3fb950"/>
-<circle cx="216.7" cy="1098.3" r="3.4" fill="#3fb950"/>
-<circle cx="359.3" cy="1098.3" r="3.4" fill="#3fb950"/>
-<circle cx="502.0" cy="1098.3" r="3.4" fill="#3fb950"/>
-<path d="M74.0,1103.5 L216.7,1097.2 L359.3,1085.1 L502.0,1060.3" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<path d="M74.0,1098.8 L216.7,1098.8 L359.3,1098.8 L502.0,1098.8" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="74.0" cy="1098.8" r="3.4" fill="#3fb950"/>
+<circle cx="216.7" cy="1098.8" r="3.4" fill="#3fb950"/>
+<circle cx="359.3" cy="1098.8" r="3.4" fill="#3fb950"/>
+<circle cx="502.0" cy="1098.8" r="3.4" fill="#3fb950"/>
+<path d="M74.0,1103.5 L216.7,1097.2 L359.3,1085.0 L502.0,1060.5" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
 <circle cx="74.0" cy="1103.5" r="3.4" fill="#58a6ff"/>
 <circle cx="216.7" cy="1097.2" r="3.4" fill="#58a6ff"/>
-<circle cx="359.3" cy="1085.1" r="3.4" fill="#58a6ff"/>
-<circle cx="502.0" cy="1060.3" r="3.4" fill="#58a6ff"/>
-<path d="M74.0,1100.3 L216.7,1098.2 L359.3,1094.6 L502.0,1086.3" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="74.0" cy="1100.3" r="3.4" fill="#d2a8ff"/>
-<circle cx="216.7" cy="1098.2" r="3.4" fill="#d2a8ff"/>
-<circle cx="359.3" cy="1094.6" r="3.4" fill="#d2a8ff"/>
-<circle cx="502.0" cy="1086.3" r="3.4" fill="#d2a8ff"/>
+<circle cx="359.3" cy="1085.0" r="3.4" fill="#58a6ff"/>
+<circle cx="502.0" cy="1060.5" r="3.4" fill="#58a6ff"/>
+<path d="M74.0,1099.2 L216.7,1096.1 L359.3,1092.5 L502.0,1086.5" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="74.0" cy="1099.2" r="3.4" fill="#d2a8ff"/>
+<circle cx="216.7" cy="1096.1" r="3.4" fill="#d2a8ff"/>
+<circle cx="359.3" cy="1092.5" r="3.4" fill="#d2a8ff"/>
+<circle cx="502.0" cy="1086.5" r="3.4" fill="#d2a8ff"/>
 <text x="584.0" y="916.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Peak memory, 2 vCPU</text>
 <line x1="584.0" y1="1132.0" x2="1012.0" y2="1132.0" stroke="#30363d" stroke-width="1"/>
 <text x="576.0" y="1136.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
@@ -243,21 +243,21 @@
 <text x="869.3" y="1150.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">4 workers</text>
 <text x="1012.0" y="1150.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">8 workers</text>
 <text x="798.0" y="1168.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400">blocking workers per CPU</text>
-<path d="M584.0,1095.0 L726.7,1095.0 L869.3,1095.0 L1012.0,1095.0" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
-<circle cx="584.0" cy="1095.0" r="3.4" fill="#3fb950"/>
-<circle cx="726.7" cy="1095.0" r="3.4" fill="#3fb950"/>
-<circle cx="869.3" cy="1095.0" r="3.4" fill="#3fb950"/>
-<circle cx="1012.0" cy="1095.0" r="3.4" fill="#3fb950"/>
-<path d="M584.0,1097.2 L726.7,1085.1 L869.3,1060.5 L1012.0,1011.6" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+<path d="M584.0,1094.9 L726.7,1094.9 L869.3,1094.9 L1012.0,1094.9" fill="none" stroke="#3fb950" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="584.0" cy="1094.9" r="3.4" fill="#3fb950"/>
+<circle cx="726.7" cy="1094.9" r="3.4" fill="#3fb950"/>
+<circle cx="869.3" cy="1094.9" r="3.4" fill="#3fb950"/>
+<circle cx="1012.0" cy="1094.9" r="3.4" fill="#3fb950"/>
+<path d="M584.0,1097.2 L726.7,1085.0 L869.3,1060.2 L1012.0,1011.7" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
 <circle cx="584.0" cy="1097.2" r="3.4" fill="#58a6ff"/>
-<circle cx="726.7" cy="1085.1" r="3.4" fill="#58a6ff"/>
-<circle cx="869.3" cy="1060.5" r="3.4" fill="#58a6ff"/>
-<circle cx="1012.0" cy="1011.6" r="3.4" fill="#58a6ff"/>
-<path d="M584.0,1095.2 L726.7,1092.8 L869.3,1085.6 L1012.0,1071.4" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
-<circle cx="584.0" cy="1095.2" r="3.4" fill="#d2a8ff"/>
-<circle cx="726.7" cy="1092.8" r="3.4" fill="#d2a8ff"/>
-<circle cx="869.3" cy="1085.6" r="3.4" fill="#d2a8ff"/>
-<circle cx="1012.0" cy="1071.4" r="3.4" fill="#d2a8ff"/>
+<circle cx="726.7" cy="1085.0" r="3.4" fill="#58a6ff"/>
+<circle cx="869.3" cy="1060.2" r="3.4" fill="#58a6ff"/>
+<circle cx="1012.0" cy="1011.7" r="3.4" fill="#58a6ff"/>
+<path d="M584.0,1094.5 L726.7,1091.5 L869.3,1085.9 L1012.0,1073.3" fill="none" stroke="#d2a8ff" stroke-width="2.4"/>
+<circle cx="584.0" cy="1094.5" r="3.4" fill="#d2a8ff"/>
+<circle cx="726.7" cy="1091.5" r="3.4" fill="#d2a8ff"/>
+<circle cx="869.3" cy="1085.9" r="3.4" fill="#d2a8ff"/>
+<circle cx="1012.0" cy="1073.3" r="3.4" fill="#d2a8ff"/>
 <line x1="30.0" y1="1196" x2="56.0" y2="1196" stroke="#3fb950" stroke-width="3" stroke-dasharray="6 5"/>
 <text x="64.0" y="1200.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel + Nitromethane (coroutines)</text>
 <line x1="363.3333333333333" y1="1196" x2="389.3333333333333" y2="1196" stroke="#58a6ff" stroke-width="3"/>

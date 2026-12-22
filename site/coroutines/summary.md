@@ -1,6 +1,6 @@
-Latest complete run: [GitHub Actions #50930466524](https://github.com/symfony-swoole/framework-benchmarks/actions/runs/50930466524).
+Latest complete run: [GitHub Actions #51094377642](https://github.com/symfony-swoole/framework-benchmarks/actions/runs/51094377642).
 
-What coroutines change, measured on applications that run with blocking workers and with coroutines. A blocking worker serves one request at a time and is idle while it waits for the database; a coroutine worker serves many, so one worker for each CPU is all it needs. Each experiment runs twice: with the benchmark's standard workload, and with every request also reading half a megabyte from MySQL. Paired values are **1 vCPU / 2 vCPU**; peak RAM is the application container's.
+What coroutines change, measured on applications that run with blocking workers and with coroutines. A blocking worker serves one request at a time and is idle while it waits for the database; a coroutine worker serves many, so one worker for each CPU is all it needs. Each experiment runs twice: with the benchmark's standard workload, and with every request also reading half a megabyte from MySQL. Paired values are **1 vCPU / 2 vCPU**; peak RAM is the application container's. All of it measured on one CPU type: Intel(R) Xeon(R) 6975P-C.
 
 ### Standard workload
 
@@ -12,20 +12,20 @@ With the database on the same host a query costs almost no waiting, so blocking 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 2067.2 / 3345.2 | 18.98 / 7.75 | 24.38 / 25.51 | 100 / 199 | 0.484 / 0.596 | 75.3 / 86.6 |
-| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 2158.7 / 3375.5 | 11.87 / 11.84 | 41.97 / 17.82 | 100 / 200 | 0.463 / 0.592 | 86.9 / 95.2 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 1611.5 / 2565.6 | 24.68 / 15.66 | 31.06 / 30.09 | 77 / 149 | 0.476 / 0.584 | 59.0 / 62.1 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 2043.9 / 3273.3 | 16.63 / 10.42 | 39.34 / 33.46 | 94 / 188 | 0.458 / 0.584 | 62.5 / 69.0 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 2121.2 / 3363.1 | 14.85 / 10.52 | 49.78 / 33.65 | 100 / 199 | 0.471 / 0.592 | 68.9 / 81.0 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 2055.0 / 3312.8 | 17.93 / 9.79 | 44.56 / 40.72 | 100 / 199 | 0.487 / 0.602 | 80.6 / 103.0 |
-| Symfony + Swoole | blocking | 1 | 1704.7 / 2690.3 | 23.34 / 14.84 | 28.89 / 30.58 | 75 / 148 | 0.442 / 0.550 | 46.0 / 49.6 |
-| Symfony + Swoole | blocking | 2 | 2163.0 / 3461.6 | 18.39 / 9.42 | 36.43 / 34.90 | 93 / 188 | 0.431 / 0.552 | 48.9 / 56.0 |
-| Symfony + Swoole | blocking | 4 | 2232.6 / 3521.9 | 11.59 / 9.89 | 56.46 / 32.71 | 100 / 199 | 0.447 / 0.565 | 55.5 / 69.2 |
-| Symfony + Swoole | blocking | 8 | 2150.2 / 3373.6 | 16.47 / 9.77 | 46.80 / 35.92 | 100 / 199 | 0.465 / 0.591 | 69.0 / 94.7 |
-| Symfony + FrankenPHP | blocking | 1 | 1351.8 / 2272.2 | 29.21 / 17.38 | 35.18 / 21.35 | 91 / 170 | 0.672 / 0.768 | 56.1 / 67.7 |
-| Symfony + FrankenPHP | blocking | 2 | 1655.5 / 2668.9 | 23.98 / 14.87 | 28.70 / 18.47 | 97 / 194 | 0.585 / 0.737 | 72.0 / 85.2 |
-| Symfony + FrankenPHP | blocking | 4 | 1981.9 / 2735.4 | 20.18 / 14.55 | 28.82 / 23.34 | 100 / 198 | 0.503 / 0.728 | 101.2 / 125.8 |
-| Symfony + FrankenPHP | blocking | 8 | 1393.0 / 2714.6 | 28.97 / 14.71 | 42.77 / 25.59 | 78 / 198 | 0.562 / 0.731 | 74.9 / 128.0 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 2106.3 / 3482.0 | 18.60 / 11.32 | 23.82 / 21.13 | 100 / 199 | 0.475 / 0.573 | 74.9 / 84.7 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 2216.3 / 3438.3 | 16.41 / 11.60 | 30.65 / 23.93 | 100 / 200 | 0.451 / 0.580 | 86.3 / 94.7 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 1638.7 / 2617.3 | 24.28 / 15.35 | 29.67 / 27.10 | 77 / 149 | 0.467 / 0.569 | 58.9 / 62.0 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 2068.7 / 3358.3 | 19.21 / 9.62 | 37.55 / 33.10 | 94 / 191 | 0.453 / 0.564 | 62.5 / 68.7 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 2168.4 / 3446.6 | 12.68 / 10.13 | 57.20 / 32.74 | 100 / 199 | 0.460 / 0.577 | 68.3 / 80.1 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 2099.1 / 3403.2 | 17.30 / 9.52 | 49.97 / 39.09 | 100 / 200 | 0.476 / 0.585 | 80.4 / 103.9 |
+| Symfony + Swoole | blocking | 1 | 1734.8 / 2758.2 | 22.92 / 14.68 | 28.98 / 26.31 | 75 / 148 | 0.434 / 0.536 | 45.7 / 49.8 |
+| Symfony + Swoole | blocking | 2 | 2203.9 / 3508.7 | 18.14 / 9.40 | 36.50 / 32.71 | 93 / 191 | 0.424 / 0.544 | 49.4 / 56.2 |
+| Symfony + Swoole | blocking | 4 | 2305.0 / 3629.8 | 12.34 / 9.45 | 54.48 / 31.54 | 100 / 199 | 0.433 / 0.549 | 55.8 / 69.6 |
+| Symfony + Swoole | blocking | 8 | 2202.2 / 3488.6 | 15.97 / 9.47 | 52.46 / 34.93 | 100 / 200 | 0.454 / 0.572 | 69.8 / 95.0 |
+| Symfony + FrankenPHP | blocking | 1 | 1317.0 / 2258.4 | 29.99 / 17.54 | 38.19 / 21.48 | 88 / 172 | 0.666 / 0.764 | 59.2 / 75.0 |
+| Symfony + FrankenPHP | blocking | 2 | 1618.3 / 2626.0 | 24.41 / 15.10 | 32.10 / 19.02 | 98 / 196 | 0.606 / 0.746 | 105.0 / 110.9 |
+| Symfony + FrankenPHP | blocking | 4 | 1833.0 / 2683.8 | 21.69 / 14.93 | 30.33 / 21.66 | 100 / 199 | 0.545 / 0.743 | 102.3 / 141.6 |
+| Symfony + FrankenPHP | blocking | 8 | 1630.3 / 2756.0 | 24.71 / 14.08 | 39.31 / 26.63 | 100 / 199 | 0.613 / 0.724 | 131.5 / 140.2 |
 
 ![](charts/light-symfony-orm-projections-workers-0us.svg)
 
@@ -35,20 +35,20 @@ With the database on the same host a query costs almost no waiting, so blocking 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 1236.4 / 1902.7 | 31.62 / 8.89 | 40.53 / 45.07 | 100 / 200 | 0.809 / 1.050 | 78.1 / 90.4 |
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 1248.8 / 1877.1 | 24.12 / 22.76 | 43.22 / 33.42 | 100 / 200 | 0.801 / 1.065 | 91.9 / 97.8 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 1061.8 / 1657.3 | 37.39 / 24.25 | 44.85 / 46.06 | 84 / 167 | 0.793 / 1.012 | 59.5 / 63.1 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 1240.3 / 1907.5 | 24.42 / 15.41 | 65.57 / 56.30 | 97 / 196 | 0.782 / 1.032 | 63.1 / 69.6 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 1260.5 / 1925.7 | 27.83 / 18.44 | 86.37 / 57.07 | 100 / 200 | 0.793 / 1.036 | 69.4 / 81.9 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 1237.8 / 1905.1 | 29.11 / 17.48 | 85.09 / 65.33 | 100 / 200 | 0.808 / 1.048 | 82.5 / 105.6 |
-| Symfony + Swoole (objects) | blocking | 1 | 1072.8 / 1647.0 | 37.07 / 23.64 | 43.73 / 47.02 | 84 / 168 | 0.783 / 1.023 | 46.2 / 50.0 |
-| Symfony + Swoole (objects) | blocking | 2 | 1255.0 / 1935.2 | 31.05 / 15.02 | 65.23 / 68.13 | 97 / 196 | 0.773 / 1.019 | 49.3 / 56.6 |
-| Symfony + Swoole (objects) | blocking | 4 | 1277.2 / 1948.9 | 21.99 / 16.86 | 107.81 / 70.11 | 100 / 200 | 0.782 / 1.024 | 56.3 / 69.4 |
-| Symfony + Swoole (objects) | blocking | 8 | 1244.2 / 1938.4 | 25.85 / 16.92 | 109.28 / 63.31 | 100 / 200 | 0.804 / 1.031 | 69.3 / 94.8 |
-| Symfony + FrankenPHP (objects) | blocking | 1 | 910.8 / 1449.0 | 43.47 / 27.38 | 50.42 / 31.99 | 93 / 181 | 1.022 / 1.260 | 55.3 / 65.2 |
-| Symfony + FrankenPHP (objects) | blocking | 2 | 1060.0 / 1602.7 | 37.52 / 24.86 | 43.18 / 29.19 | 98 / 198 | 0.926 / 1.237 | 70.2 / 91.0 |
-| Symfony + FrankenPHP (objects) | blocking | 4 | 1140.9 / 1620.1 | 34.99 / 24.65 | 44.94 / 33.74 | 100 / 200 | 0.876 / 1.232 | 88.7 / 109.5 |
-| Symfony + FrankenPHP (objects) | blocking | 8 | 954.9 / 1608.5 | 42.06 / 24.68 | 59.50 / 39.60 | 88 / 199 | 0.922 / 1.239 | 116.5 / 122.6 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 1250.4 / 1932.6 | 31.22 / 20.26 | 40.05 / 31.54 | 100 / 200 | 0.800 / 1.033 | 78.3 / 88.5 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 1242.8 / 1908.0 | 31.30 / 16.08 | 58.42 / 55.12 | 100 / 200 | 0.805 / 1.047 | 90.2 / 100.4 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 1079.7 / 1673.1 | 36.85 / 24.04 | 43.34 / 44.34 | 84 / 168 | 0.778 / 0.999 | 59.4 / 63.2 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 1260.6 / 1960.4 | 29.37 / 12.66 | 64.94 / 64.62 | 97 / 197 | 0.769 / 1.004 | 62.8 / 69.2 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 1284.0 / 1971.0 | 27.67 / 17.90 | 91.49 / 59.86 | 100 / 200 | 0.778 / 1.013 | 69.3 / 81.2 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 1270.1 / 1935.2 | 28.10 / 17.24 | 85.73 / 64.72 | 100 / 200 | 0.787 / 1.029 | 81.5 / 104.7 |
+| Symfony + Swoole (objects) | blocking | 1 | 1082.8 / 1691.2 | 36.72 / 23.91 | 43.15 / 45.04 | 84 / 168 | 0.778 / 0.993 | 46.0 / 50.0 |
+| Symfony + Swoole (objects) | blocking | 2 | 1283.1 / 1969.3 | 30.42 / 17.19 | 62.80 / 58.86 | 97 / 197 | 0.756 / 1.000 | 49.6 / 56.7 |
+| Symfony + Swoole (objects) | blocking | 4 | 1300.9 / 1974.1 | 22.97 / 16.46 | 105.38 / 66.85 | 100 / 200 | 0.768 / 1.011 | 56.3 / 69.8 |
+| Symfony + Swoole (objects) | blocking | 8 | 1286.0 / 1964.2 | 25.11 / 16.76 | 102.18 / 61.58 | 100 / 200 | 0.778 / 1.014 | 70.4 / 96.1 |
+| Symfony + FrankenPHP (objects) | blocking | 1 | 903.5 / 1435.5 | 43.76 / 27.64 | 52.66 / 32.25 | 92 / 182 | 1.015 / 1.266 | 61.5 / 73.0 |
+| Symfony + FrankenPHP (objects) | blocking | 2 | 1010.7 / 1542.7 | 39.41 / 25.80 | 47.86 / 30.22 | 99 / 199 | 0.977 / 1.287 | 109.2 / 115.9 |
+| Symfony + FrankenPHP (objects) | blocking | 4 | 1095.5 / 1587.5 | 36.34 / 25.16 | 46.58 / 32.76 | 100 / 200 | 0.912 / 1.258 | 88.9 / 116.8 |
+| Symfony + FrankenPHP (objects) | blocking | 8 | 1073.6 / 1596.1 | 37.23 / 24.97 | 56.88 / 38.38 | 100 / 200 | 0.932 / 1.252 | 114.7 / 139.9 |
 
 ![](charts/light-symfony-doctrine-entities-full-orm-workers-0us.svg)
 
@@ -58,16 +58,16 @@ With the database on the same host a query costs almost no waiting, so blocking 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | coroutines | 1 | 410.7 / 606.9 | 96.93 / 65.70 | 101.66 / 78.94 | 100 / 200 | 2.437 / 3.296 | 126.1 / 139.1 |
-| Laravel + Nitromethane (coroutines) | coroutines | 2 | 405.7 / 600.4 | 97.89 / 66.40 | 114.66 / 93.73 | 100 / 200 | 2.467 / 3.331 | 133.4 / 148.4 |
-| Laravel + Octane (Swoole) | blocking | 1 | 286.9 / 383.3 | 139.07 / 103.58 | 145.60 / 205.25 | 92 / 188 | 3.217 / 4.935 | 112.3 / 135.4 |
-| Laravel + Octane (Swoole) | blocking | 2 | 300.0 / 386.4 | 133.31 / 80.10 | 198.34 / 297.09 | 98 / 199 | 3.286 / 5.155 | 135.1 / 181.0 |
-| Laravel + Octane (Swoole) | blocking | 4 | 298.9 / 384.7 | 123.30 / 93.60 | 348.29 / 277.12 | 100 / 200 | 3.345 / 5.195 | 180.6 / 272.2 |
-| Laravel + Octane (Swoole) | blocking | 8 | 284.6 / 375.8 | 119.84 / 93.98 | 381.82 / 324.48 | 100 / 200 | 3.514 / 5.323 | 272.1 / 451.4 |
-| Laravel + Octane (FrankenPHP) | blocking | 1 | 314.5 / 481.1 | 126.50 / 82.91 | 134.21 / 89.44 | 94 / 189 | 2.996 / 3.919 | 127.3 / 152.6 |
-| Laravel + Octane (FrankenPHP) | blocking | 2 | 337.3 / 493.0 | 118.11 / 80.99 | 126.05 / 89.95 | 98 / 198 | 2.922 / 4.036 | 139.6 / 165.1 |
-| Laravel + Octane (FrankenPHP) | blocking | 4 | 342.5 / 493.7 | 116.45 / 80.61 | 132.54 / 99.62 | 100 / 200 | 2.916 / 4.047 | 152.7 / 189.4 |
-| Laravel + Octane (FrankenPHP) | blocking | 8 | 338.8 / 490.7 | 117.41 / 80.42 | 146.75 / 134.85 | 100 / 181 | 2.953 / 3.685 | 177.0 / 206.4 |
+| Laravel + Nitromethane (coroutines) | coroutines | 1 | 418.1 / 614.0 | 95.20 / 65.01 | 100.26 / 78.43 | 100 / 200 | 2.394 / 3.258 | 126.2 / 139.1 |
+| Laravel + Nitromethane (coroutines) | coroutines | 2 | 413.3 / 606.1 | 96.10 / 65.49 | 114.27 / 90.34 | 100 / 200 | 2.422 / 3.302 | 133.3 / 147.5 |
+| Laravel + Octane (Swoole) | blocking | 1 | 290.0 / 384.6 | 137.54 / 104.29 | 144.70 / 174.14 | 92 / 189 | 3.177 / 4.923 | 112.2 / 135.2 |
+| Laravel + Octane (Swoole) | blocking | 2 | 304.3 / 381.2 | 70.62 / 87.84 | 252.48 / 299.90 | 98 / 199 | 3.232 / 5.225 | 135.1 / 181.1 |
+| Laravel + Octane (Swoole) | blocking | 4 | 301.6 / 360.9 | 87.58 / 93.28 | 441.22 / 352.64 | 100 / 200 | 3.315 / 5.537 | 180.8 / 272.3 |
+| Laravel + Octane (Swoole) | blocking | 8 | 279.7 / 342.4 | 130.72 / 100.32 | 318.85 / 374.40 | 100 / 200 | 3.577 / 5.844 | 272.2 / 454.4 |
+| Laravel + Octane (FrankenPHP) | blocking | 1 | 307.4 / 485.2 | 129.38 / 81.82 | 138.43 / 88.54 | 93 / 188 | 3.014 / 3.879 | 130.0 / 148.7 |
+| Laravel + Octane (FrankenPHP) | blocking | 2 | 327.8 / 490.3 | 121.82 / 81.38 | 135.87 / 90.08 | 99 / 199 | 3.012 / 4.061 | 146.5 / 162.8 |
+| Laravel + Octane (FrankenPHP) | blocking | 4 | 335.2 / 473.4 | 118.75 / 84.06 | 141.12 / 101.34 | 100 / 200 | 2.981 / 4.222 | 156.1 / 182.6 |
+| Laravel + Octane (FrankenPHP) | blocking | 8 | 331.7 / 499.0 | 119.90 / 79.46 | 149.82 / 114.40 | 100 / 200 | 3.018 / 4.007 | 173.1 / 222.7 |
 
 ![](charts/light-laravel-eloquent-full-orm-workers-0us.svg)
 
@@ -77,20 +77,20 @@ With as many workers as the coroutine runner has (1 per CPU), the difference in 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 2209.1 / 3350.2 | 17.64 / 13.76 | 22.87 / 20.31 | 100 / 197 | 0.453 / 0.588 | 74.5 / 86.7 |
-| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 2062.7 / 3263.6 | 19.29 / 11.19 | 38.35 / 27.62 | 100 / 197 | 0.485 / 0.604 | 85.3 / 95.5 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 663.4 / 1262.9 | 59.98 / 31.72 | 69.54 / 61.97 | 33 / 69 | 0.496 / 0.543 | 58.8 / 62.2 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 1190.8 / 2206.3 | 33.36 / 18.07 | 66.27 / 43.76 | 58 / 129 | 0.485 / 0.583 | 62.7 / 69.5 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 1812.8 / 3090.4 | 20.63 / 11.35 | 61.20 / 40.50 | 87 / 185 | 0.479 / 0.598 | 68.6 / 81.5 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 2045.4 / 3323.5 | 17.61 / 10.08 | 55.82 / 37.36 | 99 / 197 | 0.486 / 0.592 | 80.3 / 105.4 |
-| Symfony + Swoole | blocking | 1 | 674.5 / 1291.7 | 58.93 / 30.94 | 67.87 / 60.85 | 32 / 66 | 0.468 / 0.509 | 45.9 / 49.5 |
-| Symfony + Swoole | blocking | 2 | 1227.9 / 2278.5 | 32.52 / 15.03 | 63.12 / 52.82 | 56 / 125 | 0.456 / 0.550 | 49.1 / 56.9 |
-| Symfony + Swoole | blocking | 4 | 1886.9 / 3262.8 | 20.52 / 10.62 | 67.30 / 38.67 | 86 / 184 | 0.456 / 0.567 | 55.9 / 69.3 |
-| Symfony + Swoole | blocking | 8 | 2166.8 / 3422.5 | 16.50 / 9.99 | 51.22 / 33.23 | 99 / 198 | 0.459 / 0.578 | 69.1 / 94.7 |
-| Symfony + FrankenPHP | blocking | 1 | 660.0 / 1222.3 | 60.02 / 32.46 | 72.29 / 39.50 | 44 / 91 | 0.663 / 0.748 | 54.0 / 96.7 |
-| Symfony + FrankenPHP | blocking | 2 | 1194.5 / 2088.2 | 33.17 / 18.95 | 40.27 / 23.19 | 74 / 161 | 0.617 / 0.773 | 59.6 / 71.6 |
-| Symfony + FrankenPHP | blocking | 4 | 1698.2 / 2608.9 | 23.37 / 15.20 | 29.21 / 20.14 | 96 / 196 | 0.566 / 0.753 | 78.8 / 100.7 |
-| Symfony + FrankenPHP | blocking | 8 | 1160.7 / 2727.0 | 34.19 / 14.36 | 73.18 / 26.46 | 83 / 197 | 0.580 / 0.722 | 121.6 / 123.0 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 2224.6 / 3410.6 | 17.56 / 12.57 | 22.65 / 18.66 | 100 / 197 | 0.449 / 0.580 | 74.8 / 85.4 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 2222.6 / 3351.3 | 14.84 / 11.64 | 34.06 / 23.53 | 100 / 197 | 0.450 / 0.587 | 86.6 / 95.4 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 670.0 / 1268.8 | 59.34 / 31.45 | 69.22 / 61.78 | 32 / 68 | 0.484 / 0.538 | 58.8 / 62.1 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 1205.9 / 2226.8 | 27.46 / 16.62 | 66.27 / 45.39 | 57 / 128 | 0.476 / 0.577 | 62.7 / 68.8 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 1834.2 / 3108.1 | 18.66 / 11.55 | 59.44 / 32.76 | 87 / 184 | 0.473 / 0.593 | 68.6 / 80.1 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 2087.8 / 3360.0 | 16.86 / 9.98 | 55.79 / 36.69 | 99 / 197 | 0.476 / 0.585 | 80.1 / 105.5 |
+| Symfony + Swoole | blocking | 1 | 681.8 / 1297.8 | 58.32 / 30.81 | 67.30 / 60.30 | 31 / 66 | 0.455 / 0.505 | 46.0 / 49.3 |
+| Symfony + Swoole | blocking | 2 | 1229.5 / 2291.5 | 32.57 / 14.20 | 52.94 / 49.17 | 55 / 125 | 0.451 / 0.546 | 49.2 / 56.3 |
+| Symfony + Swoole | blocking | 4 | 1898.4 / 3235.2 | 18.44 / 10.76 | 56.50 / 35.06 | 86 / 185 | 0.452 / 0.572 | 55.9 / 69.5 |
+| Symfony + Swoole | blocking | 8 | 2186.8 / 3458.2 | 15.14 / 9.88 | 53.42 / 32.66 | 99 / 198 | 0.455 / 0.572 | 69.4 / 95.2 |
+| Symfony + FrankenPHP | blocking | 1 | 627.3 / 1240.3 | 63.25 / 32.02 | 73.25 / 38.29 | 43 / 91 | 0.687 / 0.731 | 58.5 / 72.3 |
+| Symfony + FrankenPHP | blocking | 2 | 1092.2 / 2056.5 | 36.40 / 19.24 | 44.94 / 24.68 | 71 / 161 | 0.654 / 0.781 | 108.1 / 124.6 |
+| Symfony + FrankenPHP | blocking | 4 | 1647.7 / 2558.7 | 24.02 / 15.50 | 30.65 / 19.59 | 96 / 196 | 0.582 / 0.768 | 78.8 / 99.4 |
+| Symfony + FrankenPHP | blocking | 8 | 1654.0 / 2720.1 | 24.20 / 14.44 | 35.92 / 25.74 | 100 / 199 | 0.603 / 0.731 | 123.1 / 142.0 |
 
 ![](charts/light-symfony-orm-projections-workers-250us.svg)
 
@@ -100,20 +100,20 @@ With as many workers as the coroutine runner has (1 per CPU), the difference in 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 1282.0 / 1931.0 | 30.46 / 23.32 | 39.22 / 33.42 | 100 / 200 | 0.781 / 1.035 | 78.6 / 86.9 |
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 1257.8 / 1878.5 | 30.46 / 17.19 | 58.77 / 50.19 | 100 / 200 | 0.795 / 1.063 | 94.4 / 100.2 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 551.9 / 1017.7 | 72.10 / 39.22 | 80.86 / 78.82 | 44 / 94 | 0.794 / 0.925 | 59.5 / 63.2 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 917.1 / 1614.2 | 43.70 / 19.08 | 85.86 / 80.93 | 74 / 161 | 0.800 / 0.997 | 63.0 / 69.2 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 1213.3 / 1911.5 | 23.14 / 18.84 | 113.06 / 58.80 | 96 / 197 | 0.794 / 1.031 | 69.4 / 81.5 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 1245.6 / 1929.3 | 29.24 / 17.32 | 88.80 / 64.75 | 100 / 199 | 0.803 / 1.031 | 81.3 / 104.8 |
-| Symfony + Swoole (objects) | blocking | 1 | 550.9 / 1017.4 | 72.22 / 39.18 | 83.49 / 76.96 | 44 / 94 | 0.794 / 0.923 | 46.3 / 50.0 |
-| Symfony + Swoole (objects) | blocking | 2 | 932.0 / 1626.1 | 43.06 / 19.85 | 84.64 / 73.70 | 73 / 161 | 0.780 / 0.985 | 49.5 / 57.0 |
-| Symfony + Swoole (objects) | blocking | 4 | 1245.7 / 1929.8 | 31.14 / 17.61 | 99.62 / 64.82 | 96 / 197 | 0.771 / 1.022 | 56.3 / 69.8 |
-| Symfony + Swoole (objects) | blocking | 8 | 1273.5 / 1892.7 | 27.19 / 17.70 | 115.04 / 62.00 | 100 / 200 | 0.785 / 1.054 | 69.0 / 94.2 |
-| Symfony + FrankenPHP (objects) | blocking | 1 | 541.3 / 963.8 | 73.31 / 41.20 | 83.17 / 48.18 | 54 / 114 | 0.996 / 1.187 | 55.9 / 67.1 |
-| Symfony + FrankenPHP (objects) | blocking | 2 | 891.8 / 1451.4 | 44.59 / 27.38 | 51.28 / 31.86 | 86 / 181 | 0.962 / 1.252 | 60.2 / 72.5 |
-| Symfony + FrankenPHP (objects) | blocking | 4 | 1102.9 / 1184.4 | 36.11 / 28.09 | 43.89 / 52.56 | 98 / 198 | 0.892 / 1.227 | 80.5 / 103.3 |
-| Symfony + FrankenPHP (objects) | blocking | 8 | 542.1 / 907.4 | 77.66 / 43.82 | 103.26 / 73.12 | 50 / 106 | 0.920 / 1.171 | 103.8 / 119.3 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 1269.8 / 1952.9 | 30.65 / 20.12 | 39.76 / 32.06 | 100 / 200 | 0.788 / 1.022 | 78.8 / 86.7 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 1299.3 / 1912.1 | 30.09 / 17.35 | 63.92 / 60.14 | 100 / 200 | 0.770 / 1.043 | 93.4 / 98.4 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 555.8 / 1022.4 | 71.52 / 39.09 | 81.95 / 77.60 | 44 / 94 | 0.785 / 0.917 | 59.4 / 63.2 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 920.9 / 1625.4 | 43.15 / 17.26 | 81.44 / 73.50 | 73 / 161 | 0.796 / 0.988 | 63.5 / 69.4 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 1223.3 / 1921.2 | 26.10 / 18.01 | 102.69 / 58.26 | 96 / 197 | 0.786 / 1.026 | 68.9 / 81.1 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 1240.3 / 1949.0 | 28.73 / 17.19 | 91.87 / 61.78 | 100 / 200 | 0.806 / 1.024 | 81.1 / 105.2 |
+| Symfony + Swoole (objects) | blocking | 1 | 551.0 / 1026.3 | 72.22 / 38.96 | 80.93 / 76.77 | 44 / 94 | 0.794 / 0.913 | 46.0 / 50.3 |
+| Symfony + Swoole (objects) | blocking | 2 | 928.6 / 1632.2 | 42.86 / 20.70 | 79.58 / 68.77 | 72 / 160 | 0.780 / 0.984 | 49.5 / 56.7 |
+| Symfony + Swoole (objects) | blocking | 4 | 1247.2 / 1947.7 | 30.01 / 17.58 | 89.95 / 61.81 | 96 / 197 | 0.769 / 1.013 | 56.4 / 70.0 |
+| Symfony + Swoole (objects) | blocking | 8 | 1274.4 / 1953.3 | 24.71 / 17.14 | 98.14 / 60.37 | 100 / 200 | 0.784 / 1.022 | 69.3 / 95.2 |
+| Symfony + FrankenPHP (objects) | blocking | 1 | 512.3 / 968.9 | 77.54 / 41.01 | 87.65 / 47.47 | 53 / 114 | 1.040 / 1.177 | 59.8 / 72.5 |
+| Symfony + FrankenPHP (objects) | blocking | 2 | 823.0 / 1427.1 | 48.50 / 27.86 | 61.84 / 32.70 | 83 / 181 | 1.014 / 1.270 | 94.1 / 93.9 |
+| Symfony + FrankenPHP (objects) | blocking | 4 | 1061.4 / 1562.6 | 37.49 / 25.48 | 45.36 / 31.13 | 99 / 199 | 0.930 / 1.273 | 84.0 / 101.2 |
+| Symfony + FrankenPHP (objects) | blocking | 8 | 1096.3 / 1582.8 | 36.40 / 25.08 | 52.91 / 38.32 | 100 / 200 | 0.912 / 1.258 | 113.1 / 140.4 |
 
 ![](charts/light-symfony-doctrine-entities-full-orm-workers-250us.svg)
 
@@ -123,16 +123,16 @@ With as many workers as the coroutine runner has (1 per CPU), the difference in 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | coroutines | 1 | 417.8 / 602.9 | 95.26 / 65.82 | 102.24 / 78.50 | 100 / 200 | 2.396 / 3.319 | 126.7 / 139.3 |
-| Laravel + Nitromethane (coroutines) | coroutines | 2 | 411.3 / 589.0 | 96.54 / 70.69 | 118.82 / 109.54 | 100 / 200 | 2.434 / 3.397 | 134.1 / 148.4 |
-| Laravel + Octane (Swoole) | blocking | 1 | 190.8 / 307.2 | 208.70 / 130.46 | 219.97 / 252.48 | 61 / 138 | 3.212 / 4.498 | 112.3 / 135.2 |
-| Laravel + Octane (Swoole) | blocking | 2 | 258.6 / 353.5 | 151.62 / 99.74 | 314.50 / 348.54 | 86 / 187 | 3.303 / 5.284 | 135.0 / 180.9 |
-| Laravel + Octane (Swoole) | blocking | 4 | 286.2 / 338.6 | 144.19 / 101.60 | 294.53 / 313.98 | 98 / 200 | 3.420 / 5.892 | 180.6 / 272.1 |
-| Laravel + Octane (Swoole) | blocking | 8 | 264.7 / 314.1 | 121.57 / 109.41 | 465.02 / 364.93 | 100 / 200 | 3.778 / 6.371 | 272.0 / 451.5 |
-| Laravel + Octane (FrankenPHP) | blocking | 1 | 208.7 / 363.7 | 190.78 / 109.54 | 200.90 / 120.42 | 62 / 134 | 2.990 / 3.690 | 127.2 / 148.4 |
-| Laravel + Octane (FrankenPHP) | blocking | 2 | 292.0 / 461.0 | 136.51 / 86.56 | 147.01 / 93.79 | 84 / 183 | 2.884 / 3.977 | 139.0 / 154.0 |
-| Laravel + Octane (FrankenPHP) | blocking | 4 | 335.8 / 475.2 | 118.94 / 83.81 | 131.26 / 102.62 | 96 / 199 | 2.870 / 4.184 | 147.3 / 179.2 |
-| Laravel + Octane (FrankenPHP) | blocking | 8 | 343.7 / 357.8 | 116.00 / 110.30 | 144.83 / 183.36 | 100 / 133 | 2.903 / 3.626 | 175.2 / 211.2 |
+| Laravel + Nitromethane (coroutines) | coroutines | 1 | 421.5 / 615.4 | 94.43 / 64.69 | 101.60 / 77.98 | 100 / 200 | 2.375 / 3.250 | 127.0 / 139.5 |
+| Laravel + Nitromethane (coroutines) | coroutines | 2 | 415.4 / 606.6 | 95.52 / 64.91 | 117.98 / 97.63 | 100 / 200 | 2.410 / 3.298 | 133.9 / 149.2 |
+| Laravel + Octane (Swoole) | blocking | 1 | 192.4 / 311.4 | 207.17 / 128.22 | 216.77 / 198.72 | 61 / 138 | 3.186 / 4.420 | 112.3 / 135.4 |
+| Laravel + Octane (Swoole) | blocking | 2 | 258.5 / 369.6 | 153.66 / 76.83 | 312.96 / 296.83 | 85 / 186 | 3.292 / 5.022 | 135.2 / 181.0 |
+| Laravel + Octane (Swoole) | blocking | 4 | 290.0 / 374.4 | 136.90 / 91.74 | 258.50 / 279.68 | 98 / 199 | 3.379 / 5.328 | 180.8 / 272.0 |
+| Laravel + Octane (Swoole) | blocking | 8 | 284.7 / 348.0 | 117.54 / 98.98 | 442.75 / 339.33 | 100 / 200 | 3.513 / 5.748 | 272.3 / 451.7 |
+| Laravel + Octane (FrankenPHP) | blocking | 1 | 202.9 / 362.5 | 196.42 / 109.86 | 208.70 / 118.05 | 62 / 134 | 3.059 / 3.703 | 130.4 / 148.5 |
+| Laravel + Octane (FrankenPHP) | blocking | 2 | 280.7 / 459.7 | 142.14 / 86.75 | 156.99 / 94.37 | 85 / 183 | 3.027 / 3.991 | 144.2 / 156.9 |
+| Laravel + Octane (FrankenPHP) | blocking | 4 | 322.8 / 482.6 | 123.62 / 82.53 | 139.07 / 97.76 | 96 / 199 | 2.988 / 4.128 | 153.3 / 177.6 |
+| Laravel + Octane (FrankenPHP) | blocking | 8 | 337.5 / 488.7 | 118.05 / 81.12 | 144.58 / 115.94 | 100 / 200 | 2.955 / 4.090 | 178.5 / 219.4 |
 
 ![](charts/light-laravel-eloquent-full-orm-workers-250us.svg)
 
@@ -142,13 +142,13 @@ Requests a second, by the round trip to the database: 0 is the same host, 0.25 m
 
 | Runner | Workers per CPU | 0 ms | 0.25 ms | 1 ms | 2 ms | 5 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | 1 | 1929 / 3288 | 1485 / 2253 | 2335 / 3834 | 1502 / 2122 | 1885 / 2198 |
-| Symfony + swoole-bundle (no coroutines) | 1 | 1472 / 2400 | 520 / 970 | 264 / 517 | 135 / 268 | 60 / 118 |
-| Symfony + swoole-bundle (no coroutines) | 8 | 1870 / 3216 | 1501 / 2265 | 1742 / 3060 | 984 / 1844 | 478 / 942 |
-| Symfony + Swoole | 1 | 1498 / 2528 | 532 / 986 | 261 / 514 | 136 / 269 | 59 / 118 |
-| Symfony + Swoole | 8 | 1986 / 3352 | 1517 / 2303 | 1823 / 3105 | 996 / 1857 | 478 / 952 |
-| Symfony + FrankenPHP | 1 | 1248 / 2082 | 538 / 939 | 259 / 515 | 136 / 270 | 59 / 118 |
-| Symfony + FrankenPHP | 8 | 1202 / 2454 | 1249 / 1702 | 1670 / 2608 | 999 / 1693 | 480 / 951 |
+| Symfony + swoole-bundle (coroutines) | 1 | 2145 / 3468 | 2221 / 3415 | 2108 / 3384 | 2138 / 3306 | 2141 / 2325 |
+| Symfony + swoole-bundle (no coroutines) | 1 | 1645 / 2602 | 670 / 1268 | 258 / 509 | 137 / 277 | 58 / 118 |
+| Symfony + swoole-bundle (no coroutines) | 8 | 2114 / 3444 | 2071 / 3326 | 1662 / 3091 | 1094 / 2155 | 481 / 968 |
+| Symfony + Swoole | 1 | 1747 / 2761 | 679 / 1295 | 259 / 513 | 138 / 276 | 58 / 118 |
+| Symfony + Swoole | 8 | 2212 / 3487 | 2204 / 3450 | 1725 / 3175 | 1105 / 2179 | 482 / 971 |
+| Symfony + FrankenPHP | 1 | 1323 / 2253 | 628 / 1239 | 253 / 514 | 138 / 281 | 58 / 119 |
+| Symfony + FrankenPHP | 8 | 1714 / 2804 | 1612 / 2694 | 1544 / 2595 | 1051 / 2091 | 485 / 971 |
 
 ![](charts/light-symfony-orm-projections-latency.svg)
 
@@ -158,13 +158,13 @@ Requests a second, by the round trip to the database: 0 is the same host, 0.25 m
 
 | Runner | Workers per CPU | 0 ms | 0.25 ms | 1 ms | 2 ms | 5 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | 1 | 1138 / 1879 | 890 / 1265 | 1284 / 1980 | 892 / 1337 | 981 / 1450 |
-| Symfony + swoole-bundle (no coroutines, entities) | 1 | 989 / 1564 | 426 / 757 | 241 / 474 | 128 / 254 | 57 / 116 |
-| Symfony + swoole-bundle (no coroutines, entities) | 8 | 1146 / 1759 | 914 / 1275 | 1160 / 1933 | 773 / 1264 | 450 / 902 |
-| Symfony + Swoole (objects) | 1 | 1004 / 1570 | 428 / 757 | 240 / 473 | 128 / 254 | 58 / 117 |
-| Symfony + Swoole (objects) | 8 | 1180 / 1879 | 890 / 1257 | 1118 / 1954 | 771 / 1258 | 458 / 899 |
-| Symfony + FrankenPHP (objects) | 1 | 864 / 1353 | 430 / 720 | 239 / 482 | 128 / 254 | 58 / 116 |
-| Symfony + FrankenPHP (objects) | 8 | 871 / 1517 | 464 / 671 | 1095 / 1635 | 759 / 1045 | 462 / 888 |
+| Symfony + swoole-bundle (coroutines, entities) | 1 | 1272 / 1946 | 1285 / 1939 | 1247 / 1911 | 1349 / 1926 | 1247 / 1829 |
+| Symfony + swoole-bundle (no coroutines, entities) | 1 | 1089 / 1688 | 555 / 1021 | 239 / 470 | 131 / 264 | 57 / 116 |
+| Symfony + swoole-bundle (no coroutines, entities) | 8 | 1262 / 1965 | 1260 / 1962 | 1189 / 1916 | 956 / 1757 | 469 / 939 |
+| Symfony + Swoole (objects) | 1 | 1081 / 1706 | 551 / 1032 | 238 / 473 | 132 / 264 | 57 / 114 |
+| Symfony + Swoole (objects) | 8 | 1293 / 1978 | 1280 / 1981 | 1210 / 1943 | 964 / 1773 | 469 / 933 |
+| Symfony + FrankenPHP (objects) | 1 | 908 / 1430 | 513 / 974 | 233 / 463 | 131 / 269 | 57 / 115 |
+| Symfony + FrankenPHP (objects) | 8 | 1100 / 1597 | 1080 / 1595 | 1072 / 1568 | 897 / 1527 | 468 / 932 |
 
 ![](charts/light-symfony-doctrine-entities-full-orm-latency.svg)
 
@@ -174,11 +174,11 @@ Requests a second, by the round trip to the database: 0 is the same host, 0.25 m
 
 | Runner | Workers per CPU | 0 ms | 0.25 ms | 1 ms | 2 ms | 5 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | 1 | 403 / 581 | 263 / 332 | 422 / 646 | 287 / 390 | 339 / 455 |
-| Laravel + Octane (Swoole) | 1 | 278 / 372 | 132 / 207 | 103 / 190 | 56 / 108 | 28 / 54 |
-| Laravel + Octane (Swoole) | 8 | 277 / 339 | 176 / 229 | 284 / 383 | 184 / 262 | 165 / 289 |
-| Laravel + Octane (FrankenPHP) | 1 | 310 / 454 | 156 / 228 | 110 / 200 | 58 / 112 | 28 / 56 |
-| Laravel + Octane (FrankenPHP) | 8 | 323 / 465 | 232 / 263 | 368 / 512 | 233 / 319 | 186 / 340 |
+| Laravel + Nitromethane (coroutines) | 1 | 419 / 618 | 422 / 619 | 421 / 617 | 424 / 618 | 418 / 605 |
+| Laravel + Octane (Swoole) | 1 | 291 / 385 | 192 / 313 | 101 / 189 | 59 / 118 | 27 / 55 |
+| Laravel + Octane (Swoole) | 8 | 282 / 371 | 283 / 352 | 287 / 348 | 257 / 338 | 181 / 319 |
+| Laravel + Octane (FrankenPHP) | 1 | 307 / 486 | 203 / 364 | 104 / 198 | 61 / 124 | 27 / 57 |
+| Laravel + Octane (FrankenPHP) | 8 | 326 / 486 | 337 / 501 | 321 / 488 | 290 / 472 | 199 / 390 |
 
 ![](charts/light-laravel-eloquent-full-orm-latency.svg)
 
@@ -188,22 +188,22 @@ Every runner gets the same arrival rate, 70% of what the coroutine runner served
 
 | Runner | Workers per CPU | Requests/s asked | Sustained | p50 (ms) | p95 (ms) | p99 (ms) | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | 1 | 1189 / 1990 | yes / yes | 4.4 / 5.0 | 5.8 / 6.9 | 7.0 / 10.9 | 74.1 / 83.5 | 40 / 49 |
-| Symfony + swoole-bundle (no coroutines) | 1 | 1189 / 1990 | no / no | 11833.3 / 11276.3 | 22454.3 / 21356.5 | 23404.5 / 22388.7 | 59.0 / 62.0 | 1 / 2 |
-| Symfony + swoole-bundle (no coroutines) | 2 | 1189 / 1990 | no / no | 8736.8 / 7727.1 | 16801.8 / 14659.6 | 17866.8 / 15380.5 | 62.3 / 68.9 | 2 / 4 |
-| Symfony + swoole-bundle (no coroutines) | 4 | 1189 / 1990 | no / no | 3390.5 / 1177.1 | 6690.8 / 2536.4 | 7313.4 / 2907.1 | 68.8 / 80.7 | 4 / 8 |
-| Symfony + swoole-bundle (no coroutines) | 8 | 1189 / 1990 | yes / yes | 4.5 / 4.6 | 6.5 / 7.0 | 8.4 / 9.3 | 81.4 / 104.0 | 8 / 16 |
-| Symfony + swoole-bundle (no coroutines) | 16 | 1189 / 1990 | yes / yes | 5.0 / 5.4 | 6.8 / 7.9 | 8.6 / 10.3 | 107.2 / 146.7 | 16 / 32 |
-| Symfony + Swoole | 1 | 1189 / 1990 | no / no | 11784.2 / 11202.6 | 22421.5 / 21323.8 | 23371.8 / 22257.7 | 45.9 / 49.7 | 1 / 2 |
-| Symfony + Swoole | 2 | 1189 / 1990 | no / no | 8777.7 / 7649.3 | 16609.3 / 14569.5 | 17686.5 / 15257.6 | 49.0 / 57.1 | 2 / 4 |
-| Symfony + Swoole | 4 | 1189 / 1990 | no / no | 3126.3 / 873.7 | 6260.7 / 2280.4 | 6912.0 / 2534.4 | 55.5 / 69.0 | 4 / 8 |
-| Symfony + Swoole | 8 | 1189 / 1990 | yes / yes | 4.4 / 4.5 | 5.8 / 7.0 | 7.3 / 8.8 | 68.4 / 93.4 | 8 / 16 |
-| Symfony + Swoole | 16 | 1189 / 1990 | yes / yes | 4.7 / 5.5 | 6.5 / 7.8 | 7.9 / 10.8 | 93.8 / 145.4 | 16 / 32 |
-| Symfony + FrankenPHP | 1 | 1189 / 1990 | no / no | 11841.5 / 11276.3 | 22470.7 / 21389.3 | 23420.9 / 22290.4 | 53.8 / 66.8 | 1 / 2 |
-| Symfony + FrankenPHP | 2 | 1189 / 1990 | no / no | 8687.6 / 7772.2 | 16502.8 / 14774.3 | 17195.0 / 15380.5 | 58.6 / 67.9 | 2 / 4 |
-| Symfony + FrankenPHP | 4 | 1189 / 1990 | no / no | 3175.4 / 1809.9 | 6031.4 / 3396.6 | 6293.5 / 3542.0 | 70.1 / 84.8 | 4 / 8 |
-| Symfony + FrankenPHP | 8 | 1189 / 1990 | no / no | 6.3 / 8.6 | 2204.7 / 19.3 | 2356.2 / 27.2 | 92.3 / 113.6 | 8 / 16 |
-| Symfony + FrankenPHP | 16 | 1189 / 1990 | no / no | 11980.8 / 8.6 | 22749.2 / 25.7 | 23699.5 / 44.9 | 89.6 / 129.2 | 16 / 32 |
+| Symfony + swoole-bundle (coroutines) | 1 | 1462 / 2290 | yes / yes | 4.2 / 5.1 | 5.5 / 7.1 | 6.1 / 10.7 | 74.6 / 82.3 | 40 / 42 |
+| Symfony + swoole-bundle (no coroutines) | 1 | 1462 / 2290 | no / no | 12365.8 / 11669.5 | 23502.8 / 22175.7 | 24485.9 / 23142.4 | 58.9 / 62.0 | 1 / 2 |
+| Symfony + swoole-bundle (no coroutines) | 2 | 1462 / 2290 | no / no | 9785.3 / 8441.9 | 18653.2 / 16011.3 | 19570.7 / 16748.5 | 62.3 / 68.5 | 2 / 4 |
+| Symfony + swoole-bundle (no coroutines) | 4 | 1462 / 2290 | no / no | 4913.2 / 2350.1 | 9474.0 / 4655.1 | 10268.7 / 5060.6 | 68.6 / 80.3 | 4 / 8 |
+| Symfony + swoole-bundle (no coroutines) | 8 | 1462 / 2290 | yes / yes | 4.3 / 4.3 | 5.6 / 5.6 | 6.4 / 6.4 | 80.2 / 102.6 | 8 / 16 |
+| Symfony + swoole-bundle (no coroutines) | 16 | 1462 / 2290 | yes / yes | 4.3 / 4.3 | 5.7 / 5.7 | 6.1 / 6.5 | 102.2 / 148.4 | 16 / 32 |
+| Symfony + Swoole | 1 | 1462 / 2290 | no / no | 12341.2 / 11636.7 | 23437.3 / 22110.2 | 24420.4 / 23093.2 | 45.9 / 49.4 | 1 / 2 |
+| Symfony + Swoole | 2 | 1462 / 2290 | no / no | 9736.2 / 8362.0 | 18554.9 / 15896.6 | 19374.1 / 16625.7 | 49.5 / 56.5 | 2 / 4 |
+| Symfony + Swoole | 4 | 1462 / 2290 | no / no | 4823.0 / 2292.7 | 9195.5 / 4454.4 | 9924.6 / 4900.9 | 56.8 / 69.6 | 4 / 8 |
+| Symfony + Swoole | 8 | 1462 / 2290 | yes / yes | 4.2 / 4.2 | 5.5 / 5.6 | 6.1 / 6.4 | 69.6 / 94.8 | 8 / 16 |
+| Symfony + Swoole | 16 | 1462 / 2290 | yes / yes | 4.2 / 4.3 | 5.5 / 5.7 | 6.2 / 6.5 | 96.0 / 146.7 | 16 / 32 |
+| Symfony + FrankenPHP | 1 | 1462 / 2290 | no / no | 12415.0 / 11644.9 | 23584.8 / 22110.2 | 24584.2 / 23044.1 | 58.5 / 71.2 | 1 / 2 |
+| Symfony + FrankenPHP | 2 | 1462 / 2290 | no / no | 9891.8 / 8425.5 | 18784.3 / 16011.3 | 19570.7 / 16691.2 | 77.7 / 85.1 | 2 / 4 |
+| Symfony + FrankenPHP | 4 | 1462 / 2290 | no / no | 5429.2 / 2870.3 | 10301.4 / 5421.1 | 10727.4 / 5646.3 | 98.0 / 87.6 | 4 / 8 |
+| Symfony + FrankenPHP | 8 | 1462 / 2290 | yes / yes | 7.9 / 5.8 | 14.9 / 8.9 | 22.5 / 12.3 | 88.5 / 113.6 | 8 / 16 |
+| Symfony + FrankenPHP | 16 | 1462 / 2290 | no / yes | 12.8 / 6.3 | 24.1 / 10.0 | 35.8 / 14.5 | 121.6 / 133.0 | 16 / 32 |
 
 ![](charts/light-symfony-orm-projections-load.svg)
 
@@ -213,22 +213,22 @@ Every runner gets the same arrival rate, 70% of what the coroutine runner served
 
 | Runner | Workers per CPU | Requests/s asked | Sustained | p50 (ms) | p95 (ms) | p99 (ms) | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | 1 | 741 / 1170 | yes / yes | 5.5 / 6.0 | 6.8 / 8.7 | 8.5 / 10.8 | 77.6 / 88.4 | 41 / 44 |
-| Symfony + swoole-bundle (no coroutines, entities) | 1 | 741 / 1170 | no / no | 10309.6 / 9195.5 | 19587.1 / 17489.9 | 20406.3 / 18407.4 | 59.6 / 63.1 | 1 / 2 |
-| Symfony + swoole-bundle (no coroutines, entities) | 2 | 741 / 1170 | no / no | 5933.1 / 3939.3 | 11702.3 / 7632.9 | 12595.2 / 8198.1 | 63.1 / 69.8 | 2 / 4 |
-| Symfony + swoole-bundle (no coroutines, entities) | 4 | 741 / 1170 | yes / yes | 5.7 / 5.3 | 9.6 / 7.6 | 12.7 / 9.3 | 69.7 / 82.6 | 4 / 8 |
-| Symfony + swoole-bundle (no coroutines, entities) | 8 | 741 / 1170 | yes / yes | 5.5 / 5.4 | 7.0 / 6.7 | 9.0 / 8.2 | 82.0 / 105.8 | 8 / 16 |
-| Symfony + swoole-bundle (no coroutines, entities) | 16 | 741 / 1170 | yes / yes | 5.5 / 5.9 | 7.0 / 8.6 | 9.5 / 10.3 | 105.6 / 153.3 | 16 / 32 |
-| Symfony + Swoole (objects) | 1 | 741 / 1170 | no / no | 10293.2 / 9170.9 | 19570.7 / 17457.2 | 20406.3 / 18276.4 | 46.2 / 50.1 | 1 / 2 |
-| Symfony + Swoole (objects) | 2 | 741 / 1170 | no / no | 5896.2 / 3937.3 | 11456.5 / 7596.0 | 12283.9 / 8280.1 | 49.4 / 56.4 | 2 / 4 |
-| Symfony + Swoole (objects) | 4 | 741 / 1170 | yes / yes | 5.7 / 5.2 | 9.4 / 6.8 | 14.3 / 9.2 | 55.9 / 69.4 | 4 / 8 |
-| Symfony + Swoole (objects) | 8 | 741 / 1170 | yes / yes | 5.5 / 5.3 | 6.8 / 6.6 | 7.5 / 7.6 | 68.8 / 95.5 | 8 / 16 |
-| Symfony + Swoole (objects) | 16 | 741 / 1170 | yes / yes | 5.5 / 5.4 | 6.8 / 6.9 | 7.8 / 8.2 | 94.0 / 143.6 | 16 / 32 |
-| Symfony + FrankenPHP (objects) | 1 | 741 / 1170 | no / no | 10268.7 / 9375.7 | 19505.2 / 17817.6 | 20340.7 / 18571.3 | 54.5 / 73.3 | 1 / 2 |
-| Symfony + FrankenPHP (objects) | 2 | 741 / 1170 | no / no | 5580.8 / 4339.7 | 10604.5 / 8243.2 | 11055.1 / 8581.1 | 58.4 / 71.2 | 2 / 4 |
-| Symfony + FrankenPHP (objects) | 4 | 741 / 1170 | yes / yes | 6.5 / 6.2 | 9.7 / 8.7 | 15.5 / 13.3 | 67.7 / 86.2 | 4 / 8 |
-| Symfony + FrankenPHP (objects) | 8 | 741 / 1170 | no / no | 6.6 / 6.3 | 1750.5 / 9.7 | 3765.2 / 30.4 | 96.0 / 110.6 | 8 / 16 |
-| Symfony + FrankenPHP (objects) | 16 | 741 / 1170 | no / no | 10588.2 / 10.2 | 18997.2 / 8507.4 | 19914.8 / 10178.6 | 92.6 / 122.4 | 16 / 32 |
+| Symfony + swoole-bundle (coroutines, entities) | 1 | 861 / 1315 | yes / yes | 4.6 / 5.6 | 6.0 / 7.4 | 6.5 / 8.6 | 77.7 / 89.6 | 40 / 50 |
+| Symfony + swoole-bundle (no coroutines, entities) | 1 | 861 / 1315 | no / no | 10833.9 / 9637.9 | 20602.9 / 18309.1 | 21471.2 / 19259.4 | 59.4 / 63.2 | 1 / 2 |
+| Symfony + swoole-bundle (no coroutines, entities) | 2 | 861 / 1315 | no / no | 6989.8 / 4638.7 | 13373.4 / 8908.8 | 14209.0 / 9572.4 | 63.2 / 69.2 | 2 / 4 |
+| Symfony + swoole-bundle (no coroutines, entities) | 4 | 861 / 1315 | no / yes | 261.7 / 4.9 | 1325.6 / 6.2 | 1759.7 / 7.5 | 69.3 / 81.5 | 4 / 8 |
+| Symfony + swoole-bundle (no coroutines, entities) | 8 | 861 / 1315 | yes / yes | 4.9 / 4.9 | 6.1 / 6.2 | 6.8 / 7.0 | 81.0 / 104.9 | 8 / 16 |
+| Symfony + swoole-bundle (no coroutines, entities) | 16 | 861 / 1315 | yes / yes | 4.9 / 5.0 | 6.1 / 6.3 | 6.8 / 7.2 | 104.7 / 149.8 | 16 / 32 |
+| Symfony + Swoole (objects) | 1 | 861 / 1315 | no / no | 10858.5 / 9605.1 | 20602.9 / 18260.0 | 21471.2 / 19079.2 | 45.9 / 49.9 | 1 / 2 |
+| Symfony + Swoole (objects) | 2 | 861 / 1315 | no / no | 6944.8 / 4565.0 | 13283.3 / 8867.8 | 14045.2 / 9515.0 | 49.7 / 56.7 | 2 / 4 |
+| Symfony + Swoole (objects) | 4 | 861 / 1315 | no / yes | 134.8 / 4.8 | 713.0 / 6.0 | 1112.6 / 7.2 | 56.4 / 69.8 | 4 / 8 |
+| Symfony + Swoole (objects) | 8 | 861 / 1315 | yes / yes | 4.9 / 4.8 | 6.1 / 6.0 | 6.8 / 6.8 | 69.3 / 95.7 | 8 / 16 |
+| Symfony + Swoole (objects) | 16 | 861 / 1315 | yes / yes | 5.0 / 5.2 | 6.2 / 6.6 | 7.0 / 7.6 | 95.7 / 144.0 | 16 / 32 |
+| Symfony + FrankenPHP (objects) | 1 | 861 / 1315 | no / no | 10948.6 / 9736.2 | 20799.5 / 18473.0 | 21667.8 / 19259.4 | 58.5 / 72.2 | 1 / 2 |
+| Symfony + FrankenPHP (objects) | 2 | 861 / 1315 | no / no | 7223.3 / 4999.2 | 13668.4 / 9465.9 | 14233.6 / 9867.3 | 77.1 / 81.2 | 2 / 4 |
+| Symfony + FrankenPHP (objects) | 4 | 861 / 1315 | no / yes | 1498.6 / 98.0 | 2778.1 / 315.3 | 2903.0 / 365.4 | 88.4 / 113.3 | 4 / 8 |
+| Symfony + FrankenPHP (objects) | 8 | 861 / 1315 | no / no | 6.3 / 324.2 | 10.0 / 2567.2 | 14.4 / 2761.7 | 95.1 / 136.6 | 8 / 16 |
+| Symfony + FrankenPHP (objects) | 16 | 861 / 1315 | no / no | 6.5 / 4499.5 | 15.2 / 7591.9 | 30.5 / 7796.7 | 130.6 / 138.6 | 16 / 32 |
 
 ![](charts/light-symfony-doctrine-entities-full-orm-load.svg)
 
@@ -238,17 +238,17 @@ Every runner gets the same arrival rate, 70% of what the coroutine runner served
 
 | Runner | Workers per CPU | Requests/s asked | Sustained | p50 (ms) | p95 (ms) | p99 (ms) | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | 1 | 255 / 362 | yes / yes | 13.9 / 14.1 | 16.8 / 17.6 | 22.5 / 19.4 | 129.2 / 138.5 | 29 / 40 |
-| Laravel + Octane (Swoole) | 1 | 255 / 362 | no / no | 9343.0 / 7772.2 | 17768.4 / 14659.6 | 18522.1 / 15429.6 | 112.3 / 135.3 | 1 / 2 |
-| Laravel + Octane (Swoole) | 2 | 255 / 362 | no / no | 5388.3 / 3525.6 | 10547.2 / 6858.8 | 11546.6 / 7702.5 | 135.1 / 181.0 | 2 / 4 |
-| Laravel + Octane (Swoole) | 4 | 255 / 362 | no / no | 1168.9 / 1959.4 | 2741.2 / 4384.8 | 3630.1 / 5171.2 | 180.8 / 271.6 | 4 / 8 |
-| Laravel + Octane (Swoole) | 8 | 255 / 362 | no / no | 63.4 / 2210.8 | 293.8 / 4696.1 | 449.2 / 5302.3 | 272.0 / 451.2 | 8 / 16 |
-| Laravel + Octane (Swoole) | 16 | 255 / 362 | no / no | 1228.3 / 3015.7 | 2800.6 / 6178.8 | 3286.0 / 6842.4 | 454.3 / 813.6 | 16 / 32 |
-| Laravel + Octane (FrankenPHP) | 1 | 255 / 362 | no / no | 9056.3 / 7149.6 | 17178.6 / 13570.0 | 17915.9 / 14151.7 | 125.8 / 145.5 | 1 / 2 |
-| Laravel + Octane (FrankenPHP) | 2 | 255 / 362 | no / no | 4761.6 / 1703.4 | 9007.1 / 3212.3 | 9383.9 / 3345.4 | 132.8 / 153.7 | 2 / 4 |
-| Laravel + Octane (FrankenPHP) | 4 | 255 / 362 | yes / no | 51.9 / 17.9 | 157.4 / 22.8 | 163.6 / 40.0 | 143.6 / 178.2 | 4 / 8 |
-| Laravel + Octane (FrankenPHP) | 8 | 255 / 362 | yes / yes | 16.3 / 14.5 | 23.6 / 19.2 | 33.9 / 29.6 | 171.6 / 213.3 | 8 / 16 |
-| Laravel + Octane (FrankenPHP) | 16 | 255 / 362 | yes / no | 16.1 / 19.5 | 28.1 / 26.0 | 48.9 / 31.7 | 213.7 / 252.1 | 16 / 32 |
+| Laravel + Nitromethane (coroutines) | 1 | 291 / 427 | yes / yes | 13.3 / 13.0 | 15.6 / 16.0 | 16.8 / 17.9 | 129.4 / 139.6 | 29 / 40 |
+| Laravel + Octane (Swoole) | 1 | 291 / 427 | no / no | 9826.3 / 8382.5 | 18653.2 / 15962.1 | 19439.6 / 16801.8 | 111.8 / 135.4 | 1 / 2 |
+| Laravel + Octane (Swoole) | 2 | 291 / 427 | no / no | 6043.6 / 4193.3 | 11989.0 / 8341.5 | 12898.3 / 9203.7 | 135.1 / 181.1 | 2 / 4 |
+| Laravel + Octane (Swoole) | 4 | 291 / 427 | no / no | 2059.8 / 1874.4 | 4208.6 / 4220.9 | 4814.8 / 5122.0 | 180.8 / 272.3 | 4 / 8 |
+| Laravel + Octane (Swoole) | 8 | 291 / 427 | no / no | 197.1 / 2233.3 | 950.0 / 4720.6 | 1520.1 / 5548.0 | 272.4 / 451.1 | 8 / 16 |
+| Laravel + Octane (Swoole) | 16 | 291 / 427 | no / no | 2327.6 / 3300.4 | 4782.1 / 6920.2 | 5814.3 / 7706.6 | 454.8 / 814.1 | 16 / 32 |
+| Laravel + Octane (FrankenPHP) | 1 | 291 / 427 | no / no | 9703.4 / 8058.9 | 18391.0 / 15339.5 | 19161.1 / 15978.5 | 129.9 / 148.7 | 1 / 2 |
+| Laravel + Octane (FrankenPHP) | 2 | 291 / 427 | no / no | 5670.9 / 3013.6 | 10793.0 / 5707.8 | 11235.3 / 5949.4 | 141.0 / 157.9 | 2 / 4 |
+| Laravel + Octane (FrankenPHP) | 4 | 291 / 427 | no / yes | 1283.6 / 14.4 | 2401.3 / 18.7 | 2509.8 / 22.3 | 153.2 / 169.6 | 4 / 8 |
+| Laravel + Octane (FrankenPHP) | 8 | 291 / 427 | yes / yes | 17.3 / 14.2 | 25.6 / 18.4 | 32.3 / 21.7 | 173.2 / 213.7 | 8 / 16 |
+| Laravel + Octane (FrankenPHP) | 16 | 291 / 427 | yes / yes | 17.4 / 14.5 | 25.8 / 18.8 | 32.2 / 22.0 | 206.7 / 260.3 | 16 / 32 |
 
 ![](charts/light-laravel-eloquent-full-orm-load.svg)
 
@@ -262,20 +262,20 @@ With the database on the same host a query costs almost no waiting, so blocking 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 1093.2 / 1576.0 | 35.41 / 30.04 | 47.02 / 49.81 | 100 / 189 | 0.915 / 1.193 | 87.7 / 105.9 |
-| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 1105.1 / 1536.1 | 36.08 / 25.00 | 47.22 / 54.38 | 100 / 196 | 0.906 / 1.238 | 108.7 / 119.3 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 669.6 / 987.6 | 58.83 / 42.54 | 75.81 / 73.12 | 73 / 140 | 1.097 / 1.411 | 59.6 / 64.1 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 873.4 / 1274.1 | 46.96 / 24.17 | 66.02 / 91.10 | 92 / 166 | 1.057 / 1.296 | 64.4 / 74.0 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 1058.3 / 1466.8 | 33.84 / 24.34 | 92.13 / 72.80 | 99 / 184 | 0.930 / 1.231 | 73.9 / 92.6 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 1084.5 / 1491.9 | 32.52 / 22.70 | 101.47 / 80.93 | 100 / 189 | 0.921 / 1.260 | 92.4 / 128.6 |
-| Symfony + Swoole | blocking | 1 | 668.9 / 1006.6 | 58.67 / 39.09 | 76.45 / 74.34 | 73 / 138 | 1.088 / 1.369 | 46.6 / 52.4 |
-| Symfony + Swoole | blocking | 2 | 884.3 / 1285.2 | 45.84 / 28.02 | 63.09 / 80.93 | 92 / 164 | 1.040 / 1.273 | 51.0 / 60.6 |
-| Symfony + Swoole | blocking | 4 | 1068.0 / 1465.9 | 28.10 / 22.90 | 102.05 / 83.94 | 99 / 184 | 0.922 / 1.233 | 60.1 / 78.2 |
-| Symfony + Swoole | blocking | 8 | 1099.2 / 1513.5 | 31.99 / 22.58 | 96.54 / 76.77 | 100 / 192 | 0.909 / 1.261 | 78.0 / 112.6 |
-| Symfony + FrankenPHP | blocking | 1 | 664.9 / 937.2 | 58.90 / 41.90 | 76.51 / 56.85 | 84 / 157 | 1.268 / 1.663 | 57.1 / 66.1 |
-| Symfony + FrankenPHP | blocking | 2 | 841.2 / 1192.9 | 47.02 / 32.85 | 61.10 / 46.70 | 96 / 185 | 1.136 / 1.536 | 65.4 / 80.5 |
-| Symfony + FrankenPHP | blocking | 4 | 1006.3 / 1285.2 | 39.44 / 30.71 | 55.82 / 42.03 | 93 / 193 | 0.990 / 1.496 | 97.7 / 111.9 |
-| Symfony + FrankenPHP | blocking | 8 | 624.5 / 1037.8 | 64.05 / 38.22 | 90.78 / 61.33 | 74 / 196 | 1.191 / 1.597 | 84.8 / 140.5 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 1521.8 / 2273.2 | 25.67 / 18.92 | 32.46 / 26.46 | 100 / 199 | 0.657 / 0.877 | 86.3 / 99.2 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 1485.7 / 2219.9 | 25.78 / 10.54 | 37.71 / 54.35 | 100 / 199 | 0.673 / 0.899 | 104.3 / 114.4 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 972.5 / 1493.7 | 40.88 / 27.05 | 49.65 / 37.01 | 79 / 150 | 0.810 / 0.999 | 59.8 / 64.4 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 1301.1 / 1990.9 | 27.13 / 16.84 | 48.14 / 57.87 | 94 / 181 | 0.722 / 0.912 | 64.3 / 74.2 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 1435.1 / 2183.6 | 14.70 / 15.76 | 87.71 / 54.19 | 100 / 195 | 0.696 / 0.891 | 73.9 / 91.0 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 1443.0 / 2224.5 | 24.65 / 14.88 | 73.95 / 57.55 | 100 / 196 | 0.693 / 0.882 | 91.2 / 125.8 |
+| Symfony + Swoole | blocking | 1 | 990.7 / 1528.3 | 40.05 / 26.09 | 49.14 / 53.33 | 78 / 149 | 0.790 / 0.976 | 46.6 / 53.0 |
+| Symfony + Swoole | blocking | 2 | 1347.1 / 2046.8 | 29.78 / 16.97 | 38.70 / 54.99 | 94 / 181 | 0.696 / 0.887 | 51.9 / 60.9 |
+| Symfony + Swoole | blocking | 4 | 1495.5 / 2229.5 | 17.94 / 15.03 | 86.94 / 55.92 | 100 / 197 | 0.667 / 0.882 | 60.8 / 78.4 |
+| Symfony + Swoole | blocking | 8 | 1486.3 / 2285.8 | 23.69 / 14.68 | 70.43 / 51.86 | 100 / 197 | 0.673 / 0.866 | 78.8 / 113.3 |
+| Symfony + FrankenPHP | blocking | 1 | 857.1 / 1403.1 | 46.10 / 28.20 | 54.67 / 36.08 | 86 / 167 | 1.008 / 1.193 | 60.0 / 75.2 |
+| Symfony + FrankenPHP | blocking | 2 | 1085.5 / 1686.9 | 36.53 / 23.45 | 44.43 / 29.93 | 98 / 193 | 0.901 / 1.142 | 95.5 / 127.4 |
+| Symfony + FrankenPHP | blocking | 4 | 1256.0 / 1774.9 | 31.70 / 22.46 | 40.91 / 29.13 | 100 / 198 | 0.795 / 1.118 | 94.0 / 127.3 |
+| Symfony + FrankenPHP | blocking | 8 | 1253.5 / 1801.4 | 31.72 / 22.02 | 48.50 / 35.54 | 100 / 199 | 0.798 / 1.096 | 129.6 / 162.7 |
 
 ![](charts/heavy-symfony-orm-projections-workers-0us.svg)
 
@@ -285,20 +285,20 @@ With the database on the same host a query costs almost no waiting, so blocking 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 652.5 / 792.2 | 59.41 / 48.98 | 76.45 / 74.40 | 100 / 180 | 1.533 / 2.321 | 95.3 / 121.0 |
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 654.2 / 887.9 | 59.09 / 32.91 | 92.13 / 133.57 | 100 / 200 | 1.530 / 2.249 | 121.4 / 134.1 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 482.8 / 686.0 | 81.63 / 55.82 | 98.59 / 114.02 | 81 / 161 | 1.674 / 2.348 | 61.2 / 66.7 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 593.0 / 862.0 | 68.45 / 32.85 | 96.99 / 144.70 | 95 / 192 | 1.600 / 2.211 | 66.5 / 76.3 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 675.1 / 898.1 | 53.55 / 38.83 | 142.91 / 118.69 | 100 / 199 | 1.479 / 2.213 | 76.6 / 95.9 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 646.6 / 842.0 | 54.70 / 38.83 | 184.38 / 154.56 | 100 / 199 | 1.547 / 2.365 | 96.0 / 133.1 |
-| Symfony + Swoole (objects) | blocking | 1 | 487.0 / 668.1 | 80.99 / 60.91 | 96.74 / 108.26 | 81 / 161 | 1.661 / 2.415 | 47.9 / 53.2 |
-| Symfony + Swoole (objects) | blocking | 2 | 599.9 / 857.7 | 66.08 / 30.12 | 91.81 / 158.14 | 95 / 192 | 1.585 / 2.224 | 53.1 / 67.1 |
-| Symfony + Swoole (objects) | blocking | 4 | 672.5 / 899.1 | 41.68 / 37.84 | 155.46 / 124.83 | 100 / 199 | 1.484 / 2.213 | 65.7 / 85.7 |
-| Symfony + Swoole (objects) | blocking | 8 | 635.6 / 841.4 | 51.89 / 38.61 | 152.51 / 154.56 | 100 / 200 | 1.573 / 2.372 | 84.0 / 124.3 |
-| Symfony + FrankenPHP (objects) | blocking | 1 | 453.3 / 615.4 | 87.20 / 64.27 | 105.76 / 78.18 | 88 / 175 | 1.942 / 2.841 | 59.5 / 74.8 |
-| Symfony + FrankenPHP (objects) | blocking | 2 | 573.3 / 700.2 | 69.09 / 56.78 | 81.70 / 67.55 | 98 / 197 | 1.702 / 2.807 | 66.9 / 83.7 |
-| Symfony + FrankenPHP (objects) | blocking | 4 | 595.1 / 732.3 | 67.62 / 54.38 | 95.33 / 67.49 | 100 / 199 | 1.632 / 2.721 | 96.9 / 113.5 |
-| Symfony + FrankenPHP (objects) | blocking | 8 | 450.6 / 607.5 | 88.80 / 65.14 | 121.18 / 106.53 | 84 / 164 | 1.821 / 2.659 | 110.2 / 122.0 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 872.3 / 1251.9 | 44.85 / 11.20 | 56.50 / 67.68 | 100 / 200 | 1.147 / 1.597 | 95.7 / 114.5 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 857.2 / 1211.0 | 44.72 / 27.48 | 58.03 / 73.95 | 100 / 200 | 1.168 / 1.650 | 120.0 / 129.2 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 675.8 / 1010.6 | 58.86 / 39.92 | 67.04 / 74.40 | 85 / 166 | 1.257 / 1.644 | 61.2 / 66.6 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 860.0 / 1275.8 | 46.06 / 19.40 | 82.02 / 101.41 | 97 / 195 | 1.126 / 1.527 | 66.6 / 76.5 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 881.9 / 1299.6 | 34.90 / 26.63 | 148.03 / 92.00 | 100 / 200 | 1.134 / 1.535 | 76.4 / 95.5 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 886.0 / 1208.2 | 40.75 / 27.30 | 102.43 / 104.93 | 100 / 200 | 1.129 / 1.653 | 95.6 / 133.7 |
+| Symfony + Swoole (objects) | blocking | 1 | 678.6 / 1026.2 | 58.64 / 39.98 | 67.55 / 73.95 | 85 / 167 | 1.251 / 1.635 | 48.1 / 53.4 |
+| Symfony + Swoole (objects) | blocking | 2 | 867.3 / 1269.1 | 45.78 / 28.55 | 68.13 / 87.52 | 97 / 194 | 1.118 / 1.528 | 53.4 / 67.4 |
+| Symfony + Swoole (objects) | blocking | 4 | 887.6 / 1308.1 | 37.17 / 25.19 | 126.43 / 96.86 | 100 / 200 | 1.126 / 1.526 | 65.8 / 85.8 |
+| Symfony + Swoole (objects) | blocking | 8 | 889.4 / 1297.9 | 35.54 / 26.23 | 151.87 / 90.02 | 100 / 200 | 1.124 / 1.539 | 84.0 / 125.8 |
+| Symfony + FrankenPHP (objects) | blocking | 1 | 582.1 / 924.1 | 68.13 / 43.02 | 77.66 / 50.03 | 90 / 179 | 1.548 / 1.933 | 60.8 / 77.8 |
+| Symfony + FrankenPHP (objects) | blocking | 2 | 691.9 / 1037.3 | 57.65 / 38.45 | 69.73 / 43.34 | 99 / 197 | 1.425 / 1.909 | 94.3 / 107.1 |
+| Symfony + FrankenPHP (objects) | blocking | 4 | 735.3 / 1060.6 | 54.26 / 37.62 | 65.23 / 45.65 | 100 / 200 | 1.360 / 1.883 | 100.7 / 117.6 |
+| Symfony + FrankenPHP (objects) | blocking | 8 | 772.5 / 1049.3 | 51.54 / 38.06 | 71.46 / 57.62 | 100 / 200 | 1.295 / 1.898 | 119.9 / 162.6 |
 
 ![](charts/heavy-symfony-doctrine-entities-full-orm-workers-0us.svg)
 
@@ -308,16 +308,16 @@ With the database on the same host a query costs almost no waiting, so blocking 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | coroutines | 1 | 234.4 / 288.4 | 168.64 / 137.54 | 184.77 / 161.86 | 100 / 200 | 4.267 / 6.932 | 132.1 / 147.6 |
-| Laravel + Nitromethane (coroutines) | coroutines | 2 | 226.0 / 282.0 | 175.68 / 140.48 | 219.71 / 196.54 | 100 / 200 | 4.430 / 7.092 | 142.0 / 162.6 |
-| Laravel + Octane (Swoole) | blocking | 1 | 149.9 / 200.3 | 265.60 / 197.06 | 293.50 / 261.44 | 91 / 187 | 6.061 / 9.361 | 113.9 / 139.2 |
-| Laravel + Octane (Swoole) | blocking | 2 | 162.8 / 208.4 | 244.67 / 175.04 | 380.29 / 413.82 | 98 / 199 | 5.995 / 9.532 | 138.5 / 188.3 |
-| Laravel + Octane (Swoole) | blocking | 4 | 166.0 / 206.5 | 220.10 / 167.87 | 434.05 / 587.01 | 100 / 200 | 6.017 / 9.687 | 187.8 / 287.5 |
-| Laravel + Octane (Swoole) | blocking | 8 | 152.9 / 196.6 | 154.30 / 174.27 | 914.18 / 559.87 | 100 / 200 | 6.390 / 10.170 | 286.8 / 485.6 |
-| Laravel + Octane (FrankenPHP) | blocking | 1 | 184.7 / 219.7 | 214.72 / 181.95 | 240.19 / 194.62 | 92 / 187 | 4.974 / 8.571 | 128.1 / 144.1 |
-| Laravel + Octane (FrankenPHP) | blocking | 2 | 201.6 / 235.1 | 197.44 / 169.66 | 215.62 / 187.84 | 98 / 199 | 4.853 / 8.455 | 138.0 / 161.2 |
-| Laravel + Octane (FrankenPHP) | blocking | 4 | 204.3 / 233.5 | 194.88 / 170.82 | 220.86 / 196.16 | 100 / 200 | 4.886 / 8.562 | 152.5 / 185.9 |
-| Laravel + Octane (FrankenPHP) | blocking | 8 | 202.0 / 237.7 | 197.70 / 171.20 | 230.85 / 211.26 | 100 / 200 | 4.954 / 8.413 | 178.4 / 226.6 |
+| Laravel + Nitromethane (coroutines) | coroutines | 1 | 336.8 / 485.2 | 118.11 / 81.76 | 125.34 / 96.42 | 100 / 200 | 2.971 / 4.124 | 130.9 / 147.5 |
+| Laravel + Nitromethane (coroutines) | coroutines | 2 | 332.1 / 477.2 | 119.39 / 83.55 | 141.89 / 127.97 | 100 / 200 | 3.013 / 4.192 | 143.0 / 161.6 |
+| Laravel + Octane (Swoole) | blocking | 1 | 222.7 / 305.3 | 179.26 / 127.71 | 185.02 / 256.45 | 92 / 187 | 4.115 / 6.135 | 113.7 / 138.8 |
+| Laravel + Octane (Swoole) | blocking | 2 | 241.0 / 314.1 | 164.67 / 99.94 | 215.10 / 379.26 | 98 / 198 | 4.083 / 6.316 | 138.3 / 188.8 |
+| Laravel + Octane (Swoole) | blocking | 4 | 242.9 / 291.1 | 174.40 / 119.58 | 391.04 / 377.73 | 100 / 200 | 4.112 / 6.866 | 188.3 / 287.2 |
+| Laravel + Octane (Swoole) | blocking | 8 | 237.9 / 275.8 | 153.15 / 128.29 | 429.70 / 376.19 | 100 / 200 | 4.204 / 7.251 | 286.9 / 484.3 |
+| Laravel + Octane (FrankenPHP) | blocking | 1 | 239.9 / 375.6 | 165.82 / 106.08 | 175.81 / 112.54 | 92 / 187 | 3.838 / 4.978 | 131.2 / 151.1 |
+| Laravel + Octane (FrankenPHP) | blocking | 2 | 256.9 / 396.5 | 155.33 / 100.70 | 170.30 / 109.66 | 99 / 198 | 3.844 / 4.996 | 145.6 / 162.0 |
+| Laravel + Octane (FrankenPHP) | blocking | 4 | 264.5 / 390.2 | 150.98 / 102.24 | 167.87 / 117.79 | 100 / 200 | 3.777 / 5.118 | 156.1 / 185.0 |
+| Laravel + Octane (FrankenPHP) | blocking | 8 | 267.6 / 383.3 | 148.93 / 104.93 | 175.30 / 129.38 | 100 / 200 | 3.738 / 5.216 | 182.4 / 225.1 |
 
 ![](charts/heavy-laravel-eloquent-full-orm-workers-0us.svg)
 
@@ -327,20 +327,20 @@ With as many workers as the coroutine runner has (1 per CPU), the difference in 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 1491.3 / 1812.4 | 26.15 / 21.67 | 35.12 / 34.83 | 100 / 158 | 0.670 / 0.873 | 85.5 / 99.5 |
-| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 1506.6 / 1772.8 | 29.45 / 22.12 | 45.65 / 36.88 | 100 / 164 | 0.664 / 0.926 | 100.0 / 113.8 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 461.5 / 806.8 | 86.05 / 49.62 | 96.74 / 98.02 | 35 / 67 | 0.750 / 0.823 | 59.7 / 64.3 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 773.3 / 1206.1 | 50.45 / 31.94 | 108.64 / 93.47 | 57 / 104 | 0.741 / 0.862 | 64.5 / 74.1 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 1104.7 / 1503.7 | 34.96 / 23.69 | 99.81 / 75.04 | 80 / 132 | 0.728 / 0.879 | 73.5 / 91.5 |
-| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 1313.8 / 1693.7 | 27.03 / 20.60 | 90.53 / 64.11 | 93 / 150 | 0.705 / 0.877 | 90.5 / 124.3 |
-| Symfony + Swoole | blocking | 1 | 464.3 / 826.8 | 85.66 / 48.50 | 95.65 / 94.43 | 34 / 65 | 0.736 / 0.786 | 46.4 / 52.8 |
-| Symfony + Swoole | blocking | 2 | 791.2 / 1232.3 | 50.61 / 26.55 | 89.12 / 96.16 | 56 / 102 | 0.707 / 0.828 | 51.1 / 60.8 |
-| Symfony + Swoole | blocking | 4 | 1119.4 / 1516.3 | 32.49 / 22.55 | 104.35 / 85.79 | 80 / 131 | 0.713 / 0.862 | 60.1 / 77.8 |
-| Symfony + Swoole | blocking | 8 | 1342.0 / 1663.3 | 24.36 / 21.16 | 97.44 / 65.95 | 93 / 150 | 0.693 / 0.901 | 77.5 / 112.2 |
-| Symfony + FrankenPHP | blocking | 1 | 462.0 / 784.9 | 85.92 / 50.54 | 96.35 / 62.54 | 43 / 85 | 0.925 / 1.083 | 56.4 / 73.4 |
-| Symfony + FrankenPHP | blocking | 2 | 779.2 / 1157.3 | 50.96 / 34.22 | 62.19 / 46.00 | 70 / 130 | 0.900 / 1.126 | 61.6 / 72.9 |
-| Symfony + FrankenPHP | blocking | 4 | 1065.6 / 1419.9 | 37.20 / 27.83 | 46.93 / 36.98 | 90 / 162 | 0.841 / 1.139 | 73.2 / 91.9 |
-| Symfony + FrankenPHP | blocking | 8 | 887.5 / 1574.4 | 44.72 / 25.08 | 58.54 / 35.89 | 98 / 181 | 0.845 / 1.149 | 104.8 / 133.4 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 1 | 1467.0 / 1739.0 | 26.58 / 22.60 | 35.15 / 35.92 | 100 / 154 | 0.682 / 0.883 | 84.2 / 97.3 |
+| Symfony + swoole-bundle (coroutines) | coroutines | 2 | 1442.7 / 1722.4 | 31.54 / 22.79 | 40.75 / 37.49 | 100 / 163 | 0.693 / 0.925 | 104.5 / 119.8 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 1 | 460.9 / 803.5 | 86.30 / 49.68 | 97.38 / 97.63 | 35 / 67 | 0.760 / 0.835 | 59.7 / 64.4 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 2 | 767.2 / 1192.4 | 51.92 / 32.12 | 88.35 / 75.68 | 58 / 106 | 0.744 / 0.868 | 64.5 / 74.0 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 4 | 1096.4 / 1493.0 | 31.53 / 22.79 | 99.68 / 77.47 | 81 / 135 | 0.740 / 0.889 | 73.5 / 90.6 |
+| Symfony + swoole-bundle (no coroutines) | blocking | 8 | 1296.6 / 1642.0 | 26.55 / 21.05 | 83.87 / 66.14 | 93 / 152 | 0.720 / 0.899 | 90.7 / 123.4 |
+| Symfony + Swoole | blocking | 1 | 463.4 / 809.1 | 85.79 / 49.36 | 96.67 / 96.74 | 35 / 66 | 0.745 / 0.804 | 46.6 / 53.1 |
+| Symfony + Swoole | blocking | 2 | 774.5 / 1204.4 | 51.28 / 29.06 | 87.26 / 84.58 | 56 / 103 | 0.713 / 0.838 | 51.5 / 60.8 |
+| Symfony + Swoole | blocking | 4 | 1112.4 / 1484.4 | 32.74 / 22.66 | 99.30 / 83.68 | 80 / 132 | 0.720 / 0.881 | 60.4 / 78.3 |
+| Symfony + Swoole | blocking | 8 | 1336.2 / 1642.9 | 25.77 / 21.61 | 79.58 / 64.62 | 93 / 151 | 0.697 / 0.920 | 78.0 / 113.4 |
+| Symfony + FrankenPHP | blocking | 1 | 441.2 / 781.1 | 90.02 / 50.80 | 101.60 / 62.38 | 43 / 86 | 0.966 / 1.086 | 58.9 / 74.0 |
+| Symfony + FrankenPHP | blocking | 2 | 721.0 / 1143.9 | 55.12 / 34.61 | 68.96 / 46.32 | 68 / 133 | 0.940 / 1.149 | 87.6 / 90.2 |
+| Symfony + FrankenPHP | blocking | 4 | 981.5 / 1408.4 | 40.34 / 28.07 | 50.74 / 37.26 | 90 / 163 | 0.911 / 1.164 | 97.0 / 93.5 |
+| Symfony + FrankenPHP | blocking | 8 | 1127.8 / 1585.8 | 35.15 / 24.84 | 45.36 / 34.61 | 98 / 182 | 0.872 / 1.135 | 104.4 / 135.5 |
 
 ![](charts/heavy-symfony-orm-projections-workers-250us.svg)
 
@@ -350,20 +350,20 @@ With as many workers as the coroutine runner has (1 per CPU), the difference in 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 869.7 / 1231.4 | 45.10 / 27.45 | 56.05 / 53.94 | 100 / 197 | 1.151 / 1.600 | 93.4 / 109.7 |
-| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 858.7 / 1222.6 | 44.94 / 26.70 | 84.00 / 75.81 | 100 / 197 | 1.166 / 1.609 | 122.1 / 117.3 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 381.8 / 669.5 | 104.10 / 59.82 | 114.66 / 103.84 | 45 / 91 | 1.188 / 1.351 | 61.3 / 66.9 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 609.0 / 980.4 | 66.14 / 29.10 | 109.15 / 123.49 | 72 / 143 | 1.183 / 1.462 | 66.3 / 76.4 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 808.0 / 1210.2 | 49.36 / 28.95 | 144.58 / 96.93 | 94 / 182 | 1.164 / 1.498 | 75.9 / 95.1 |
-| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 860.8 / 1292.9 | 41.30 / 26.52 | 125.28 / 90.59 | 100 / 195 | 1.158 / 1.508 | 95.2 / 132.6 |
-| Symfony + Swoole (objects) | blocking | 1 | 382.2 / 668.5 | 103.97 / 59.82 | 115.23 / 117.28 | 45 / 91 | 1.187 / 1.356 | 48.0 / 53.4 |
-| Symfony + Swoole (objects) | blocking | 2 | 608.5 / 978.7 | 65.82 / 38.61 | 123.42 / 103.84 | 72 / 143 | 1.182 / 1.462 | 53.2 / 65.2 |
-| Symfony + Swoole (objects) | blocking | 4 | 808.0 / 1197.2 | 45.39 / 28.07 | 156.99 / 99.94 | 94 / 183 | 1.164 / 1.519 | 65.6 / 83.5 |
-| Symfony + Swoole (objects) | blocking | 8 | 866.0 / 1266.9 | 38.26 / 27.34 | 146.37 / 87.84 | 100 / 197 | 1.152 / 1.552 | 83.2 / 123.2 |
-| Symfony + FrankenPHP (objects) | blocking | 1 | 368.3 / 632.8 | 107.81 / 62.77 | 119.07 / 74.08 | 54 / 109 | 1.463 / 1.724 | 56.0 / 79.2 |
-| Symfony + FrankenPHP (objects) | blocking | 2 | 585.3 / 907.4 | 67.87 / 43.76 | 78.18 / 53.94 | 82 / 164 | 1.407 / 1.805 | 63.6 / 77.6 |
-| Symfony + FrankenPHP (objects) | blocking | 4 | 729.5 / 1059.6 | 54.61 / 37.55 | 62.90 / 45.36 | 97 / 193 | 1.329 / 1.814 | 83.1 / 104.8 |
-| Symfony + FrankenPHP (objects) | blocking | 8 | 363.4 / 617.0 | 111.97 / 63.98 | 153.92 / 106.78 | 50 / 99 | 1.387 / 1.866 | 108.3 / 126.4 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 1 | 850.3 / 1264.8 | 46.16 / 33.78 | 57.52 / 47.60 | 100 / 197 | 1.177 / 1.560 | 93.6 / 104.0 |
+| Symfony + swoole-bundle (coroutines, entities) | coroutines | 2 | 766.7 / 1222.9 | 59.63 / 32.02 | 106.14 / 72.22 | 100 / 197 | 1.306 / 1.612 | 118.0 / 119.9 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 1 | 379.9 / 672.3 | 104.80 / 59.82 | 114.59 / 115.49 | 46 / 92 | 1.193 / 1.364 | 61.3 / 66.8 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 2 | 605.9 / 980.8 | 65.76 / 30.90 | 126.82 / 126.24 | 72 / 144 | 1.181 / 1.471 | 66.4 / 76.0 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 4 | 806.7 / 1209.0 | 50.35 / 29.50 | 115.74 / 93.92 | 94 / 182 | 1.166 / 1.513 | 76.3 / 95.1 |
+| Symfony + swoole-bundle (no coroutines, entities) | blocking | 8 | 829.3 / 1242.1 | 38.74 / 27.53 | 143.30 / 93.86 | 100 / 195 | 1.203 / 1.570 | 95.3 / 132.5 |
+| Symfony + Swoole (objects) | blocking | 1 | 378.7 / 670.3 | 105.06 / 59.86 | 115.68 / 115.55 | 46 / 92 | 1.194 / 1.367 | 48.2 / 53.4 |
+| Symfony + Swoole (objects) | blocking | 2 | 608.8 / 989.4 | 65.82 / 32.02 | 101.60 / 112.29 | 72 / 145 | 1.172 / 1.470 | 53.4 / 65.3 |
+| Symfony + Swoole (objects) | blocking | 4 | 812.0 / 1213.5 | 45.26 / 26.66 | 131.78 / 107.62 | 94 / 183 | 1.164 / 1.511 | 65.5 / 85.0 |
+| Symfony + Swoole (objects) | blocking | 8 | 871.1 / 1297.5 | 39.79 / 26.84 | 131.39 / 85.09 | 100 / 197 | 1.145 / 1.517 | 85.6 / 123.1 |
+| Symfony + FrankenPHP (objects) | blocking | 1 | 355.8 / 627.5 | 111.65 / 63.25 | 122.59 / 75.04 | 54 / 109 | 1.499 / 1.726 | 60.4 / 75.2 |
+| Symfony + FrankenPHP (objects) | blocking | 2 | 554.3 / 891.1 | 71.78 / 44.56 | 86.75 / 55.18 | 81 / 166 | 1.454 / 1.867 | 82.6 / 87.1 |
+| Symfony + FrankenPHP (objects) | blocking | 4 | 679.5 / 1021.4 | 58.61 / 38.96 | 67.30 / 45.97 | 97 / 193 | 1.434 / 1.894 | 88.5 / 101.4 |
+| Symfony + FrankenPHP (objects) | blocking | 8 | 756.3 / 1039.8 | 52.78 / 38.19 | 68.32 / 52.98 | 100 / 198 | 1.321 / 1.899 | 112.3 / 158.6 |
 
 ![](charts/heavy-symfony-doctrine-entities-full-orm-workers-250us.svg)
 
@@ -373,16 +373,16 @@ With as many workers as the coroutine runner has (1 per CPU), the difference in 
 
 | Runner | Workers serve | Workers per CPU | RPS | p50 (ms) | p99 (ms) | CPU used % | CPU/request (ms) | Peak RAM (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | coroutines | 1 | 335.6 / 481.8 | 118.43 / 82.53 | 129.25 / 104.74 | 100 / 200 | 2.983 / 4.151 | 134.8 / 148.0 |
-| Laravel + Nitromethane (coroutines) | coroutines | 2 | 330.8 / 475.2 | 120.22 / 81.95 | 148.80 / 134.34 | 100 / 200 | 3.027 / 4.205 | 141.8 / 163.0 |
-| Laravel + Octane (Swoole) | blocking | 1 | 148.1 / 245.2 | 269.18 / 161.47 | 276.35 / 288.64 | 60 / 132 | 4.065 / 5.360 | 114.0 / 139.2 |
-| Laravel + Octane (Swoole) | blocking | 2 | 201.5 / 297.6 | 197.06 / 140.61 | 394.62 / 251.58 | 85 / 179 | 4.189 / 6.003 | 139.2 / 187.7 |
-| Laravel + Octane (Swoole) | blocking | 4 | 226.0 / 295.7 | 95.71 / 121.31 | 564.48 / 348.29 | 96 / 198 | 4.227 / 6.697 | 187.7 / 286.1 |
-| Laravel + Octane (Swoole) | blocking | 8 | 212.5 / 282.7 | 171.97 / 127.33 | 592.13 / 361.34 | 99 / 200 | 4.633 / 7.073 | 287.0 / 481.6 |
-| Laravel + Octane (FrankenPHP) | blocking | 1 | 162.1 / 286.8 | 245.82 / 138.69 | 254.78 / 150.21 | 60 / 129 | 3.702 / 4.486 | 126.6 / 147.3 |
-| Laravel + Octane (FrankenPHP) | blocking | 2 | 229.3 / 365.6 | 173.89 / 109.15 | 184.26 / 117.73 | 83 / 176 | 3.610 / 4.815 | 135.2 / 156.9 |
-| Laravel + Octane (FrankenPHP) | blocking | 4 | 267.7 / 399.0 | 149.18 / 100.00 | 164.03 / 115.17 | 96 / 196 | 3.577 / 4.914 | 149.8 / 185.5 |
-| Laravel + Octane (FrankenPHP) | blocking | 8 | 268.4 / 402.6 | 148.67 / 98.85 | 174.27 / 133.95 | 99 / 199 | 3.704 / 4.946 | 183.0 / 242.3 |
+| Laravel + Nitromethane (coroutines) | coroutines | 1 | 335.3 / 486.6 | 118.50 / 81.95 | 129.18 / 103.84 | 100 / 200 | 2.984 / 4.110 | 133.0 / 148.3 |
+| Laravel + Nitromethane (coroutines) | coroutines | 2 | 332.5 / 476.0 | 119.46 / 84.06 | 148.54 / 130.40 | 100 / 200 | 3.011 / 4.202 | 141.9 / 161.6 |
+| Laravel + Octane (Swoole) | blocking | 1 | 148.1 / 246.1 | 269.18 / 162.24 | 279.17 / 227.65 | 60 / 132 | 4.052 / 5.345 | 114.0 / 139.0 |
+| Laravel + Octane (Swoole) | blocking | 2 | 199.8 / 300.1 | 199.36 / 91.81 | 398.98 / 349.06 | 84 / 179 | 4.230 / 5.961 | 139.0 / 188.2 |
+| Laravel + Octane (Swoole) | blocking | 4 | 226.0 / 315.9 | 177.86 / 115.04 | 323.20 / 397.70 | 96 / 197 | 4.226 / 6.252 | 187.8 / 287.1 |
+| Laravel + Octane (Swoole) | blocking | 8 | 217.3 / 302.2 | 139.20 / 116.00 | 512.90 / 354.43 | 99 / 200 | 4.536 / 6.613 | 286.1 / 481.3 |
+| Laravel + Octane (FrankenPHP) | blocking | 1 | 155.3 / 284.5 | 256.96 / 139.84 | 267.39 / 151.49 | 60 / 129 | 3.861 / 4.533 | 131.0 / 150.0 |
+| Laravel + Octane (FrankenPHP) | blocking | 2 | 223.7 / 359.1 | 178.24 / 111.14 | 192.96 / 119.97 | 85 / 176 | 3.780 / 4.937 | 143.6 / 161.8 |
+| Laravel + Octane (FrankenPHP) | blocking | 4 | 255.8 / 392.6 | 156.10 / 101.60 | 171.71 / 116.32 | 96 / 196 | 3.739 / 4.996 | 158.1 / 184.3 |
+| Laravel + Octane (FrankenPHP) | blocking | 8 | 256.3 / 404.7 | 155.58 / 98.53 | 180.29 / 128.80 | 99 / 199 | 3.864 / 4.912 | 181.9 / 235.0 |
 
 ![](charts/heavy-laravel-eloquent-full-orm-workers-250us.svg)
 
@@ -392,13 +392,13 @@ Requests a second, by the round trip to the database: 0 is the same host, 0.25 m
 
 | Runner | Workers per CPU | 0 ms | 0.25 ms | 1 ms | 2 ms | 5 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | 1 | 1233 / 1949 | 1437 / 1764 | 1429 / 1777 | 1175 / 1194 | 1107 / 1121 |
-| Symfony + swoole-bundle (no coroutines) | 1 | 781 / 1223 | 456 / 804 | 188 / 366 | 101 / 204 | 44 / 88 |
-| Symfony + swoole-bundle (no coroutines) | 8 | 1205 / 1655 | 1281 / 1668 | 1074 / 1548 | 697 / 1011 | 344 / 666 |
-| Symfony + Swoole | 1 | 791 / 1206 | 461 / 811 | 190 / 367 | 102 / 204 | 44 / 88 |
-| Symfony + Swoole | 8 | 1225 / 1767 | 1298 / 1671 | 1100 / 1562 | 696 / 1012 | 356 / 654 |
-| Symfony + FrankenPHP | 1 | 756 / 1136 | 452 / 781 | 189 / 374 | 101 / 205 | 44 / 88 |
-| Symfony + FrankenPHP | 8 | 871 / 1403 | 874 / 1571 | 1064 / 1520 | 701 / 1004 | 359 / 656 |
+| Symfony + swoole-bundle (coroutines) | 1 | 1537 / 2201 | 1430 / 1771 | 1451 / 1718 | 1438 / 1702 | 1387 / 1456 |
+| Symfony + swoole-bundle (no coroutines) | 1 | 972 / 1495 | 459 / 806 | 189 / 363 | 102 / 205 | 44 / 88 |
+| Symfony + swoole-bundle (no coroutines) | 8 | 1443 / 2131 | 1287 / 1668 | 1068 / 1482 | 763 / 1335 | 359 / 714 |
+| Symfony + Swoole | 1 | 986 / 1523 | 462 / 819 | 190 / 367 | 102 / 205 | 44 / 88 |
+| Symfony + Swoole | 8 | 1456 / 2169 | 1335 / 1686 | 1082 / 1540 | 771 / 1336 | 359 / 718 |
+| Symfony + FrankenPHP | 1 | 848 / 1396 | 438 / 798 | 186 / 370 | 102 / 209 | 43 / 88 |
+| Symfony + FrankenPHP | 8 | 1191 / 1819 | 1150 / 1585 | 985 / 1450 | 728 / 1284 | 359 / 709 |
 
 ![](charts/heavy-symfony-orm-projections-latency.svg)
 
@@ -408,13 +408,13 @@ Requests a second, by the round trip to the database: 0 is the same host, 0.25 m
 
 | Runner | Workers per CPU | 0 ms | 0.25 ms | 1 ms | 2 ms | 5 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | 1 | 682 / 691 | 807 / 1200 | 873 / 1249 | 721 / 1023 | 741 / 834 |
-| Symfony + swoole-bundle (no coroutines, entities) | 1 | 564 / 836 | 378 / 660 | 175 / 337 | 97 / 194 | 43 / 86 |
-| Symfony + swoole-bundle (no coroutines, entities) | 8 | 682 / 957 | 837 / 1198 | 823 / 1222 | 581 / 877 | 337 / 626 |
-| Symfony + Swoole (objects) | 1 | 563 / 837 | 377 / 658 | 174 / 337 | 96 / 194 | 43 / 86 |
-| Symfony + Swoole (objects) | 8 | 713 / 989 | 839 / 1156 | 832 / 1231 | 587 / 852 | 336 / 625 |
-| Symfony + FrankenPHP (objects) | 1 | 517 / 777 | 362 / 620 | 172 / 335 | 96 / 194 | 43 / 86 |
-| Symfony + FrankenPHP (objects) | 8 | 520 / 758 | 348 / 910 | 746 / 1027 | 579 / 801 | 342 / 608 |
+| Symfony + swoole-bundle (coroutines, entities) | 1 | 823 / 1255 | 852 / 1218 | 819 / 1210 | 853 / 1218 | 811 / 1102 |
+| Symfony + swoole-bundle (no coroutines, entities) | 1 | 673 / 1013 | 382 / 671 | 174 / 335 | 97 / 196 | 43 / 86 |
+| Symfony + swoole-bundle (no coroutines, entities) | 8 | 879 / 1283 | 855 / 1284 | 820 / 1196 | 663 / 1128 | 348 / 690 |
+| Symfony + Swoole (objects) | 1 | 675 / 1028 | 381 / 673 | 175 / 335 | 98 / 196 | 43 / 86 |
+| Symfony + Swoole (objects) | 8 | 871 / 1290 | 856 / 1279 | 829 / 1214 | 665 / 1121 | 346 / 688 |
+| Symfony + FrankenPHP (objects) | 1 | 580 / 921 | 354 / 629 | 169 / 332 | 96 / 198 | 43 / 86 |
+| Symfony + FrankenPHP (objects) | 8 | 729 / 1078 | 744 / 1004 | 713 / 1004 | 607 / 977 | 347 / 667 |
 
 ![](charts/heavy-symfony-doctrine-entities-full-orm-latency.svg)
 
@@ -424,11 +424,11 @@ Requests a second, by the round trip to the database: 0 is the same host, 0.25 m
 
 | Runner | Workers per CPU | 0 ms | 0.25 ms | 1 ms | 2 ms | 5 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | 1 | 290 / 397 | 326 / 473 | 336 / 485 | 295 / 400 | 291 / 362 |
-| Laravel + Octane (Swoole) | 1 | 199 / 282 | 146 / 242 | 77 / 144 | 45 / 89 | 21 / 41 |
-| Laravel + Octane (Swoole) | 8 | 186 / 257 | 201 / 251 | 217 / 279 | 175 / 264 | 136 / 225 |
-| Laravel + Octane (FrankenPHP) | 1 | 228 / 308 | 160 / 282 | 81 / 153 | 47 / 92 | 21 / 43 |
-| Laravel + Octane (FrankenPHP) | 8 | 244 / 315 | 264 / 375 | 270 / 384 | 222 / 319 | 155 / 266 |
+| Laravel + Nitromethane (coroutines) | 1 | 328 / 478 | 335 / 479 | 335 / 480 | 331 / 487 | 333 / 475 |
+| Laravel + Octane (Swoole) | 1 | 221 / 304 | 148 / 245 | 77 / 145 | 45 / 90 | 21 / 42 |
+| Laravel + Octane (Swoole) | 8 | 212 / 270 | 227 / 265 | 210 / 282 | 198 / 276 | 143 / 240 |
+| Laravel + Octane (FrankenPHP) | 1 | 238 / 373 | 156 / 284 | 77 / 152 | 47 / 94 | 21 / 43 |
+| Laravel + Octane (FrankenPHP) | 8 | 270 / 377 | 269 / 403 | 249 / 384 | 232 / 371 | 157 / 300 |
 
 ![](charts/heavy-laravel-eloquent-full-orm-latency.svg)
 
@@ -438,22 +438,22 @@ Every runner gets the same arrival rate, 70% of what the coroutine runner served
 
 | Runner | Workers per CPU | Requests/s asked | Sustained | p50 (ms) | p95 (ms) | p99 (ms) | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines) | 1 | 654 / 646 | yes / yes | 9.4 / 9.5 | 13.9 / 13.6 | 20.3 / 19.6 | 84.3 / 97.6 | 40 / 49 |
-| Symfony + swoole-bundle (no coroutines) | 1 | 654 / 646 | no / no | 11776.0 / 7735.3 | 22110.2 / 14602.2 | 22978.6 / 15626.2 | 59.8 / 64.0 | 1 / 2 |
-| Symfony + swoole-bundle (no coroutines) | 2 | 654 / 646 | no / no | 8321.0 / 2722.8 | 16199.7 / 5433.3 | 16982.0 / 5949.4 | 64.5 / 73.6 | 2 / 4 |
-| Symfony + swoole-bundle (no coroutines) | 4 | 654 / 646 | no / no | 5072.9 / 9.4 | 9662.5 / 15.4 | 10645.5 / 27.9 | 73.8 / 92.0 | 4 / 8 |
-| Symfony + swoole-bundle (no coroutines) | 8 | 654 / 646 | yes / yes | 11.0 / 9.2 | 145.3 / 13.0 | 275.6 / 19.7 | 91.9 / 127.5 | 8 / 16 |
-| Symfony + swoole-bundle (no coroutines) | 16 | 654 / 646 | yes / yes | 11.2 / 9.6 | 16.6 / 14.5 | 24.4 / 21.2 | 128.0 / 196.8 | 16 / 32 |
-| Symfony + Swoole | 1 | 654 / 646 | no / no | 11415.6 / 7678.0 | 21471.2 / 14618.6 | 22372.4 / 15429.6 | 46.6 / 52.5 | 1 / 2 |
-| Symfony + Swoole | 2 | 654 / 646 | no / no | 8042.5 / 2722.8 | 15306.8 / 5437.4 | 16003.1 / 6092.8 | 51.0 / 60.4 | 2 / 4 |
-| Symfony + Swoole | 4 | 654 / 646 | no / yes | 3494.9 / 10.8 | 6969.3 / 24.4 | 7780.4 / 34.9 | 60.0 / 77.7 | 4 / 8 |
-| Symfony + Swoole | 8 | 654 / 646 | yes / yes | 12.6 / 9.2 | 40.9 / 12.9 | 58.6 / 19.2 | 77.7 / 111.0 | 8 / 16 |
-| Symfony + Swoole | 16 | 654 / 646 | yes / yes | 11.2 / 9.3 | 19.7 / 13.3 | 29.4 / 18.8 | 112.5 / 181.0 | 16 / 32 |
-| Symfony + FrankenPHP | 1 | 654 / 646 | no / no | 11407.4 / 7948.3 | 21405.7 / 14979.1 | 22257.7 / 15618.0 | 55.8 / 71.1 | 1 / 2 |
-| Symfony + FrankenPHP | 2 | 654 / 646 | no / no | 8638.5 / 3013.6 | 15634.4 / 5670.9 | 16216.1 / 5896.2 | 60.8 / 85.0 | 2 / 4 |
-| Symfony + FrankenPHP | 4 | 654 / 646 | no / no | 4470.8 / 607.0 | 8392.7 / 952.6 | 8638.5 / 977.2 | 73.2 / 89.9 | 4 / 8 |
-| Symfony + FrankenPHP | 8 | 654 / 646 | no / no | 589.1 / 10.0 | 1440.3 / 16.0 | 1602.0 / 22.0 | 95.0 / 121.3 | 8 / 16 |
-| Symfony + FrankenPHP | 16 | 654 / 646 | no / no | 11874.3 / 10.1 | 21782.5 / 28.4 | 22683.6 / 950.5 | 109.0 / 169.7 | 16 / 32 |
+| Symfony + swoole-bundle (coroutines) | 1 | 1009 / 1184 | yes / yes | 6.8 / 7.4 | 8.8 / 10.0 | 11.8 / 14.5 | 82.1 / 98.1 | 40 / 54 |
+| Symfony + swoole-bundle (no coroutines) | 1 | 1009 / 1184 | no / no | 12202.0 / 10375.2 | 23175.2 / 19718.1 | 24141.8 / 20602.9 | 59.7 / 64.2 | 1 / 2 |
+| Symfony + swoole-bundle (no coroutines) | 2 | 1009 / 1184 | no / no | 9588.7 / 6055.9 | 18260.0 / 11546.6 | 19390.5 / 12193.8 | 64.2 / 73.4 | 2 / 4 |
+| Symfony + swoole-bundle (no coroutines) | 4 | 1009 / 1184 | no / yes | 4913.2 / 24.4 | 9375.7 / 80.5 | 10047.5 / 136.3 | 73.0 / 90.1 | 4 / 8 |
+| Symfony + swoole-bundle (no coroutines) | 8 | 1009 / 1184 | yes / yes | 7.0 / 6.8 | 10.4 / 8.9 | 17.0 / 12.7 | 90.0 / 123.5 | 8 / 16 |
+| Symfony + swoole-bundle (no coroutines) | 16 | 1009 / 1184 | yes / yes | 7.0 / 7.5 | 9.0 / 10.4 | 11.5 / 15.3 | 123.7 / 190.0 | 16 / 32 |
+| Symfony + Swoole | 1 | 1009 / 1184 | no / no | 12202.0 / 10342.4 | 23158.8 / 19619.8 | 24125.4 / 20504.6 | 46.6 / 52.9 | 1 / 2 |
+| Symfony + Swoole | 2 | 1009 / 1184 | no / no | 9596.9 / 6002.7 | 18210.8 / 11407.4 | 19013.6 / 12111.9 | 51.6 / 60.6 | 2 / 4 |
+| Symfony + Swoole | 4 | 1009 / 1184 | no / yes | 4831.2 / 21.5 | 9441.3 / 53.7 | 10448.9 / 79.7 | 60.5 / 78.1 | 4 / 8 |
+| Symfony + Swoole | 8 | 1009 / 1184 | yes / yes | 6.8 / 6.8 | 10.0 / 8.8 | 16.3 / 12.5 | 77.8 / 112.1 | 8 / 16 |
+| Symfony + Swoole | 16 | 1009 / 1184 | yes / yes | 6.9 / 7.5 | 9.0 / 10.5 | 12.5 / 15.5 | 111.3 / 179.9 | 16 / 32 |
+| Symfony + FrankenPHP | 1 | 1009 / 1184 | no / no | 12242.9 / 10285.1 | 23224.3 / 19537.9 | 24207.4 / 20357.1 | 58.9 / 74.3 | 1 / 2 |
+| Symfony + FrankenPHP | 2 | 1009 / 1184 | no / no | 9613.3 / 6150.1 | 18276.4 / 11661.3 | 19046.4 / 12152.8 | 74.5 / 86.7 | 2 / 4 |
+| Symfony + FrankenPHP | 4 | 1009 / 1184 | no / no | 5318.7 / 372.9 | 10113.0 / 843.0 | 10530.8 / 951.0 | 93.7 / 113.2 | 4 / 8 |
+| Symfony + FrankenPHP | 8 | 1009 / 1184 | no / no | 188.2 / 869.1 | 322.2 / 2876.4 | 353.2 / 3632.1 | 96.5 / 145.3 | 8 / 16 |
+| Symfony + FrankenPHP | 16 | 1009 / 1184 | no / no | 12.5 / 1660.4 | 9211.9 / 4193.3 | 10481.7 / 4737.0 | 141.2 / 178.9 | 16 / 32 |
 
 ![](charts/heavy-symfony-orm-projections-load.svg)
 
@@ -463,22 +463,22 @@ Every runner gets the same arrival rate, 70% of what the coroutine runner served
 
 | Runner | Workers per CPU | Requests/s asked | Sustained | p50 (ms) | p95 (ms) | p99 (ms) | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
-| Symfony + swoole-bundle (coroutines, entities) | 1 | 380 / 517 | yes / yes | 8.4 / 9.6 | 11.5 / 13.6 | 15.2 / 16.7 | 87.7 / 112.1 | 49 / 65 |
-| Symfony + swoole-bundle (no coroutines, entities) | 1 | 380 / 517 | no / no | 8974.3 / 7002.1 | 17293.3 / 13234.2 | 18014.2 / 14037.0 | 61.2 / 66.5 | 1 / 2 |
-| Symfony + swoole-bundle (no coroutines, entities) | 2 | 380 / 517 | no / no | 4208.6 / 1253.9 | 9383.9 / 3308.5 | 10465.3 / 4237.3 | 66.5 / 76.2 | 2 / 4 |
-| Symfony + swoole-bundle (no coroutines, entities) | 4 | 380 / 517 | no / yes | 48.4 / 8.3 | 232.4 / 10.4 | 367.2 / 14.0 | 76.1 / 94.4 | 4 / 8 |
-| Symfony + swoole-bundle (no coroutines, entities) | 8 | 380 / 517 | yes / yes | 9.1 / 8.6 | 12.2 / 10.8 | 15.9 / 14.4 | 94.8 / 131.2 | 8 / 16 |
-| Symfony + swoole-bundle (no coroutines, entities) | 16 | 380 / 517 | yes / yes | 9.3 / 9.8 | 12.3 / 13.4 | 16.8 / 16.6 | 131.3 / 203.2 | 16 / 32 |
-| Symfony + Swoole (objects) | 1 | 380 / 517 | no / no | 9015.3 / 7579.6 | 17129.5 / 13783.0 | 17834.0 / 14520.3 | 47.9 / 53.2 | 1 / 2 |
-| Symfony + Swoole (objects) | 2 | 380 / 517 | no / no | 5167.1 / 1864.2 | 9105.4 / 3546.1 | 10203.1 / 4033.5 | 53.1 / 65.1 | 2 / 4 |
-| Symfony + Swoole (objects) | 4 | 380 / 517 | no / yes | 9.9 / 9.2 | 156.5 / 11.9 | 287.6 / 16.1 | 65.0 / 82.9 | 4 / 8 |
-| Symfony + Swoole (objects) | 8 | 380 / 517 | yes / yes | 9.1 / 9.3 | 12.2 / 13.0 | 16.9 / 16.6 | 82.9 / 122.1 | 8 / 16 |
-| Symfony + Swoole (objects) | 16 | 380 / 517 | yes / yes | 12.0 / 11.1 | 17.2 / 17.3 | 22.0 / 24.4 | 122.0 / 199.8 | 16 / 32 |
-| Symfony + FrankenPHP (objects) | 1 | 380 / 517 | no / no | 9039.9 / 7153.7 | 17276.9 / 13594.6 | 17932.3 / 14159.9 | 55.8 / 67.6 | 1 / 2 |
-| Symfony + FrankenPHP (objects) | 2 | 380 / 517 | no / no | 4589.6 / 2073.1 | 9482.2 / 3877.9 | 9957.4 / 4025.3 | 62.4 / 83.0 | 2 / 4 |
-| Symfony + FrankenPHP (objects) | 4 | 380 / 517 | yes / no | 9.2 / 140.4 | 18.9 / 1342.0 | 25.2 / 1524.2 | 74.9 / 95.1 | 4 / 8 |
-| Symfony + FrankenPHP (objects) | 8 | 380 / 517 | no / no | 9.4 / 17.2 | 2921.5 / 7002.1 | 3839.0 / 7215.1 | 102.0 / 143.3 | 8 / 16 |
-| Symfony + FrankenPHP (objects) | 16 | 380 / 517 | no / no | 9302.0 / 899.8 | 17637.4 / 7161.9 | 18391.0 / 7669.8 | 117.4 / 177.6 | 16 / 32 |
+| Symfony + swoole-bundle (coroutines, entities) | 1 | 590 / 846 | yes / yes | 7.2 / 9.1 | 8.7 / 11.9 | 9.9 / 15.1 | 87.3 / 105.6 | 47 / 52 |
+| Symfony + swoole-bundle (no coroutines, entities) | 1 | 590 / 846 | no / no | 10563.6 / 9064.4 | 20062.2 / 17211.4 | 20914.2 / 17965.1 | 61.3 / 66.5 | 1 / 2 |
+| Symfony + swoole-bundle (no coroutines, entities) | 2 | 590 / 846 | no / no | 6547.5 / 3832.8 | 12570.6 / 7325.7 | 13226.0 / 8128.5 | 66.3 / 76.1 | 2 / 4 |
+| Symfony + swoole-bundle (no coroutines, entities) | 4 | 590 / 846 | no / yes | 124.8 / 7.3 | 708.4 / 9.0 | 1211.9 / 12.2 | 76.0 / 94.3 | 4 / 8 |
+| Symfony + swoole-bundle (no coroutines, entities) | 8 | 590 / 846 | yes / yes | 7.3 / 7.3 | 8.9 / 9.0 | 10.3 / 11.0 | 94.6 / 131.7 | 8 / 16 |
+| Symfony + swoole-bundle (no coroutines, entities) | 16 | 590 / 846 | yes / yes | 8.1 / 7.7 | 9.9 / 9.8 | 11.7 / 12.8 | 131.5 / 204.9 | 16 / 32 |
+| Symfony + Swoole (objects) | 1 | 590 / 846 | no / no | 10563.6 / 8974.3 | 20095.0 / 17244.2 | 20946.9 / 18112.5 | 48.1 / 53.3 | 1 / 2 |
+| Symfony + Swoole (objects) | 2 | 590 / 846 | no / no | 6580.2 / 3757.1 | 12529.7 / 7391.2 | 13381.6 / 8198.1 | 53.3 / 65.1 | 2 / 4 |
+| Symfony + Swoole (objects) | 4 | 590 / 846 | no / yes | 168.0 / 7.2 | 780.0 / 9.0 | 1289.7 / 12.1 | 65.4 / 84.5 | 4 / 8 |
+| Symfony + Swoole (objects) | 8 | 590 / 846 | yes / yes | 7.2 / 7.9 | 8.6 / 10.1 | 9.8 / 13.0 | 84.5 / 121.9 | 8 / 16 |
+| Symfony + Swoole (objects) | 16 | 590 / 846 | yes / yes | 7.8 / 9.1 | 9.4 / 12.0 | 10.9 / 15.5 | 121.6 / 199.6 | 16 / 32 |
+| Symfony + FrankenPHP (objects) | 1 | 590 / 846 | no / no | 10727.4 / 9154.6 | 20340.7 / 17342.5 | 21192.7 / 18079.7 | 60.8 / 75.3 | 1 / 2 |
+| Symfony + FrankenPHP (objects) | 2 | 590 / 846 | no / no | 6903.8 / 4315.1 | 13078.5 / 8136.7 | 13643.8 / 8482.8 | 75.4 / 84.1 | 2 / 4 |
+| Symfony + FrankenPHP (objects) | 4 | 590 / 846 | no / yes | 1354.2 / 77.9 | 2483.2 / 339.6 | 2581.5 / 416.4 | 88.6 / 109.7 | 4 / 8 |
+| Symfony + FrankenPHP (objects) | 8 | 590 / 846 | no / no | 745.7 / 602.9 | 4474.9 / 1466.9 | 4679.7 / 1660.4 | 100.8 / 151.0 | 8 / 16 |
+| Symfony + FrankenPHP (objects) | 16 | 590 / 846 | no / no | 4974.6 / 1643.0 | 9277.4 / 5429.2 | 9515.0 / 5707.8 | 150.7 / 189.2 | 16 / 32 |
 
 ![](charts/heavy-symfony-doctrine-entities-full-orm-load.svg)
 
@@ -488,17 +488,17 @@ Every runner gets the same arrival rate, 70% of what the coroutine runner served
 
 | Runner | Workers per CPU | Requests/s asked | Sustained | p50 (ms) | p95 (ms) | p99 (ms) | Peak RAM (MiB) | DB connections |
 |---|---:|---:|---|---:|---:|---:|---:|---:|
-| Laravel + Nitromethane (coroutines) | 1 | 145 / 187 | yes / yes | 19.4 / 21.2 | 25.2 / 27.8 | 29.4 / 31.3 | 133.4 / 146.4 | 36 / 41 |
-| Laravel + Octane (Swoole) | 1 | 145 / 187 | no / no | 8499.2 / 6019.1 | 16224.3 / 11505.7 | 16932.9 / 12554.2 | 113.3 / 139.1 | 1 / 2 |
-| Laravel + Octane (Swoole) | 2 | 145 / 187 | no / no | 3867.6 / 1962.5 | 10235.9 / 4135.9 | 11513.9 / 5093.4 | 139.0 / 187.8 | 2 / 4 |
-| Laravel + Octane (Swoole) | 4 | 145 / 187 | no / no | 1117.7 / 128.2 | 3021.8 / 401.0 | 3849.2 / 572.2 | 188.3 / 286.5 | 4 / 8 |
-| Laravel + Octane (Swoole) | 8 | 145 / 187 | no / no | 891.1 / 487.8 | 2735.1 / 1989.1 | 3601.4 / 3206.1 | 287.0 / 485.3 | 8 / 16 |
-| Laravel + Octane (Swoole) | 16 | 145 / 187 | no / no | 1263.1 / 870.1 | 3298.3 / 2901.0 | 4185.1 / 3804.2 | 483.2 / 872.9 | 16 / 32 |
-| Laravel + Octane (FrankenPHP) | 1 | 145 / 187 | no / no | 7878.7 / 5171.2 | 14979.1 / 9711.6 | 15593.5 / 10129.4 | 128.6 / 144.6 | 1 / 2 |
-| Laravel + Octane (FrankenPHP) | 2 | 145 / 187 | no / no | 3302.4 / 326.3 | 6068.2 / 495.5 | 6322.2 / 522.6 | 134.7 / 155.9 | 2 / 4 |
-| Laravel + Octane (FrankenPHP) | 4 | 145 / 187 | no / yes | 23.6 / 24.5 | 32.0 / 31.5 | 40.8 / 36.6 | 150.8 / 182.5 | 4 / 8 |
-| Laravel + Octane (FrankenPHP) | 8 | 145 / 187 | no / yes | 23.8 / 24.8 | 31.2 / 32.7 | 39.6 / 39.8 | 177.0 / 232.6 | 8 / 16 |
-| Laravel + Octane (FrankenPHP) | 16 | 145 / 187 | no / yes | 23.9 / 25.3 | 51.2 / 34.0 | 169.4 / 43.6 | 223.3 / 298.2 | 16 / 32 |
+| Laravel + Nitromethane (coroutines) | 1 | 230 / 338 | yes / yes | 16.6 / 17.0 | 20.1 / 20.7 | 21.9 / 23.0 | 136.4 / 144.6 | 39 / 40 |
+| Laravel + Octane (Swoole) | 1 | 230 / 338 | no / no | 10039.3 / 8499.2 | 19062.8 / 16191.5 | 19865.6 / 17375.2 | 113.8 / 138.9 | 1 / 2 |
+| Laravel + Octane (Swoole) | 2 | 230 / 338 | no / no | 6244.4 / 4474.9 | 12185.6 / 8630.3 | 13701.1 / 9359.4 | 138.8 / 188.2 | 2 / 4 |
+| Laravel + Octane (Swoole) | 4 | 230 / 338 | no / no | 2155.5 / 1783.3 | 4778.0 / 4082.7 | 5707.8 / 5179.4 | 187.1 / 287.1 | 4 / 8 |
+| Laravel + Octane (Swoole) | 8 | 230 / 338 | no / no | 763.6 / 2450.4 | 2200.6 / 5118.0 | 3296.3 / 5933.1 | 286.7 / 484.0 | 8 / 16 |
+| Laravel + Octane (Swoole) | 16 | 230 / 338 | no / no | 1395.2 / 3935.2 | 3884.0 / 7264.3 | 4585.5 / 8548.4 | 485.7 / 872.6 | 16 / 32 |
+| Laravel + Octane (FrankenPHP) | 1 | 230 / 338 | no / no | 9842.7 / 8214.5 | 18718.7 / 15618.0 | 19521.5 / 16281.6 | 131.3 / 150.6 | 1 / 2 |
+| Laravel + Octane (FrankenPHP) | 2 | 230 / 338 | no / no | 5744.6 / 3152.9 | 10907.6 / 5933.1 | 11374.6 / 6191.1 | 141.5 / 163.7 | 2 / 4 |
+| Laravel + Octane (FrankenPHP) | 4 | 230 / 338 | no / yes | 1093.1 / 18.7 | 2085.4 / 23.4 | 2186.2 / 27.3 | 154.5 / 180.3 | 4 / 8 |
+| Laravel + Octane (FrankenPHP) | 8 | 230 / 338 | yes / yes | 23.8 / 18.9 | 35.1 / 23.5 | 51.4 / 26.9 | 182.7 / 222.8 | 8 / 16 |
+| Laravel + Octane (FrankenPHP) | 16 | 230 / 338 | yes / yes | 50.6 / 19.8 | 99.7 / 25.2 | 116.7 / 29.1 | 231.0 / 304.4 | 16 / 32 |
 
 ![](charts/heavy-laravel-eloquent-full-orm-load.svg)
 
