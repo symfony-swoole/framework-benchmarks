@@ -1,0 +1,48 @@
+# syntax=docker/dockerfile:1
+
+# Laravel's queue on Nitromethane (https://github.com/symfony-swoole/laravel-nitromethane): one nitro:work
+# --concurrency=N, which handles the jobs in coroutines on OpenSwoole. The application, the job, the PHP and the Debian
+# are those of laravel-queue/Dockerfile.
+ARG PHP_TAG="8.6-nts-bookworm"
+
+FROM php:${PHP_TAG} AS extensions
+RUN apt-get update && apt-get install -y --no-install-recommends git libssl-dev libcurl4-openssl-dev \
+        zlib1g-dev libbrotli-dev && rm -rf /var/lib/apt/lists/*
+RUN docker-php-ext-install -j"$(nproc)" pdo_mysql pcntl && \
+    if ! php -m | grep -qi '^zend opcache$'; then docker-php-ext-install opcache; fi
+ARG REDIS_VERSION="6.4.0"
+RUN set -eux; \
+    git clone --depth 1 --branch "${REDIS_VERSION}" https://github.com/phpredis/phpredis.git /tmp/redis; \
+    cd /tmp/redis && phpize && ./configure && make -j"$(nproc)" && make install; \
+    docker-php-ext-enable redis; rm -rf /tmp/redis
+ARG SWOOLE_VERSION="v26.11.1"
+RUN set -eux; \
+    git clone --depth 1 --branch "${SWOOLE_VERSION}" https://github.com/openswoole/ext-openswoole.git /tmp/swoole; \
+    cd /tmp/swoole && phpize && ./configure --enable-openssl --enable-hook-curl && make -j"$(nproc)" && make install; \
+    docker-php-ext-enable openswoole; rm -rf /tmp/swoole
+
+FROM php:${PHP_TAG}
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip libcurl4 libbrotli1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=extensions /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
+COPY --from=extensions /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.d/
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN printf 'opcache.enable_cli=1\nopcache.validate_timestamps=0\ndate.timezone=UTC\nzend.assertions=-1\nmemory_limit=3G\n' \
+        > /usr/local/etc/php/conf.d/benchmark.ini
+# More side exits for the tracing JIT, as laravel-nitromethane/Dockerfile explains.
+RUN printf 'opcache.jit_max_exit_counters=65536\nopcache.jit_max_root_traces=4096\n' > /usr/local/etc/php/conf.d/jit.ini
+WORKDIR /app
+COPY laravel-php/ ./
+COPY laravel-queue/app/ ./app/
+COPY laravel-queue/start.sh /app/queue-start.sh
+ARG NITROMETHANE_VERSION="dev-master"
+RUN sed -i "s#^return \[#return [\n    'slow_api' => env('SLOW_API_URL', 'http://slow-api:8080'),#" config/services.php \
+    && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && composer config repositories.nitromethane vcs https://github.com/symfony-swoole/laravel-nitromethane \
+    && composer require --no-interaction --no-update "swoole-bundle/laravel-nitromethane:${NITROMETHANE_VERSION}" \
+    && composer update --no-dev --prefer-dist --optimize-autoloader --no-interaction swoole-bundle/laravel-nitromethane \
+    && php artisan nitro:install
+# The connections experiment of k6/run-queues.py caps the pool of database connections.
+RUN sed -i "s#'connections' => \[#'connections' => env('CONNECTIONS') ? ['database.mysql' => ['size' => (int) env('CONNECTIONS')]] : [#" config/nitro.php \
+    && grep -q "env('CONNECTIONS')" config/nitro.php
+CMD ["sh", "/app/queue-start.sh"]

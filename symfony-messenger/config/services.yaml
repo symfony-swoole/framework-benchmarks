@@ -1,0 +1,12 @@
+parameters:
+    env(SLOW_API_URL): http://slow-api:8080
+    env(MESSENGER_CONSUMER): consumer
+    env(MESSENGER_TRANSPORT_DSN): redis://queue-redis:6379/messages
+    env(DATABASE_URL): mysql://benchmark:benchmark@queue-db:3306/benchmark
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+    App\WorkHandler: ~
+    App\EnqueueCommand: ~

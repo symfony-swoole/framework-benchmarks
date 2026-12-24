@@ -45,8 +45,8 @@ def figure(title, subtitle, grid, legend, kind):
         x1 = 10 + (number + 1) * panel_width - RIGHT
         y0, y1 = top_edge + 34, top_edge + PANEL_HEIGHT - BOTTOM
         # One scale for the panels of a row, to compare them by eye. Latency bars are scaled by the runners that kept
-        # up: the others' are seconds, and run off the top.
-        values = [v for beside in grid[line] for series in beside['series']
+        # up: the others' are seconds, and run off the top. A panel with a scale of its own is not part of that.
+        values = [v for beside in ([panel] if panel.get('own') else grid[line]) for series in beside['series']
                   for v, kept in zip(series['values'], series.get('kept', series['values']))
                   if v is not None and (kept or kind != 'bar' or panel['unit'] != 'ms')]
         top = nice(max(values, default=1) * 1.05)
@@ -223,6 +223,58 @@ def waiting(rows, families):
                 selected, 'pool', pools, [str(pool) for pool in pools], 'database connections allowed',
                 (('rps', 'req/s', 'Throughput'), ('p50_ms', 'ms', 'p50 latency'), ('p99_ms', 'ms', 'p99 latency')), 3,
                 f'{title}: a coroutine worker with few database connections', '40 users, 1 vCPU, database 1 ms away', 'line')
+    return files
+
+
+def queues(rows, runners):
+    """{file name: svg} for the queue workers (k6/run-queues.py). runners: {name: label}, in the tables' order."""
+    files = {}
+    colors = dict(zip(runners, (COLORS['coroutines'], '#58a6ff', '#d2a8ff', '#f778ba', '#39c5cf', '#ffa657')))
+    # The same runner with more workers is brighter.
+    bright = dict(zip(runners, ('#7ee787', '#b6d8ff', '#ecd9ff', '#ffc2e0', '#a5e9ee', '#ffd9b3')))
+
+    def pick(experiment, *details):
+        return [row for row in rows if row['experiment'] == experiment and row['detail'] in details]
+
+    selected = pick('backlog', 'http')
+    if selected:
+        steps = sorted({row['workers'] for row in selected})
+        found = {(row['runner'], row['workers']): row for row in selected}
+        panels = [dict(title=what, unit=unit, own=True, axis='messages handled at once', labels=[f'{step:,}' for step in steps], series=[
+            dict(color=colors[runner], values=[found.get((runner, step), {}).get(metric) for step in steps]) for runner in runners])
+            for metric, unit, what in (('rate', 'msg/s', 'Messages handled'), ('memory_mib', 'MiB', 'Peak memory'),
+                                       ('processes', '', 'PHP processes'), ('db_connections', '', 'Database connections'))]
+        files['concurrency.svg'] = figure('Every message waits 200 ms for another service', '1 vCPU, one Redis queue', [panels[:2], panels[2:]],
+                                          [(label, colors[runner], False) for runner, label in runners.items()], 'line')
+
+    def bars(selected, details, labels, metrics, title, subtitle):
+        who = list(dict.fromkeys((row['runner'], row['workers']) for row in sorted(selected, key=lambda row: (list(runners).index(row['runner']), row['workers']))))
+        fewest = {runner: min(workers for name, workers in who if name == runner) for runner, _ in who}
+        found = {(row['runner'], row['workers'], row['detail']): row for row in selected}
+        color = lambda runner, workers: (colors if workers == fewest[runner] else bright)[runner]
+        grid = [[dict(title=what, unit=unit, own=True, labels=labels, series=[
+            dict(color=color(*key), values=[found.get((*key, detail), {}).get(metric) for detail in details], kept=[True] * len(details))
+            for key in who]) for metric, unit, what in metrics]]
+        return figure(title, subtitle, grid, [(f'{runners[runner]}, {workers}', color(runner, workers), False) for runner, workers in who], 'bar')
+
+    memory = ('memory_mib', 'MiB', 'Peak memory')
+    selected = pick('backlog', 'db', 'mixed')
+    if selected:
+        files['waits.svg'] = bars(selected, ('db', 'mixed'), ('one slow query', 'a call, a query, a call'), (('rate', 'msg/s', 'Messages handled'), memory),
+                                  'Other ways to wait 200 ms', '1 vCPU. The number is how many messages are handled at once.')
+    selected = pick('drain', 'http')
+    if selected:
+        files['drain.svg'] = bars(selected, ('http',), ('',), (('seconds', 's', 'Time until the queue is empty'), memory),
+                                  'A backlog of 3,000 messages', '1 vCPU, 200 ms of waiting in each message. The number is how many are handled at once.')
+    selected = pick('arrivals', 'steady', 'slow')
+    if selected:
+        files['arrivals.svg'] = bars(selected, ('steady', 'slow'), ('every message 200 ms', 'one in ten takes 3 s: the others'),
+                                     (('p50_ms', 'ms', 'p50, sent to done'), ('p99_ms', 'ms', 'p99, sent to done')),
+                                     '40 messages a second', '1 vCPU. The number is how many messages are handled at once.')
+    selected = pick('backlog', 'cpu')
+    if selected:
+        files['cpu.svg'] = bars(selected, ('cpu',), ('',), (('rate', 'msg/s', 'Messages handled'), memory),
+                                'The control: messages that compute and do not wait', '1 vCPU. The number is how many messages are handled at once.')
     return files
 
 

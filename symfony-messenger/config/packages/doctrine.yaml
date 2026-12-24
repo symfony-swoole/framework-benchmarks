@@ -1,0 +1,5 @@
+doctrine:
+    dbal:
+        url: '%env(DATABASE_URL)%'
+        server_version: '8.4.0'
+    orm: ~

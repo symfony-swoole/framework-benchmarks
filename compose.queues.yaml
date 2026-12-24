@@ -1,0 +1,100 @@
+# Queue workers (k6/run-queues.py): the same messages from the same Redis, handled by one consumer with coroutines, by
+# many ordinary workers, and by one consumer with child processes or threads. The runner picks MODE and WORKERS (bin/start.sh).
+name: chirper-queues
+x-worker: &worker
+  cpus: 1
+  mem_limit: 12g
+  environment: &environment
+    MODE: '${MODE:-processes}'
+    WORKERS: '${WORKERS:-10}'
+    CONNECTIONS: '${CONNECTIONS:-0}'
+    FETCH_SIZE: '${FETCH_SIZE:-1}'
+    QUEUE_OPCACHE: '${QUEUE_OPCACHE:-}'
+    QUEUE_JIT: '${QUEUE_JIT:-}'
+    DATABASE_URL: mysql://benchmark:benchmark@queue-db:3306/benchmark
+    MESSENGER_TRANSPORT_DSN: redis://queue-redis:6379/messages
+    SLOW_API_URL: http://slow-api:8080
+    APP_ENV: production
+  depends_on: &depends_on
+    queue-db: {condition: service_healthy}
+    queue-redis: {condition: service_healthy}
+    slow-api: {condition: service_started}
+x-laravel: &laravel
+  image: chirper-queues-laravel
+  build:
+    context: .
+    dockerfile: laravel-queue/Dockerfile
+x-laravel-environment: &laravel-environment
+  APP_ENV: production
+  APP_KEY: base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+  LOG_CHANNEL: stderr
+  CACHE_STORE: array
+  QUEUE_CONNECTION: redis
+  REDIS_HOST: queue-redis
+  DB_CONNECTION: mysql
+  DB_HOST: queue-db
+  DB_DATABASE: benchmark
+  DB_USERNAME: benchmark
+  DB_PASSWORD: benchmark
+  QUEUE_OPCACHE: '${QUEUE_OPCACHE:-}'
+  QUEUE_JIT: '${QUEUE_JIT:-}'
+  WORKERS: '${WORKERS:-10}'
+  MODE: '${MODE:-processes}'
+  CONNECTIONS: '${CONNECTIONS:-0}'
+services:
+  queue-db:
+    image: mysql:8.4
+    command: --innodb-flush-log-at-trx-commit=2 --sync-binlog=0 --max-connections=1200
+    cpus: 2
+    mem_limit: 4g
+    environment:
+      MYSQL_ROOT_PASSWORD: benchmark-root
+      MYSQL_DATABASE: benchmark
+      MYSQL_USER: benchmark
+      MYSQL_PASSWORD: benchmark
+    healthcheck:
+      # Over TCP: while the image sets itself up, its server answers on the socket alone.
+      test: [CMD-SHELL, 'mysql -h127.0.0.1 -ubenchmark -pbenchmark benchmark -e "SELECT 1"']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+  queue-redis:
+    image: redis:8.2.3-alpine
+    command: redis-server --save "" --appendonly no
+    mem_limit: 1g
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      retries: 30
+  slow-api:
+    image: chirper-queues-slow-api
+    build: ./slow-api
+  symfony-messenger-coroutines:
+    <<: *worker
+    image: chirper-queues-symfony:coroutines
+    build: {context: ./symfony-messenger, target: coroutines}
+  symfony-messenger:
+    <<: *worker
+    image: chirper-queues-symfony:processes
+    build: {context: ./symfony-messenger, target: processes}
+  symfony-messenger-threads:
+    <<: *worker
+    image: chirper-queues-symfony:threads
+    build: {context: ./symfony-messenger, target: threads}
+  laravel-queue-coroutines:
+    <<: *worker
+    image: chirper-queues-laravel:coroutines
+    build: {context: ., dockerfile: laravel-queue/Dockerfile.coroutines}
+    environment: *laravel-environment
+  laravel-queue:
+    <<: [*worker, *laravel]
+    environment: *laravel-environment
+  # They send the messages, outside of what is measured.
+  symfony-producer:
+    image: chirper-queues-symfony:processes
+    environment: {<<: *environment, MODE: producer}
+    depends_on: *depends_on
+  laravel-producer:
+    <<: *laravel
+    environment: {<<: *laravel-environment, MODE: producer}
+    depends_on: *depends_on
