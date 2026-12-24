@@ -41,7 +41,7 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
           import json, os
-          tasks = [{"id": f"queues-{t}", "minutes": 75, "results": "results/queues",
+          tasks = [{"id": f"queues-{t}", "minutes": 105, "results": "results/queues",
                     "command": ["python3", "k6/run-queues.py", "--trial", str(t), "--prebuilt"]}
                    for t in range(1, int(os.environ["TRIALS"]) + 1)]
           print("tasks=" + json.dumps(tasks))
@@ -57,6 +57,8 @@ jobs:
         include:
           - {name: symfony-processes, context: symfony-messenger, file: symfony-messenger/Dockerfile, target: processes, tag: 'chirper-queues-symfony:processes'}
           - {name: symfony-coroutines, context: symfony-messenger, file: symfony-messenger/Dockerfile, target: coroutines, tag: 'chirper-queues-symfony:coroutines'}
+          - {name: symfony-threads, context: symfony-messenger, file: symfony-messenger/Dockerfile, target: threads, tag: 'chirper-queues-symfony:threads'}
+          - {name: laravel-coroutines, context: ., file: laravel-queue/Dockerfile.coroutines, target: '', tag: 'chirper-queues-laravel:coroutines'}
           - {name: laravel, context: ., file: laravel-queue/Dockerfile, target: '', tag: chirper-queues-laravel}
           - {name: slow-api, context: slow-api, file: slow-api/Dockerfile, target: '', tag: chirper-queues-slow-api}
     steps:

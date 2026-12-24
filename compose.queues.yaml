@@ -1,5 +1,5 @@
 # Queue workers (k6/run-queues.py): the same messages from the same Redis, handled by one consumer with coroutines, by
-# many ordinary workers, and by one consumer with child processes. The runner picks MODE and WORKERS (bin/start.sh).
+# many ordinary workers, and by one consumer with child processes or threads. The runner picks MODE and WORKERS (bin/start.sh).
 name: chirper-queues
 x-worker: &worker
   cpus: 1
@@ -39,6 +39,8 @@ x-laravel-environment: &laravel-environment
   QUEUE_OPCACHE: '${QUEUE_OPCACHE:-}'
   QUEUE_JIT: '${QUEUE_JIT:-}'
   WORKERS: '${WORKERS:-10}'
+  MODE: '${MODE:-processes}'
+  CONNECTIONS: '${CONNECTIONS:-0}'
 services:
   queue-db:
     image: mysql:8.4
@@ -75,6 +77,15 @@ services:
     <<: *worker
     image: chirper-queues-symfony:processes
     build: {context: ./symfony-messenger, target: processes}
+  symfony-messenger-threads:
+    <<: *worker
+    image: chirper-queues-symfony:threads
+    build: {context: ./symfony-messenger, target: threads}
+  laravel-queue-coroutines:
+    <<: *worker
+    image: chirper-queues-laravel:coroutines
+    build: {context: ., dockerfile: laravel-queue/Dockerfile.coroutines}
+    environment: *laravel-environment
   laravel-queue:
     <<: [*worker, *laravel]
     environment: *laravel-environment

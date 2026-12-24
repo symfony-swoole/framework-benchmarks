@@ -229,9 +229,9 @@ def waiting(rows, families):
 def queues(rows, runners):
     """{file name: svg} for the queue workers (k6/run-queues.py). runners: {name: label}, in the tables' order."""
     files = {}
-    colors = dict(zip(runners, (COLORS['coroutines'], '#58a6ff', '#d2a8ff', '#ffa657')))
+    colors = dict(zip(runners, (COLORS['coroutines'], '#58a6ff', '#d2a8ff', '#f778ba', '#39c5cf', '#ffa657')))
     # The same runner with more workers is brighter.
-    bright = dict(zip(runners, ('#7ee787', '#b6d8ff', '#ecd9ff', '#ffd9b3')))
+    bright = dict(zip(runners, ('#7ee787', '#b6d8ff', '#ecd9ff', '#ffc2e0', '#a5e9ee', '#ffd9b3')))
 
     def pick(experiment, *details):
         return [row for row in rows if row['experiment'] == experiment and row['detail'] in details]

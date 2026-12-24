@@ -38,8 +38,16 @@ final class WorkHandler
         };
         $this->db->executeStatement(
             'INSERT INTO handled (message, kind, amount, sent_at, started_at, finished_at, pid) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [$work->number, $work->kind, $work->amount, $work->sentAt, $startedAt, microtime(true), getmypid()],
+            [$work->number, $work->kind, $work->amount, $work->sentAt, $startedAt, microtime(true), self::worker()],
         );
+    }
+
+    /** A number of this process, or this thread: threads share a process id. */
+    private static function worker(): int
+    {
+        static $worker;
+
+        return $worker ??= random_int(1, 2147483647);
     }
 
     private function call(int $milliseconds): void

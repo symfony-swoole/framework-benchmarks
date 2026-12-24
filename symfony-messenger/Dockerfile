@@ -1,10 +1,14 @@
 # syntax=docker/dockerfile:1
 
-# Symfony Messenger workers. Two images from the same application and the same PHP 8.6 (NTS) on Debian:
-#   processes   Symfony alone: messenger:consume as many times as there are workers, or with Symfony's --concurrency
+# Symfony Messenger workers. Three images from the same application and the same PHP 8.6 on Debian:
+#   processes   Symfony alone: messenger:consume as many times as there are workers, or with Symfony's --concurrency,
+#               which hands the messages to child processes (amphp/parallel)
+#   threads     the same --concurrency with the parallel extension, which amphp/parallel then uses: threads of one
+#               process. It needs PHP's thread-safe build (ZTS); the others are NTS
 #   coroutines  with OpenSwoole and swoole-bundle's develop branch, whose messenger:consume --concurrency handles the
 #               messages of one consumer in coroutines
 ARG PHP_TAG="8.6-nts-bookworm"
+ARG PHP_ZTS_TAG="8.6-zts-bookworm"
 
 FROM php:${PHP_TAG} AS base
 RUN apt-get update && apt-get install -y --no-install-recommends git unzip libffi8 libcurl4 libbrotli1 \
@@ -37,6 +41,33 @@ RUN set -eux; \
 FROM base AS processes
 COPY --from=extensions /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
 COPY --from=extensions /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.d/
+COPY . .
+RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader && php bin/console cache:warmup
+CMD ["sh", "bin/start.sh"]
+
+FROM php:${PHP_ZTS_TAG} AS thread-extensions
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+RUN docker-php-ext-install -j"$(nproc)" pdo_mysql pcntl && \
+    if ! php -m | grep -qi '^zend opcache$'; then docker-php-ext-install opcache; fi
+ARG REDIS_VERSION="6.4.0"
+RUN set -eux; \
+    git clone --depth 1 --branch "${REDIS_VERSION}" https://github.com/phpredis/phpredis.git /tmp/redis; \
+    cd /tmp/redis && phpize && ./configure && make -j"$(nproc)" && make install; \
+    docker-php-ext-enable redis; rm -rf /tmp/redis
+ARG PARALLEL_VERSION="v1.2.16"
+RUN set -eux; \
+    git clone --depth 1 --branch "${PARALLEL_VERSION}" https://github.com/krakjoe/parallel.git /tmp/parallel; \
+    cd /tmp/parallel && phpize && ./configure --enable-parallel && make -j"$(nproc)" && make install; \
+    docker-php-ext-enable parallel; rm -rf /tmp/parallel
+
+FROM php:${PHP_ZTS_TAG} AS threads
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN printf 'opcache.enable_cli=1\nopcache.validate_timestamps=0\ndate.timezone=UTC\nzend.assertions=-1\nmemory_limit=3G\n' \
+        > /usr/local/etc/php/conf.d/benchmark.ini
+WORKDIR /app
+COPY --from=thread-extensions /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
+COPY --from=thread-extensions /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.d/
 COPY . .
 RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader && php bin/console cache:warmup
 CMD ["sh", "bin/start.sh"]

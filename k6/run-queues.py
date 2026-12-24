@@ -6,6 +6,8 @@ The same messages, from the same Redis, are handled in one CPU by:
   symfony-coroutines  one messenger:consume --concurrency=N in a task worker of swoole-bundle, a coroutine a message
   symfony-processes   N times messenger:consume, as a supervisor runs them
   symfony-parallel    one messenger:consume --concurrency=N as Symfony ships it: N child processes (amphp/parallel)
+  symfony-threads     the same with the parallel extension, which amphp/parallel then uses: N threads, on thread-safe PHP
+  laravel-coroutines  one nitro:work --concurrency=N of Nitromethane, a coroutine a job
   laravel-processes   N times queue:work, as a supervisor or Horizon runs them
 
 Experiments (symfony-messenger/src/WorkHandler.php has the work):
@@ -51,6 +53,8 @@ RUNNERS = {
     'symfony-coroutines': dict(service='symfony-messenger-coroutines', mode='coroutines', label='Symfony, coroutines (swoole-bundle)'),
     'symfony-processes': dict(service='symfony-messenger', mode='processes', label='Symfony, messenger:consume processes'),
     'symfony-parallel': dict(service='symfony-messenger', mode='parallel', label='Symfony, --concurrency with child processes'),
+    'symfony-threads': dict(service='symfony-messenger-threads', mode='threads', label='Symfony, --concurrency with threads (ext-parallel)'),
+    'laravel-coroutines': dict(service='laravel-queue-coroutines', mode='coroutines', label='Laravel, coroutines (Nitromethane)'),
     'laravel-processes': dict(service='laravel-queue', mode='processes', label='Laravel, queue:work processes'),
 }
 WAIT_MS, HASHES, BACKLOG_SECONDS, DRAIN = 200, 20000, 12, 3000
@@ -58,23 +62,23 @@ ARRIVAL_RATE, ARRIVAL_SECONDS = 40, 30
 ARRIVALS = {'steady': dict(amount=200), 'slow': dict(amount=20, slow_every=10, slow_amount=3000)}
 # (experiment, detail, runner, how many messages at once)
 PLAN = [
-    *[('backlog', 'http', 'symfony-coroutines', n) for n in (10, 50, 100, 200, 500, 1000)],
+    *[('backlog', 'http', runner, n) for runner in ('symfony-coroutines', 'laravel-coroutines') for n in (10, 50, 100, 200, 500, 1000)],
     ('backlog', 'http', 'symfony-processes', 200),
     *[('backlog', 'http', runner, n) for runner in ('symfony-processes', 'laravel-processes') for n in (1, 10, 50, 100)],
-    *[('backlog', 'http', 'symfony-parallel', n) for n in (10, 50, 100)],
+    *[('backlog', 'http', runner, n) for runner in ('symfony-parallel', 'symfony-threads') for n in (10, 50, 100)],
     *[('backlog', kind, runner, n) for kind in ('db', 'mixed') for runner, n in (
         ('symfony-coroutines', 100), ('symfony-processes', 10), ('symfony-processes', 100), ('symfony-parallel', 100),
-        ('laravel-processes', 10), ('laravel-processes', 100))],
+        ('symfony-threads', 100), ('laravel-coroutines', 100), ('laravel-processes', 10), ('laravel-processes', 100))],
     *[('backlog', 'cpu', runner, n) for runner, n in (
         ('symfony-coroutines', 50), ('symfony-processes', 1), ('symfony-processes', 10), ('symfony-parallel', 10),
-        ('laravel-processes', 1), ('laravel-processes', 10))],
+        ('symfony-threads', 10), ('laravel-coroutines', 50), ('laravel-processes', 1), ('laravel-processes', 10))],
     *[('drain', 'http', runner, n) for runner, n in (
         ('symfony-coroutines', 100), ('symfony-processes', 10), ('symfony-processes', 100), ('symfony-parallel', 100),
-        ('laravel-processes', 10), ('laravel-processes', 100))],
+        ('symfony-threads', 100), ('laravel-coroutines', 100), ('laravel-processes', 10), ('laravel-processes', 100))],
     *[('arrivals', state, runner, n) for state in ARRIVALS for runner, n in (
         ('symfony-coroutines', 50), ('symfony-processes', 10), ('symfony-processes', 50), ('symfony-parallel', 50),
-        ('laravel-processes', 10), ('laravel-processes', 50))],
-    *[('connections', str(n), 'symfony-coroutines', 200) for n in (5, 20, 200)],
+        ('symfony-threads', 50), ('laravel-coroutines', 50), ('laravel-processes', 10), ('laravel-processes', 50))],
+    *[('connections', str(n), runner, 200) for runner in ('symfony-coroutines', 'laravel-coroutines') for n in (5, 20, 200)],
 ]
 TABLE = '''CREATE TABLE IF NOT EXISTS handled (id INT AUTO_INCREMENT PRIMARY KEY, message INT NOT NULL, kind VARCHAR(8) NOT NULL,
 amount INT NOT NULL, sent_at DOUBLE NOT NULL, started_at DOUBLE NOT NULL, finished_at DOUBLE NOT NULL, pid INT NOT NULL)'''
@@ -234,11 +238,13 @@ def environment():
     lines = [ci.run('lscpu', capture_output=True).stdout.strip()]
     for image, console, packages in (
             ('chirper-queues-symfony:processes', 'php', 'symfony/messenger|symfony/redis-messenger|symfony/http-client|amphp/parallel|doctrine/dbal'),
+            ('chirper-queues-symfony:threads', 'php', 'symfony/messenger|symfony/redis-messenger|symfony/http-client|amphp/parallel|doctrine/dbal'),
             ('chirper-queues-symfony:coroutines', 'php', 'swoole-bundle/|symfony/messenger|lisachenko/z-engine|openswoole/core'),
-            ('chirper-queues-laravel', 'php', 'laravel/framework')):
-        script = (f'{console} -r \'echo "PHP ", PHP_VERSION; foreach (["redis", "openswoole"] as $e) if (extension_loaded($e)) echo ", $e ", phpversion($e);\';'
+            ('chirper-queues-laravel', 'php', 'laravel/framework'),
+            ('chirper-queues-laravel:coroutines', 'php', 'laravel/framework|swoole-bundle/')):
+        script = (f'{console} -r \'echo "PHP ", PHP_VERSION; foreach (["redis", "openswoole", "parallel"] as $e) if (extension_loaded($e)) echo ", $e ", phpversion($e);\';'
                   'echo; php -r \'foreach (json_decode(file_get_contents("vendor/composer/installed.json"), true)["packages"] as $p) '
-                  f'if (preg_match("~^({packages})~", $p["name"])) echo "  ", $p["name"], " ", $p["version"], " ", substr($p["source"]["reference"] ?? "", 0, 10), "\\n";\'')
+                  f'if (preg_match("~^({packages})~", $p["name"])) echo "  ", $p["name"], " ", $p["version"], " ", substr($p["source"]["reference"] ?? $p["dist"]["reference"] ?? "", 0, 10), "\\n";\'')
         lines += ['', image, ci.run('docker', 'run', '--rm', '--entrypoint', 'sh', image, '-c', script, capture_output=True).stdout.strip()]
     return '\n'.join(lines) + '\n'
 
@@ -339,11 +345,13 @@ def write_report(rows, directory):
     lines = ['A queue worker handles one message at a time. When the message waits, for a payment provider, a mail server or a slow query, so does the '
              'worker, and the answer is to run more of them. With coroutines one worker process handles many messages at once. These benchmarks measure '
              'what that changes: the same messages from the same Redis, in one CPU.', '', machine(directory), '',
-             'Four ways to handle N messages at once:', '',
+             'Six ways to handle N messages at once:', '',
              '- **Symfony, coroutines (swoole-bundle):** one `messenger:consume --concurrency=N` in a task worker of swoole-bundle, on OpenSwoole. '
              'Its container has four processes: the consumer, and the master, manager and HTTP worker of the server it runs in.',
              '- **Symfony, messenger:consume processes:** N ordinary workers, as a supervisor runs them.',
              '- **Symfony, --concurrency with child processes:** the same option as Symfony ships it: one consumer that hands its messages to N child processes (amphp/parallel).',
+             '- **Symfony, --concurrency with threads (ext-parallel):** the same again, on thread-safe PHP with the parallel extension: amphp/parallel then starts N threads in one process.',
+             '- **Laravel, coroutines (Nitromethane):** one `nitro:work --concurrency=N` of laravel-nitromethane, on OpenSwoole: one process.',
              '- **Laravel, queue:work processes:** N ordinary workers. Horizon starts the same ones, and two processes of its own.', '',
              'The experiments are chosen for what coroutines are for: messages that wait. A message that computes gains nothing, and the last experiment shows that.', '',
              '### In short', '']
@@ -353,11 +361,19 @@ def write_report(rows, directory):
         lines += [f'- **100 messages at once, each waiting 200 ms:** one coroutine consumer handles {co["rate"]:,.0f} messages a second in {co["memory_mib"]:,.0f} MiB. '
                   f'100 Symfony workers handle {plain["rate"]:,.0f} in {plain["memory_mib"]:,.0f} MiB, and 100 Laravel workers {laravel["rate"]:,.0f} in {laravel["memory_mib"]:,.0f} MiB. '
                   'What coroutines save is processes and memory: at the same number of messages at once, the speed is about the same.']
+    nitro, threads, children = (one('backlog', 'http', runner, 100) for runner in ('laravel-coroutines', 'symfony-threads', 'symfony-parallel'))
+    if nitro:
+        lines += [f'- **The same in Laravel:** one coroutine worker handles {nitro["rate"]:,.0f} jobs a second in {nitro["memory_mib"]:,.0f} MiB.']
+    if threads and children:
+        lines += [f'- **Symfony\'s own `--concurrency=100`:** {threads["rate"]:,.0f} a second in {threads["memory_mib"]:,.0f} MiB with threads, {children["rate"]:,.0f} in {children["memory_mib"]:,.0f} MiB with '
+                  'child processes. Threads save most of the memory as well, but need thread-safe PHP and the parallel extension.']
     best = max(find('backlog', 'http', 'symfony-coroutines'), key=lambda row: row['rate'], default=None)
     most = max(find('backlog', 'http', 'symfony-processes'), key=lambda row: row['workers'], default=None)
+    nitro_best = max(find('backlog', 'http', 'laravel-coroutines'), key=lambda row: row['rate'], default=None)
     if best and most:
         lines += [f'- **How far one CPU goes:** one coroutine consumer with {best["workers"]:,} messages at once handles {best["rate"]:,.0f} a second in {best["memory_mib"]:,.0f} MiB. '
-                  f'{most["workers"]} Symfony workers handle {most["rate"]:,.0f} in {most["memory_mib"]:,.0f} MiB; more were not tried.']
+                  f'{most["workers"]} Symfony workers handle {most["rate"]:,.0f} in {most["memory_mib"]:,.0f} MiB; more were not tried.'
+                  + (f' In Laravel, one coroutine worker gets to {nitro_best["rate"]:,.0f} with {nitro_best["workers"]:,} at once.' if nitro_best else '')]
     co, plain = one('drain', 'http', 'symfony-coroutines'), one('drain', 'http', 'symfony-processes', 10)
     if co and plain:
         lines += [f'- **A backlog of {DRAIN:,} messages:** gone in {co["seconds"]:.0f} seconds with one coroutine consumer ({co["memory_mib"]:,.0f} MiB), in {plain["seconds"]:.0f} with 10 '
@@ -388,23 +404,24 @@ def write_report(rows, directory):
               f'{ARRIVAL_RATE} messages a second for {ARRIVAL_SECONDS} seconds, and the time from sending one to its being done. First every message waits 200 ms, which keeps eight workers busy. '
               'Then most wait 20 ms and one in ten waits 3 seconds, which keeps thirteen busy: ten workers fall behind, and the quick messages queue behind the slow ones. '
               'The numbers of the second case are the quick messages\'. '
-              'Fifty ordinary workers keep up as well, with a lower p99 than coroutines, for the memory of fifty.', '',
+              'Fifty ordinary workers keep up as well, with a lower p99 than coroutines, for the memory of fifty. '
+              'Nitromethane\'s worker looks at an empty queue every 100 ms (`--sleep=0.1`), as each ordinary worker does, but there is only one of it, and that wait is in its numbers.', '',
               '| Workers | At once | Messages | p50 | p99 | Peak RAM (MiB) |', '|---|---:|---|---:|---:|---:|']
     lines += [f'| {row["label"]} | {row["workers"]} | {"all 200 ms" if state == "steady" else "20 ms, beside one in ten of 3 s"} | {took(row["p50_ms"])} | {took(row["p99_ms"])} | {row["memory_mib"]:,.0f} |'
               for state in ARRIVALS for row in find('arrivals', state)]
     lines += ['', '![](charts/arrivals.svg)', '']
     lines += ['#### How many database connections 200 coroutines need', '',
               f'200 messages at once, which wait {WAIT_MS} ms for a service and then write a row. The consumer may open this many database connections, and a message that needs one while all '
-              'are in use waits for it. So messages that wait for something other than the database do not need a connection each; those in a slow query do. It opened one more than allowed.', '',
-              '| Connections allowed | Open | Messages/s | Peak RAM (MiB) |', '|---:|---:|---:|---:|']
-    lines += [f'| {row["detail"]} | {row["db_connections"]:.0f} | {spread(row, "rate")} | {row["memory_mib"]:,.0f} |' for row in sorted(find('connections'), key=lambda row: int(row['detail']))]
+              'are in use waits for it. So messages that wait for something other than the database do not need a connection each; those in a slow query do. Symfony\'s consumer opened one more than allowed.', '',
+              '| Workers | Connections allowed | Open | Messages/s | Peak RAM (MiB) |', '|---|---:|---:|---:|---:|']
+    lines += [f'| {row["label"]} | {row["detail"]} | {row["db_connections"]:.0f} | {spread(row, "rate")} | {row["memory_mib"]:,.0f} |' for row in sorted(find('connections'), key=lambda row: (list(RUNNERS).index(row['runner']), int(row['detail'])))]
     lines += ['', '#### The control: messages that compute', '',
               f'Every message computes {HASHES:,} hashes and waits for nothing but the row it writes. One CPU has the same work to do in every setup, and more messages at once do not make it faster.', '',
               *table(find('backlog', 'cpu')), '', '![](charts/cpu.svg)', '',
               f'Medians of {statistics.mode(row["trials"] for row in data)} trials, with the lowest and highest in brackets where they differ. Every message writes a row when it is done, and a measurement counts '
               'only if each message sent has exactly one row and the queue is empty. The workers are booted, connected and warmed up first. Memory is the container\'s peak, processes are its PHP '
               'processes, and CPU is all the container used, divided by its messages. Ordinary workers run without OPcache, PHP\'s default on the command line: with it and its JIT they took more '
-              'memory and more CPU per message here. The coroutine consumer runs with both.']
+              'memory and more CPU per message here. The coroutine workers and the threads, one process each, run with both.']
     (RESULTS / 'charts').mkdir(parents=True, exist_ok=True)
     (RESULTS / 'summary.md').write_text('\n'.join(lines) + '\n')
     (RESULTS / 'data.json').write_text(json.dumps({'rows': data}, indent=1) + '\n')
