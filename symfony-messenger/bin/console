@@ -1,0 +1,15 @@
+#!/usr/bin/env php
+<?php
+
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+
+require_once dirname(__DIR__) . '/vendor/autoload_runtime.php';
+
+return static function (): Application {
+    // The coroutine image has swoole-bundle in it, the other one does not (Dockerfile).
+    $kernel = class_exists(SwooleBundle\SwooleBundle\Bridge\Symfony\Bundle\SwooleBundle::class)
+        ? new App\CoroutineKernel('prod', false)
+        : new App\Kernel('prod', false);
+
+    return new Application($kernel);
+};

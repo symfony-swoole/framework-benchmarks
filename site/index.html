@@ -45,13 +45,19 @@
       <!-- WAITING --><a class="card" href="waiting/">
         <h2>When your app has to wait</h2>
         <p>How many users can one CPU carry while each waits? What happens when another service takes a second, when a partner slows down, or when a page needs five slow queries? The same applications with 8 to 128 blocking workers and with one coroutine worker.</p>
-        <span class="card-meta">Charts and tables · run #{{WAITING_RUN}}</span>
+        <span class="card-meta">Charts and tables · {{WAITING_RUN}}</span>
         <span class="card-action">Open the results <span aria-hidden="true">→</span></span>
       </a><!-- /WAITING -->
+      <!-- QUEUES --><a class="card" href="queues/">
+        <h2>Queue workers that wait</h2>
+        <p>How many worker processes does a queue need when its messages wait for something slow? One consumer with coroutines, next to 1 to 200 ordinary Symfony and Laravel workers on the same Redis: messages a second, memory, a backlog, and one slow partner.</p>
+        <span class="card-meta">Charts and tables · {{QUEUES_RUN}}</span>
+        <span class="card-action">Open the results <span aria-hidden="true">→</span></span>
+      </a><!-- /QUEUES -->
       <!-- COROUTINES --><a class="card" href="coroutines/">
         <h2>Workers against coroutines</h2>
         <p>What do coroutines change? The same Symfony and Laravel applications with 1 to 16 blocking workers per CPU and with coroutines: as the database gets further away, under the same load, and with half a megabyte read by every request.</p>
-        <span class="card-meta">Charts and tables · run #{{COROUTINES_RUN}}</span>
+        <span class="card-meta">Charts and tables · {{COROUTINES_RUN}}</span>
         <span class="card-action">Open the charts <span aria-hidden="true">→</span></span>
       </a><!-- /COROUTINES -->
     </div>

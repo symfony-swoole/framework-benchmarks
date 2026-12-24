@@ -6,6 +6,7 @@ Explore the results on the [benchmark site](https://symfony-swoole.github.io/fra
 
 - [All runners on 1 and 2 CPUs](https://symfony-swoole.github.io/framework-benchmarks/cpu/), as charts and interactive tables
 - [When your app has to wait](https://symfony-swoole.github.io/framework-benchmarks/waiting/), as charts and tables
+- [Queue workers that wait](https://symfony-swoole.github.io/framework-benchmarks/queues/), as charts and tables
 - [Workers against coroutines](https://symfony-swoole.github.io/framework-benchmarks/coroutines/), as charts and tables
 
 [![Benchmarks](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml/badge.svg)](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml)
@@ -456,6 +457,152 @@ The standard feed, 40 users, one coroutine worker that may open this many connec
 Medians of three trials. Failed: the user gave up after 10 seconds, or the server answered with an error or refused the request. Failed requests count in p50 and p99 with the time until they failed, so a server that refuses most requests at once shows a short p50.
 
 <!-- WAITING_RESULTS_END -->
+
+## Queue workers that wait
+
+The same question for queue workers: one Symfony Messenger consumer that handles its messages in coroutines, next to ordinary Symfony and Laravel workers, all on the same Redis and with the same work. The [workflow](.github/workflows/queues.yml) measures messages a second by how many are handled at once, how long a backlog takes, how long a message takes while others are slow, and how much memory and how many processes and connections that needs.
+
+The coroutine consumer is `messenger:consume --concurrency` of [swoole-bundle](https://github.com/symfony-swoole/swoole-bundle), which is not in a release yet: the image installs its `develop` branch, at the commit in [`symfony-messenger/Dockerfile`](symfony-messenger/Dockerfile). It needs Symfony 8.2, runs in a task worker of the bundle's server, and is experimental.
+
+<!-- QUEUE_RESULTS_START -->
+
+Latest complete run: measured locally on 24 December 2026, three trials, not on GitHub's machines like the other sets; the coroutine consumer's trials ran after the others. [The same results as one page](https://symfony-swoole.github.io/framework-benchmarks/queues/).
+
+A queue worker handles one message at a time. When the message waits, for a payment provider, a mail server or a slow query, so does the worker, and the answer is to run more of them. With coroutines one worker process handles many messages at once. These benchmarks measure what that changes: the same messages from the same Redis, in one CPU.
+
+Measured on one core of an Apple M3 Max (ARM), in OrbStack's Linux virtual machine on macOS.
+
+Four ways to handle N messages at once:
+
+- **Symfony, coroutines (swoole-bundle):** one `messenger:consume --concurrency=N` in a task worker of swoole-bundle, on OpenSwoole. Its container has four processes: the consumer, and the master, manager and HTTP worker of the server it runs in.
+- **Symfony, messenger:consume processes:** N ordinary workers, as a supervisor runs them.
+- **Symfony, --concurrency with child processes:** the same option as Symfony ships it: one consumer that hands its messages to N child processes (amphp/parallel).
+- **Laravel, queue:work processes:** N ordinary workers. Horizon starts the same ones, and two processes of its own.
+
+The experiments are chosen for what coroutines are for: messages that wait. A message that computes gains nothing, and the last experiment shows that.
+
+### In short
+
+- **100 messages at once, each waiting 200 ms:** one coroutine consumer handles 478 messages a second in 94 MiB. 100 Symfony workers handle 475 in 2,012 MiB, and 100 Laravel workers 405 in 3,619 MiB. What coroutines save is processes and memory: at the same number of messages at once, the speed is about the same.
+- **How far one CPU goes:** one coroutine consumer with 500 messages at once handles 1,816 a second in 191 MiB. 200 Symfony workers handle 949 in 4,024 MiB; more were not tried.
+- **A backlog of 3,000 messages:** gone in 6 seconds with one coroutine consumer (114 MiB), in 63 with 10 ordinary workers (202 MiB).
+- **One message in ten takes 3 seconds:** half of the others are done within 22 ms with coroutines, 4.5 s with 10 ordinary workers and 23 ms with 50, which take 1,027 MiB where the coroutine consumer takes 99.
+- **Messages that only compute:** 51 a second with coroutines, 55 with one ordinary worker. Coroutines do not help there.
+
+### The measurements
+
+#### Waiting for another service
+
+Every message calls a service that takes 200 ms, then writes a row. The most anyone could handle is five messages a second for each one handled at once: 500 a second at 100. The queue is full before the workers may start, so what is measured is how fast they empty it.
+
+| Workers | At once | Messages/s | CPU per message | Peak RAM (MiB) | Processes | DB connections | Redis connections |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Symfony, coroutines (swoole-bundle) | 10 | 48.4 (48.4–48.6) | 0.63 ms | 68 | 4 | 10 | 1 |
+| Symfony, coroutines (swoole-bundle) | 50 | 240 (239–241) | 0.42 ms | 118 | 4 | 50 | 1 |
+| Symfony, coroutines (swoole-bundle) | 100 | 478 (477–480) | 0.39 ms | 94 | 4 | 100 | 1 |
+| Symfony, coroutines (swoole-bundle) | 200 | 936 (935–949) | 0.39 ms | 125 | 4 | 89 | 1 |
+| Symfony, coroutines (swoole-bundle) | 500 | 1,816 (1,788–1,859) | 0.44 ms | 191 | 4 | 88 | 1 |
+| Symfony, coroutines (swoole-bundle) | 1,000 | 1,790 (1,754–1,808) | 0.45 ms | 232 | 4 | 98 | 1 |
+| Symfony, messenger:consume processes | 1 | 4.9 (4.7–4.9) | 0.88 ms | 20 | 1 | 1 | 1 |
+| Symfony, messenger:consume processes | 10 | 47.7 (47.3–48.0) | 0.71 ms | 201 | 10 | 10 | 10 |
+| Symfony, messenger:consume processes | 50 | 238 (233–239) | 0.61 ms | 1,006 | 50 | 50 | 50 |
+| Symfony, messenger:consume processes | 100 | 475 (461–478) | 0.55 ms | 2,012 | 100 | 100 | 100 |
+| Symfony, messenger:consume processes | 200 | 949 (892–953) | 0.54 ms | 4,024 | 200 | 200 | 200 |
+| Symfony, --concurrency with child processes | 10 | 48.2 (46.6–48.7) | 1.01 ms | 199 | 11 | 10 | 1 |
+| Symfony, --concurrency with child processes | 50 | 232 (231–236) | 0.86 ms | 841 | 51 | 50 | 1 |
+| Symfony, --concurrency with child processes | 100 | 415 (401–420) | 0.86 ms | 1,607 | 101 | 100 | 1 |
+| Laravel, queue:work processes | 1 | 4.8 (4.7–4.8) | 1.66 ms | 51 | 1 | 1 | 1 |
+| Laravel, queue:work processes | 10 | 45.9 (45.2–47.0) | 1.42 ms | 362 | 10 | 10 | 10 |
+| Laravel, queue:work processes | 50 | 224 (213–227) | 1.16 ms | 1,809 | 50 | 50 | 50 |
+| Laravel, queue:work processes | 100 | 405 (404–425) | 1.14 ms | 3,619 | 100 | 100 | 100 |
+
+![](site/queues/charts/concurrency.svg)
+
+#### Waiting for the database, and waiting several times
+
+The same 200 ms in another shape: as one slow query, and as a call of 100 ms, a query of 50 ms and a call of 50 ms, one after the other. A message in a slow query needs a database connection of its own, with coroutines as with processes.
+
+| Workers | At once | Each message waits for | Messages/s | CPU per message | Peak RAM (MiB) | Processes | DB connections | Redis connections |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Symfony, coroutines (swoole-bundle) | 100 | one query of 200 ms | 482 (479–483) | 0.29 ms | 100 | 4 | 100 | 1 |
+| Symfony, messenger:consume processes | 10 | one query of 200 ms | 48.6 (46.9–48.7) | 0.45 ms | 196 | 10 | 10 | 10 |
+| Symfony, messenger:consume processes | 100 | one query of 200 ms | 481 (472–485) | 0.39 ms | 1,943 | 100 | 100 | 100 |
+| Symfony, --concurrency with child processes | 100 | one query of 200 ms | 427 (421–437) | 0.65 ms | 1,575 | 101 | 100 | 1 |
+| Laravel, queue:work processes | 10 | one query of 200 ms | 47.9 (47.0–48.1) | 0.76 ms | 340 | 10 | 10 | 10 |
+| Laravel, queue:work processes | 100 | one query of 200 ms | 464 (444–470) | 0.64 ms | 3,273 | 100 | 100 | 100 |
+| Symfony, coroutines (swoole-bundle) | 100 | a call, a query and a call | 470 (469–471) | 0.52 ms | 96 | 4 | 100 | 1 |
+| Symfony, messenger:consume processes | 10 | a call, a query and a call | 46.0 (43.8–47.4) | 1.09 ms | 204 | 10 | 10 | 10 |
+| Symfony, messenger:consume processes | 100 | a call, a query and a call | 462 (445–462) | 0.84 ms | 2,015 | 100 | 100 | 100 |
+| Symfony, --concurrency with child processes | 100 | a call, a query and a call | 425 (419–434) | 1.16 ms | 1,608 | 101 | 100 | 1 |
+| Laravel, queue:work processes | 10 | a call, a query and a call | 45.7 (42.9–46.2) | 2.10 ms | 376 | 10 | 10 | 10 |
+| Laravel, queue:work processes | 100 | a call, a query and a call | 390 (389–416) | 1.75 ms | 3,624 | 100 | 100 | 100 |
+
+![](site/queues/charts/waits.svg)
+
+#### A backlog of 3,000 messages
+
+How long until the last of 3,000 messages is done. Each waits 200 ms for a service.
+
+| Workers | At once | Queue empty after | Peak RAM (MiB) | Processes |
+|---|---:|---:|---:|---:|
+| Symfony, coroutines (swoole-bundle) | 100 | 6.3 (6.3–6.5) s | 114 | 4 |
+| Symfony, messenger:consume processes | 10 | 63.4 (62.6–64.4) s | 202 | 10 |
+| Symfony, messenger:consume processes | 100 | 6.6 (6.4–6.7) s | 2,033 | 100 |
+| Symfony, --concurrency with child processes | 100 | 7.0 (6.9–7.5) s | 1,608 | 101 |
+| Laravel, queue:work processes | 10 | 65.6 (63.2–65.8) s | 376 | 10 |
+| Laravel, queue:work processes | 100 | 7.5 (7.4–11.2) s | 3,645 | 100 |
+
+![](site/queues/charts/drain.svg)
+
+#### How long a message takes
+
+40 messages a second for 30 seconds, and the time from sending one to its being done. First every message waits 200 ms, which keeps eight workers busy. Then most wait 20 ms and one in ten waits 3 seconds, which keeps thirteen busy: ten workers fall behind, and the quick messages queue behind the slow ones. The numbers of the second case are the quick messages'. Fifty ordinary workers keep up as well, with a lower p99 than coroutines, for the memory of fifty.
+
+| Workers | At once | Messages | p50 | p99 | Peak RAM (MiB) |
+|---|---:|---|---:|---:|---:|
+| Symfony, coroutines (swoole-bundle) | 50 | all 200 ms | 202 ms | 248 ms | 79 |
+| Symfony, messenger:consume processes | 10 | all 200 ms | 207 ms | 277 ms | 203 |
+| Symfony, messenger:consume processes | 50 | all 200 ms | 204 ms | 236 ms | 1,022 |
+| Symfony, --concurrency with child processes | 50 | all 200 ms | 204 ms | 262 ms | 830 |
+| Laravel, queue:work processes | 10 | all 200 ms | 234 ms | 312 ms | 389 |
+| Laravel, queue:work processes | 50 | all 200 ms | 212 ms | 260 ms | 1,835 |
+| Symfony, coroutines (swoole-bundle) | 50 | 20 ms, beside one in ten of 3 s | 22 ms | 94 ms | 99 |
+| Symfony, messenger:consume processes | 10 | 20 ms, beside one in ten of 3 s | 4.5 s | 8.4 s | 221 |
+| Symfony, messenger:consume processes | 50 | 20 ms, beside one in ten of 3 s | 23 ms | 46 ms | 1,027 |
+| Symfony, --concurrency with child processes | 50 | 20 ms, beside one in ten of 3 s | 24 ms | 100 ms | 833 |
+| Laravel, queue:work processes | 10 | 20 ms, beside one in ten of 3 s | 4.4 s | 8.4 s | 389 |
+| Laravel, queue:work processes | 50 | 20 ms, beside one in ten of 3 s | 29 ms | 69 ms | 1,830 |
+
+![](site/queues/charts/arrivals.svg)
+
+#### How many database connections 200 coroutines need
+
+200 messages at once, which wait 200 ms for a service and then write a row. The consumer may open this many database connections, and a message that needs one while all are in use waits for it. So messages that wait for something other than the database do not need a connection each; those in a slow query do. It opened one more than allowed.
+
+| Connections allowed | Open | Messages/s | Peak RAM (MiB) |
+|---:|---:|---:|---:|
+| 5 | 6 | 946 (907–951) | 155 |
+| 20 | 21 | 939 (936–948) | 120 |
+| 200 | 80 | 944 (940–949) | 123 |
+
+#### The control: messages that compute
+
+Every message computes 20,000 hashes and waits for nothing but the row it writes. One CPU has the same work to do in every setup, and more messages at once do not make it faster.
+
+| Workers | At once | Messages/s | CPU per message | Peak RAM (MiB) | Processes | DB connections | Redis connections |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Symfony, coroutines (swoole-bundle) | 50 | 51.2 (47.9–51.3) | 19.36 ms | 66 | 4 | 4 | 1 |
+| Symfony, messenger:consume processes | 1 | 54.6 (50.6–54.9) | 17.93 ms | 21 | 1 | 1 | 1 |
+| Symfony, messenger:consume processes | 10 | 55.6 (51.6–55.9) | 17.96 ms | 195 | 10 | 10 | 10 |
+| Symfony, --concurrency with child processes | 10 | 54.6 (51.4–55.2) | 18.27 ms | 193 | 11 | 10 | 1 |
+| Laravel, queue:work processes | 1 | 53.5 (50.5–54.2) | 18.12 ms | 41 | 1 | 1 | 1 |
+| Laravel, queue:work processes | 10 | 53.7 (51.0–54.9) | 18.22 ms | 327 | 10 | 10 | 10 |
+
+![](site/queues/charts/cpu.svg)
+
+Medians of 3 trials, with the lowest and highest in brackets where they differ. Every message writes a row when it is done, and a measurement counts only if each message sent has exactly one row and the queue is empty. The workers are booted, connected and warmed up first. Memory is the container's peak, processes are its PHP processes, and CPU is all the container used, divided by its messages. Ordinary workers run without OPcache, PHP's default on the command line: with it and its JIT they took more memory and more CPU per message here. The coroutine consumer runs with both.
+
+<!-- QUEUE_RESULTS_END -->
 
 ## Workers against coroutines
 
@@ -1002,6 +1149,8 @@ Laravel + Nitromethane runs the same application on [Nitromethane](https://githu
 
 Symfony + PHP-FPM runs the same application on nginx and PHP-FPM (PHP 8.5): a fixed number of workers, a unix socket, OPcache with the container preloaded, tracing JIT, and database connections each worker keeps. FPM boots the kernel for every request. Symfony PHP is FrankenPHP in classic mode, which does the same without FPM.
 
+The queue workers ([`k6/run-queues.py`](k6/run-queues.py)) are applications of their own: [`symfony-messenger`](symfony-messenger) for the three Symfony setups, and [`laravel-queue`](laravel-queue), which adds a job to the Laravel application. All run on PHP 8.6 on Debian and take their messages from one Redis: a stream for Messenger, lists for Laravel, as each framework's Redis transport does. The workers share one CPU; MySQL, Redis, the slow service and the sender are on others. A backlog is queued while the workers' container is paused, so they start on a full queue, already booted. The coroutine consumer has no `max_service_instances`: with the concurrency plus one, which the bundle's documentation gives as the least, it handled one message fewer at once than `--concurrency` says. Not measured: Horizon, whose workers are `queue:work` processes, and Nitromethane, whose queue lives in the server's memory and so has no broker to compare on; its coroutines do not reach `queue:work`.
+
 ## Multi-CPU profile
 
 The [multi-CPU workflow](.github/workflows/multicpu.yml) compares 1 and 2 application vCPUs on the same free four-vCPU runner, with the application on one core (its first thread, or both), and MySQL on the other core with zrk 3.0.5 on that core's second thread. The runner's four vCPUs are two cores of two threads, numbered differently from one CPU model to another, so the CPUs are chosen from the machine's own core layout and the application never shares a core with the database. MySQL has two CPUs because every request runs several statements: on one, the database and not the runner would set the pace of the fastest runners. zrk needs about a tenth of a CPU and shares the second one. Both profiles use the same 40 concurrent connections and 50 RPS fixed-rate latency test. Full response contract validation runs before each measurement; during load zrk checks status, gzip and content type. Vary is checked in the full contract because zrk’s Lua API collapses repeated header fields. Generator and database utilization are reported, and trials with either reaching 85% of what it may use are flagged as potentially limited. Three repetitions run in parallel, each comparing all selected variants sequentially on the same runner: first the complete 1-vCPU pass, then the complete 2-vCPU pass. In both passes zrk stays on one CPU with one load thread; the unused CPU in the single-core pass remains outside the application, database and generator allocations. The combined report has separate ORM and Raw SQL tables, with every value shown as `1 vCPU / 2 vCPU`. Previous single-core k6 results are available in the [historical benchmark run](https://github.com/ihxnnxs/framework-benchmarks/actions/runs/48231214173).
@@ -1049,5 +1198,20 @@ python3 k6/run-multicpu.py --variants all
 ```
 
 Requirements: Linux, Docker, cgroup v2, four available CPU cores and zrk 3.0.5.
+
+The queue workers need no zrk, and 12 GiB of memory:
+
+```bash
+python3 k6/run-queues.py                             # three trials, over an hour; results/queues/summary.md
+python3 k6/run-queues.py --trials 1 --only backlog:http --workers 100
+```
+
+A run that was stopped goes on where it was. On a Mac, run it in a container that sees the Docker host's processes and cgroups:
+
+```bash
+printf 'FROM docker:cli\nRUN apk add --no-cache python3 util-linux\n' | docker build -t queues-harness -
+docker run --rm --privileged --pid=host --cgroupns=host -v /sys/fs/cgroup:/sys/fs/cgroup:ro \
+    -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "$PWD" queues-harness python3 k6/run-queues.py
+```
 
 Based on [Laravel's original benchmark](https://github.com/laravel/laravel-framework-benchmarking-2026). [Historical results](https://github.com/ihxnnxs/framework-benchmarks/blob/9207832/README.md#reproduce-the-http-benchmarks).

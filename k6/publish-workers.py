@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put a report (coroutines or waiting) into the README and into site/<page>, which the site's page is built from."""
+"""Put a report (coroutines, waiting or queues) into the README and into site/<page>, which the site's page is built from."""
 
 import argparse
 import json
@@ -7,12 +7,14 @@ import pathlib
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MARKERS = {"coroutines": "COROUTINE", "waiting": "WAITING"}
+MARKERS = {"coroutines": "COROUTINE", "waiting": "WAITING", "queues": "QUEUE"}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=pathlib.Path)
-    parser.add_argument("--run-id", type=int, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--run-id", type=int)
+    source.add_argument("--measured", help="where and when, for results that no GitHub Actions run measured")
     parser.add_argument("--repository", required=True)
     parser.add_argument("--page", choices=list(MARKERS), default="coroutines")
     args = parser.parse_args()
@@ -22,7 +24,7 @@ if __name__ == "__main__":
     if not all(data.values()):
         raise SystemExit("Skipping: not every experiment has results.")
     owner, _, name = args.repository.partition("/")
-    run = f"[GitHub Actions #{args.run_id}](https://github.com/{args.repository}/actions/runs/{args.run_id})"
+    run = f"[GitHub Actions #{args.run_id}](https://github.com/{args.repository}/actions/runs/{args.run_id})" if args.run_id else args.measured
     site = ROOT / "site" / args.page
     shutil.rmtree(site, ignore_errors=True)
     shutil.copytree(args.directory / "charts", site / "charts")

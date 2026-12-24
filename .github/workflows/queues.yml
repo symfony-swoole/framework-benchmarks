@@ -1,0 +1,161 @@
+name: Queue workers that wait
+
+on:
+  workflow_dispatch:
+    inputs:
+      cpu:
+        description: Measure only on machines whose CPU model has this in its name
+        default: 'Xeon(R) 6975P-C'
+        type: string
+      machines:
+        description: Machines to start; those of another CPU model stop at once
+        default: '30'
+        type: string
+      trials:
+        description: How many times each measurement is repeated, each on a machine of its own
+        default: '3'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: queues-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      tasks: ${{ steps.select.outputs.tasks }}
+      machines: ${{ steps.select.outputs.machines }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          TRIALS: ${{ inputs.trials }}
+          MACHINES: ${{ inputs.machines }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import json, os
+          tasks = [{"id": f"queues-{t}", "minutes": 75, "results": "results/queues",
+                    "command": ["python3", "k6/run-queues.py", "--trial", str(t), "--prebuilt"]}
+                   for t in range(1, int(os.environ["TRIALS"]) + 1)]
+          print("tasks=" + json.dumps(tasks))
+          print("machines=" + json.dumps(list(range(int(os.environ["MACHINES"])))))
+          PYTHON
+  build:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: symfony-processes, context: symfony-messenger, file: symfony-messenger/Dockerfile, target: processes, tag: 'chirper-queues-symfony:processes'}
+          - {name: symfony-coroutines, context: symfony-messenger, file: symfony-messenger/Dockerfile, target: coroutines, tag: 'chirper-queues-symfony:coroutines'}
+          - {name: laravel, context: ., file: laravel-queue/Dockerfile, target: '', tag: chirper-queues-laravel}
+          - {name: slow-api, context: slow-api, file: slow-api/Dockerfile, target: '', tag: chirper-queues-slow-api}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          target: ${{ matrix.target }}
+          tags: ${{ matrix.tag }}
+          outputs: type=docker,dest=${{ runner.temp }}/image.tar
+          cache-from: type=gha,scope=queues-${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=queues-${{ matrix.name }},ignore-error=true
+      - run: gzip -1 "${{ runner.temp }}/image.tar"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: queues-image-${{ matrix.name }}
+          path: ${{ runner.temp }}/image.tar.gz
+          compression-level: 0
+          retention-days: 1
+  machine:
+    needs: [select, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        number: ${{ fromJSON(needs.select.outputs.machines) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/benchmark-machine
+        with:
+          cpu: ${{ inputs.cpu }}
+          tasks: ${{ needs.select.outputs.tasks }}
+          images: queues-image-*
+          results: queues-results-${{ github.run_id }}
+          machine: ${{ matrix.number }}
+          static: ''
+          token: ${{ github.token }}
+  summary:
+    needs: [select, machine]
+    if: always() && needs.select.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: queues-results-${{ github.run_id }}-*
+          path: ${{ runner.temp }}/queues-results
+      - name: Every task has results
+        env:
+          TASKS: ${{ needs.select.outputs.tasks }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 k6/pool.py verify "$RUNNER_TEMP/queues-results"
+      - name: Aggregate
+        run: python3 k6/run-queues.py --summarize-dir "$RUNNER_TEMP/queues-results" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: queues-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/queues/summary.md
+            results/queues/data.json
+            results/queues/charts/
+  # The tables go into the README and the charts' data into site/, from a complete run of every experiment on main.
+  publish:
+    needs: [summary]
+    if: always() && github.ref == 'refs/heads/main' && needs.summary.result == 'success' && inputs.trials == '3'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v7
+        with:
+          name: queues-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary
+      - name: Update the README and the site's data
+        env:
+          RUN_ID: ${{ github.run_id }}
+          SUMMARY: ${{ runner.temp }}/summary
+        run: |
+          python3 k6/publish-workers.py "$SUMMARY" --run-id "$RUN_ID" --repository "$GITHUB_REPOSITORY" --page queues
+          git add README.md site/queues
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update the queue worker benchmarks from run $RUN_ID"
+            git push origin HEAD:main
+          fi

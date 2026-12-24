@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "k6"))
 import charts  # noqa: E402  (k6/charts.py)
 OUTPUT = ROOT / "_site"
-PAGES = {"waiting": "When your app has to wait", "coroutines": "Workers against coroutines"}
+PAGES = {"waiting": "When your app has to wait", "queues": "Queue workers that wait", "coroutines": "Workers against coroutines"}
 METRICS = [
     ("RPS", 1),
     ("p50 (ms)", 2),
@@ -132,8 +132,12 @@ def build():
         raise ValueError("Expected one table for each category and latency")
 
     # The front page links to the sets of results: these tables (cpu/), and the reports there are of PAGES.
-    runs = {page: re.search(r"/actions/runs/(\d+)", (SITE / page / "summary.md").read_text())[1]
-            for page in PAGES if (SITE / page / "summary.md").exists()}
+    # A report no GitHub Actions run measured says so in its place.
+    runs = {}
+    for page in PAGES:
+        if (SITE / page / "summary.md").exists():
+            measured = re.search(r"\A[^\n]*/actions/runs/(\d+)", (SITE / page / "summary.md").read_text())
+            runs[page] = f"run #{measured[1]}" if measured else "measured locally"
     # A fork's site is its own: its results, its repository and its address (GITHUB_REPOSITORY in a workflow).
     owner, _, name = os.environ.get("GITHUB_REPOSITORY", "ihxnnxs/framework-benchmarks").partition("/")
     for source, target in (("index.html", OUTPUT / "index.html"), ("cpu.html", OUTPUT / "cpu/index.html")):
