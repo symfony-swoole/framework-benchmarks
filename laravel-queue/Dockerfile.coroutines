@@ -35,7 +35,7 @@ WORKDIR /app
 COPY laravel-php/ ./
 COPY laravel-queue/app/ ./app/
 COPY laravel-queue/start.sh /app/queue-start.sh
-ARG NITROMETHANE_VERSION="dev-master"
+ARG NITROMETHANE_VERSION="dev-master#b88897bfee9c51d5bed61685c114a832029dd852"
 RUN sed -i "s#^return \[#return [\n    'slow_api' => env('SLOW_API_URL', 'http://slow-api:8080'),#" config/services.php \
     && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && composer config repositories.nitromethane vcs https://github.com/symfony-swoole/laravel-nitromethane \
