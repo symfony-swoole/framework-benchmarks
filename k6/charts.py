@@ -72,8 +72,8 @@ def figure(title, subtitle, grid, legend, kind):
                     continue
                 dash = ' stroke-dasharray="6 5"' if series.get('dash') else ''
                 path = ' '.join(f'{"M" if i == 0 else "L"}{x:.1f},{y:.1f}' for i, (x, y) in enumerate(points))
-                out.append(f'<path d="{path}" fill="none" stroke="{series["color"]}" stroke-width="2.4"{dash}/>')
-                out += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{series["color"]}"/>' for x, y in points]
+                out.append(f'<path d="{path}" fill="none" stroke="{series["color"]}" stroke-width="{series.get("width", 2.4)}" stroke-linejoin="round"{dash}/>')
+                out += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{series.get("width", 2.4) / 2 + 2.2:.1f}" fill="{series["color"]}"/>' for x, y in points]
         else:
             group = (x1 - x0) / count
             bar = min(26, group * 0.8 / max(len(panel['series']), 1))
@@ -240,11 +240,14 @@ def queues(rows, runners):
     if selected:
         steps = sorted({row['workers'] for row in selected})
         found = {(row['runner'], row['workers']): row for row in selected}
+        # Many have the same values: each line is thinner than the one it lies on, and those of fewer steps lie on top.
+        by_steps = sorted(runners, key=lambda runner: -max((row['workers'] for row in selected if row['runner'] == runner), default=0))
+        width = {runner: 2 + 1.7 * (len(by_steps) - 1 - number) for number, runner in enumerate(by_steps)}
         panels = [dict(title=what, unit=unit, own=True, axis='messages handled at once', labels=[f'{step:,}' for step in steps], series=[
-            dict(color=colors[runner], values=[found.get((runner, step), {}).get(metric) for step in steps]) for runner in runners])
+            dict(color=colors[runner], width=width[runner], values=[found.get((runner, step), {}).get(metric) for step in steps]) for runner in by_steps])
             for metric, unit, what in (('rate', 'msg/s', 'Messages handled'), ('memory_mib', 'MiB', 'Peak memory'),
                                        ('processes', '', 'PHP processes'), ('db_connections', '', 'Database connections'))]
-        files['concurrency.svg'] = figure('Every message waits 200 ms for another service', '1 vCPU, one Redis queue', [panels[:2], panels[2:]],
+        files['concurrency.svg'] = figure('Every message waits 200 ms for another service', '1 vCPU, one Redis queue. Where lines have the same values, the thinner one lies on the wider one.', [panels[:2], panels[2:]],
                                           [(label, colors[runner], False) for runner, label in runners.items()], 'line')
 
     def bars(selected, details, labels, metrics, title, subtitle):
