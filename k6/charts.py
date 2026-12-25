@@ -242,7 +242,7 @@ def queues(rows, runners):
         found = {(row['runner'], row['workers']): row for row in selected}
         # Many have the same values: each line is thinner than the one it lies on, and those of fewer steps lie on top.
         by_steps = sorted(runners, key=lambda runner: -max((row['workers'] for row in selected if row['runner'] == runner), default=0))
-        width = {runner: 2 + 1.7 * (len(by_steps) - 1 - number) for number, runner in enumerate(by_steps)}
+        width = dict(zip(by_steps, (13, 9.5, 5.5, 4.5, 3, 1.6)))
         panels = [dict(title=what, unit=unit, own=True, axis='messages handled at once', labels=[f'{step:,}' for step in steps], series=[
             dict(color=colors[runner], width=width[runner], values=[found.get((runner, step), {}).get(metric) for step in steps]) for runner in by_steps])
             for metric, unit, what in (('rate', 'msg/s', 'Messages handled'), ('memory_mib', 'MiB', 'Peak memory'),

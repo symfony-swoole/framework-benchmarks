@@ -65,7 +65,8 @@ PLAN = [
     *[('backlog', 'http', runner, n) for runner in ('symfony-coroutines', 'laravel-coroutines') for n in (10, 50, 100, 200, 500, 1000)],
     ('backlog', 'http', 'symfony-processes', 200),
     *[('backlog', 'http', runner, n) for runner in ('symfony-processes', 'laravel-processes') for n in (1, 10, 50, 100)],
-    *[('backlog', 'http', runner, n) for runner in ('symfony-parallel', 'symfony-threads') for n in (10, 50, 100)],
+    *[('backlog', 'http', 'symfony-parallel', n) for n in (10, 50, 100)],
+    *[('backlog', 'http', 'symfony-threads', n) for n in (10, 50, 100, 200, 500, 1000)],
     *[('backlog', kind, runner, n) for kind in ('db', 'mixed') for runner, n in (
         ('symfony-coroutines', 100), ('symfony-processes', 10), ('symfony-processes', 100), ('symfony-parallel', 100),
         ('symfony-threads', 100), ('laravel-coroutines', 100), ('laravel-processes', 10), ('laravel-processes', 100))],
@@ -370,9 +371,11 @@ def write_report(rows, directory):
     best = max(find('backlog', 'http', 'symfony-coroutines'), key=lambda row: row['rate'], default=None)
     most = max(find('backlog', 'http', 'symfony-processes'), key=lambda row: row['workers'], default=None)
     nitro_best = max(find('backlog', 'http', 'laravel-coroutines'), key=lambda row: row['rate'], default=None)
+    threads_best = max(find('backlog', 'http', 'symfony-threads'), key=lambda row: row['rate'], default=None)
     if best and most:
         lines += [f'- **How far one CPU goes:** one coroutine consumer with {best["workers"]:,} messages at once handles {best["rate"]:,.0f} a second in {best["memory_mib"]:,.0f} MiB. '
                   f'{most["workers"]} Symfony workers handle {most["rate"]:,.0f} in {most["memory_mib"]:,.0f} MiB; more were not tried.'
+                  + (f' Threads get to {threads_best["rate"]:,.0f} with {threads_best["workers"]:,} of them, in {threads_best["memory_mib"]:,.0f} MiB.' if threads_best else '')
                   + (f' In Laravel, one coroutine worker gets to {nitro_best["rate"]:,.0f} with {nitro_best["workers"]:,} at once.' if nitro_best else '')]
     co, plain = one('drain', 'http', 'symfony-coroutines'), one('drain', 'http', 'symfony-processes', 10)
     if co and plain:
@@ -389,7 +392,9 @@ def write_report(rows, directory):
 
     lines += ['### The measurements', '', '#### Waiting for another service', '',
               f'Every message calls a service that takes {WAIT_MS} ms, then writes a row. The most anyone could handle is five messages a second for each one handled at once: '
-              '500 a second at 100. The queue is full before the workers may start, so what is measured is how fast they empty it.', '',
+              '500 a second at 100. The queue is full before the workers may start, so what is measured is how fast they empty it. '
+              'Coroutines and threads were measured with up to 1,000 at once, ordinary Symfony workers with up to 200, child processes and Laravel\'s workers with up to 100: '
+              'a line that ends there is where the benchmark stops, not a limit of the setup.', '',
               *table(find('backlog', 'http')), '', '![](charts/concurrency.svg)', '']
     kinds = {'db': 'one query of 200 ms', 'mixed': 'a call, a query and a call'}
     lines += ['#### Waiting for the database, and waiting several times', '',
