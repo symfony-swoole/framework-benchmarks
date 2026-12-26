@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put a report (coroutines, waiting or queues) into the README and into site/<page>, which the site's page is built from."""
+"""Put a report (coroutines, waiting, queues or orders) into the README and into site/<page>, which the site's page is built from."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ import pathlib
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MARKERS = {"coroutines": "COROUTINE", "waiting": "WAITING", "queues": "QUEUE"}
+MARKERS = {"coroutines": "COROUTINE", "waiting": "WAITING", "queues": "QUEUE", "orders": "ORDER"}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

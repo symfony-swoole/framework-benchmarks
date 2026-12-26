@@ -157,26 +157,40 @@ def processes(cgroup):
     return sum(name != 'sh' for name in names)
 
 
-def measure(stack, experiment, detail, runner, workers, trial):
-    spec = RUNNERS[runner]
+def waiting(experiment, detail, workers):
+    """What the messages of a step do, how many there are, and what is special about them."""
+    kind = {'arrivals': 'http', 'connections': 'http', 'drain': 'http'}.get(experiment, detail)
+    if experiment == 'arrivals':
+        count = ARRIVAL_RATE * ARRIVAL_SECONDS
+    elif experiment == 'drain':
+        count = DRAIN
+    else:
+        count = 400 if kind == 'cpu' else min(BACKLOG_SECONDS * 1000 // WAIT_MS * workers, 20000)
+    return dict(kind=kind, amount=HASHES if kind == 'cpu' else WAIT_MS, count=count,
+                warm_up=20 * max(1, workers // 2) if kind == 'cpu' else max(3 * workers, 20),
+                environment={'CONNECTIONS': detail if experiment == 'connections' else '0'},
+                # How the messages arrive, when they are not all queued beforehand.
+                arrivals=dict(rate=ARRIVAL_RATE, **ARRIVALS[detail]) if experiment == 'arrivals' else None)
+
+
+def measure(stack, experiment, detail, runner, workers, trial, work=waiting):
+    spec, job = RUNNERS[runner], work(experiment, detail, workers)
     family, service = runner.split('-')[0], spec['service']
-    os.environ.update(MODE=spec['mode'], WORKERS=str(workers), CONNECTIONS=detail if experiment == 'connections' else '0')
+    os.environ.update(MODE=spec['mode'], WORKERS=str(workers), **job['environment'])
     execute(stack.redis, 'redis-cli', 'flushall')
     stack.sql('TRUNCATE handled')
     ci.compose('up', '-d', '--no-build', '--force-recreate', '--no-deps', service, capture_output=True)
     app = container(service)
     cgroup = ci.container_cgroup(service)
-    kind = {'arrivals': 'http', 'connections': 'http', 'drain': 'http'}.get(experiment, detail)
-    amount = HASHES if kind == 'cpu' else WAIT_MS
+    kind, amount, count = job['kind'], job['amount'], job['count']
 
     # Warm up until every process has booted, connected and handled something.
     expected = 1 if spec['mode'] == 'coroutines' else workers
     warm = 0
     deadline = time.monotonic() + 240
     while True:
-        batch = max(3 * workers, 20) if kind != 'cpu' else 20 * max(1, workers // 2)
-        stack.sent(family, batch, kind, amount)
-        warm += batch
+        stack.sent(family, job['warm_up'], kind, amount)
+        warm += job['warm_up']
         until(lambda: stack.handled() >= warm, 180, f'{runner} x{workers}: warm-up')
         if int(stack.sql('SELECT COUNT(DISTINCT pid) FROM handled')[0][0]) >= expected:
             break
@@ -187,19 +201,14 @@ def measure(stack, experiment, detail, runner, workers, trial):
     time.sleep(3)
     idle = (ci.cpu_usec(cgroup) - before) / 1e4 / (time.monotonic() - started)
     stack.sql('TRUNCATE handled')
+    if 'reset' in job:
+        job['reset'](stack)
 
     sender = None
-    if experiment == 'arrivals':
-        count = ARRIVAL_RATE * ARRIVAL_SECONDS
+    if job['arrivals']:
         before = ci.cpu_usec(cgroup)
-        sender = stack.send(family, count, 'http', rate=ARRIVAL_RATE, **ARRIVALS[detail])
+        sender = stack.send(family, count, kind, **job['arrivals'])
     else:
-        if experiment == 'drain':
-            count = DRAIN
-        elif kind == 'cpu':
-            count = 400
-        else:
-            count = min(BACKLOG_SECONDS * 1000 // WAIT_MS * workers, 20000)
         # The workers are frozen while the queue fills, so that they start on all of it at once, booted and connected.
         ci.run('docker', 'pause', app, capture_output=True)
         stack.sent(family, count, kind, amount)
@@ -224,9 +233,11 @@ def measure(stack, experiment, detail, runner, workers, trial):
         'SELECT message, amount, sent_at, started_at, finished_at FROM handled')]
     if len(rows) != count or {row[0] for row in rows} != set(range(1, count + 1)):
         raise ValueError(f'{runner} x{workers}: {count} messages sent, {len(rows)} handled, {len({row[0] for row in rows})} different ones')
+    if 'check' in job:
+        job['check'](stack, count)
     seconds = max(row[4] for row in rows) - min(row[3] for row in rows)
     # Where some messages are slow, the interesting ones are the others.
-    waited = sorted(1000 * (row[4] - row[2]) for row in rows if experiment != 'arrivals' or row[1] == ARRIVALS[detail]['amount'])
+    waited = sorted(1000 * (row[4] - row[2]) for row in rows if not (job['arrivals'] or {}).get('slow_every') or row[1] == job['arrivals']['amount'])
     result = dict(experiment=experiment, detail=detail, runner=runner, workers=workers, trial=trial, messages=count, seconds=seconds,
                   rate=count / seconds, cpu_ms=cpu / 1000 / count, idle_cpu_percent=idle, memory_mib=peak, processes=running,
                   db_connections=connections, redis_connections=clients - (1 if sender else 0),
@@ -250,8 +261,10 @@ def environment():
     return '\n'.join(lines) + '\n'
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(plan=PLAN, results=RESULTS, work=waiting, report=None, prepare=None, beside=(), description=__doc__):
+    """beside: services that run next to the database, as well as those every plan needs."""
+    report = report or write_report
+    parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--trials', type=int, default=3)
     parser.add_argument('--trial', type=int, help='run this trial alone')
     parser.add_argument('--prebuilt', action='store_true')
@@ -260,30 +273,34 @@ def main():
     parser.add_argument('--summarize-dir', type=pathlib.Path)
     args = parser.parse_args()
     if args.summarize_dir:
-        write_report([row for path in args.summarize_dir.rglob('trials.json') for row in json.loads(path.read_text())], args.summarize_dir)
+        report([row for path in args.summarize_dir.rglob('trials.json') for row in json.loads(path.read_text())], args.summarize_dir)
         return
     os.environ.setdefault('COMPOSE_PROJECT_NAME', 'chirper-queues')
-    RESULTS.mkdir(parents=True, exist_ok=True)
+    results.mkdir(parents=True, exist_ok=True)
     # The workers have a CPU of their own; everything they wait for is on others.
     application, _, rest = os.environ.get('QUEUE_CPUS', f'{multicpu.APPLICATION_CPUSET[1]} {multicpu.DATABASE_CPUSET}').partition(' ')
-    path, rows = RESULTS / 'trials.json', []
+    path, rows = results / 'trials.json', []
     if path.exists():
         rows = json.loads(path.read_text())
     done = {(row['trial'], row['experiment'], row['detail'], row['runner'], row['workers']) for row in rows}
-    plan = [step for step in PLAN if not args.only or any(':'.join(step[:3]).startswith(prefix) for prefix in args.only.split(','))]
+    plan = [step for step in plan if not args.only or any(':'.join(step[:3]).startswith(prefix) for prefix in args.only.split(','))]
     plan = [step for step in plan if not args.workers or step[3] == args.workers]
-    with tempfile.TemporaryDirectory(dir=RESULTS) as temporary:
+    with tempfile.TemporaryDirectory(dir=results) as temporary:
         override = pathlib.Path(temporary) / 'resources.json'
         services = {name: {'cpus': 1, 'cpuset': application} for name in {spec['service'] for spec in RUNNERS.values()}}
-        services |= {name: {'cpuset': rest} for name in ('queue-db', 'queue-redis', 'slow-api', 'symfony-producer', 'laravel-producer')}
+        services |= {name: {'cpuset': rest} for name in ('queue-db', 'queue-redis', 'slow-api', 'symfony-producer', 'laravel-producer', *beside)}
         override.write_text(json.dumps({'services': services}))
         ci.COMPOSE = ['docker', 'compose', '-f', str(ROOT / 'compose.queues.yaml'), '-f', str(override)]
         if not args.prebuilt:
             ci.compose('build')
-        (RESULTS / 'environment.txt').write_text(environment() + f'\nCPUs: {application} for the workers, {rest} for the rest\n'
+        (results / 'environment.txt').write_text(environment() + f'\nCPUs: {application} for the workers, {rest} for the rest\n'
                                                  + (f"Measured on: {os.environ['QUEUE_MACHINE']}\n" if os.environ.get('QUEUE_MACHINE') else ''))
         try:
             stack = Stack()
+            if beside:
+                ci.compose('up', '-d', '--no-build', *beside, capture_output=True)
+            if prepare:
+                prepare(stack)
             for trial in [args.trial] if args.trial else range(1, args.trials + 1):
                 # Another order each time, so that no runner always has the same moment of the machine.
                 order = plan[(trial - 1) * len(plan) // 3:] + plan[:(trial - 1) * len(plan) // 3]
@@ -291,10 +308,10 @@ def main():
                     if (trial, *step) in done:
                         continue
                     try:
-                        row = measure(stack, *step, trial)
+                        row = measure(stack, *step, trial, work)
                     except Exception:
                         log = ci.compose('logs', '--no-color', RUNNERS[step[2]]['service'], capture_output=True).stdout
-                        (RESULTS / 'failed.log').write_text(log[-20000:])
+                        (results / 'failed.log').write_text(log[-20000:])
                         raise
                     finally:
                         ci.compose('kill', RUNNERS[step[2]]['service'], capture_output=True)
@@ -305,14 +322,14 @@ def main():
                     path.write_text(json.dumps(rows, indent=2) + '\n')
         finally:
             ci.compose('down', '--remove-orphans', '--volumes', capture_output=True)
-    write_report(rows, RESULTS)
+    report(rows, results)
 
 
-def write_report(rows, directory):
-    """summary.md for the README and the site, data.json with its medians, and the charts."""
+def medians(rows, plan):
+    """One row for each step of the plan that was measured: the medians of its trials."""
     metrics = ('rate', 'seconds', 'cpu_ms', 'idle_cpu_percent', 'memory_mib', 'processes', 'db_connections', 'redis_connections', 'p50_ms', 'p99_ms')
     data = []
-    for experiment, detail, runner, workers in PLAN:
+    for experiment, detail, runner, workers in plan:
         trials = [row for row in rows if (row['experiment'], row['detail'], row['runner'], row['workers']) == (experiment, detail, runner, workers)]
         if trials:
             data.append(dict(experiment=experiment, detail=detail, runner=runner, label=RUNNERS[runner]['label'], workers=workers, trials=len(trials),
@@ -320,21 +337,33 @@ def write_report(rows, directory):
                              # The lowest and the highest trial of what the tables lead with.
                              **{f'{metric}_{edge}': pick(row[metric] for row in trials) for metric in ('rate', 'seconds', 'p99_ms')
                                 for edge, pick in (('min', min), ('max', max))}))
+    return data
 
-    def find(experiment, detail=None, runner=None, workers=None):
-        order = list(RUNNERS)
-        return sorted((row for row in data if row['experiment'] == experiment and detail in (None, row['detail'])
-                       and runner in (None, row['runner']) and workers in (None, row['workers'])), key=lambda row: (order.index(row['runner']), row['workers']))
+
+def select(data, experiment, detail=None, runner=None, workers=None):
+    order = list(RUNNERS)
+    return sorted((row for row in data if row['experiment'] == experiment and detail in (None, row['detail'])
+                   and runner in (None, row['runner']) and workers in (None, row['workers'])), key=lambda row: (order.index(row['runner']), row['workers']))
+
+
+def took(ms):
+    return f'{ms / 1000:.1f} s' if ms >= 1000 else f'{ms:.0f} ms'
+
+
+def spread(row, metric, form='{:,.0f}'):
+    low, high = form.format(row[metric + '_min']), form.format(row[metric + '_max'])
+    return form.format(row[metric]) + (f' ({low}–{high})' if low != high else '')
+
+
+def write_report(rows, directory):
+    """summary.md for the README and the site, data.json with its medians, and the charts."""
+    data = medians(rows, PLAN)
+
+    def find(*where):
+        return select(data, *where)
 
     def one(*where):
         return next(iter(find(*where)), None)
-
-    def took(ms):
-        return f'{ms / 1000:.1f} s' if ms >= 1000 else f'{ms:.0f} ms'
-
-    def spread(row, metric, form='{:,.0f}'):
-        low, high = form.format(row[metric + '_min']), form.format(row[metric + '_max'])
-        return form.format(row[metric]) + (f' ({low}–{high})' if low != high else '')
 
     def table(selected, first=()):
         lines = ['| Workers | At once | ' + ''.join(f'{name} | ' for name, _ in first) + 'Messages/s | CPU per message | Peak RAM (MiB) | Processes | DB connections | Redis connections |',

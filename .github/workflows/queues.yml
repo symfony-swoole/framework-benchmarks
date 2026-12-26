@@ -1,8 +1,13 @@
-name: Queue workers that wait
+name: Queue workers
 
 on:
   workflow_dispatch:
     inputs:
+      messages:
+        description: "What the messages do: wait (k6/run-queues.py), or price an order with a few queries (k6/run-orders.py)"
+        default: waiting
+        type: choice
+        options: [waiting, ordinary]
       cpu:
         description: Measure only on machines whose CPU model has this in its name
         default: 'Xeon(R) 6975P-C'
@@ -20,8 +25,13 @@ permissions:
   contents: read
   actions: read
 
+env:
+  SCRIPT: ${{ inputs.messages == 'ordinary' && 'k6/run-orders.py' || 'k6/run-queues.py' }}
+  # The page of the site, and the directory below results/.
+  PAGE: ${{ inputs.messages == 'ordinary' && 'orders' || 'queues' }}
+
 concurrency:
-  group: queues-${{ github.ref }}
+  group: queues-${{ inputs.messages }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -41,8 +51,8 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
           import json, os
-          tasks = [{"id": f"queues-{t}", "minutes": 105, "results": "results/queues",
-                    "command": ["python3", "k6/run-queues.py", "--trial", str(t), "--prebuilt"]}
+          tasks = [{"id": f"{os.environ['PAGE']}-{t}", "minutes": 105, "results": f"results/{os.environ['PAGE']}",
+                    "command": ["python3", os.environ["SCRIPT"], "--trial", str(t), "--prebuilt"]}
                    for t in range(1, int(os.environ["TRIALS"]) + 1)]
           print("tasks=" + json.dumps(tasks))
           print("machines=" + json.dumps(list(range(int(os.environ["MACHINES"])))))
@@ -61,6 +71,7 @@ jobs:
           - {name: laravel-coroutines, context: ., file: laravel-queue/Dockerfile.coroutines, target: '', tag: 'chirper-queues-laravel:coroutines'}
           - {name: laravel, context: ., file: laravel-queue/Dockerfile, target: '', tag: chirper-queues-laravel}
           - {name: slow-api, context: slow-api, file: slow-api/Dockerfile, target: '', tag: chirper-queues-slow-api}
+          - {name: delayproxy, context: delayproxy, file: delayproxy/Dockerfile, target: '', tag: chirper-delayproxy}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -125,14 +136,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 k6/pool.py verify "$RUNNER_TEMP/queues-results"
       - name: Aggregate
-        run: python3 k6/run-queues.py --summarize-dir "$RUNNER_TEMP/queues-results" >> "$GITHUB_STEP_SUMMARY"
+        run: python3 "$SCRIPT" --summarize-dir "$RUNNER_TEMP/queues-results" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: queues-summary-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            results/queues/summary.md
-            results/queues/data.json
-            results/queues/charts/
+            results/${{ env.PAGE }}/summary.md
+            results/${{ env.PAGE }}/data.json
+            results/${{ env.PAGE }}/charts/
   # The tables go into the README and the charts' data into site/, from a complete run of every experiment on main.
   publish:
     needs: [summary]
@@ -153,11 +164,11 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           SUMMARY: ${{ runner.temp }}/summary
         run: |
-          python3 k6/publish-workers.py "$SUMMARY" --run-id "$RUN_ID" --repository "$GITHUB_REPOSITORY" --page queues
-          git add README.md site/queues
+          python3 k6/publish-workers.py "$SUMMARY" --run-id "$RUN_ID" --repository "$GITHUB_REPOSITORY" --page "$PAGE"
+          git add README.md "site/$PAGE"
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Update the queue worker benchmarks from run $RUN_ID"
+            git commit -m "Update the queue worker benchmarks ($PAGE) from run $RUN_ID"
             git push origin HEAD:main
           fi

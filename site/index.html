@@ -54,6 +54,12 @@
         <span class="card-meta">Charts and tables · {{QUEUES_RUN}}</span>
         <span class="card-action">Open the results <span aria-hidden="true">→</span></span>
       </a><!-- /QUEUES -->
+      <!-- ORDERS --><a class="card" href="orders/">
+        <h2>Queue workers with ordinary messages</h2>
+        <p>And when a message does nothing special? Each one reads an order with a few SQL queries, prices it in the model and saves it. The same Symfony and Laravel workers, on the same Redis, with the database on the same host, 250 µs and 1 ms away.</p>
+        <span class="card-meta">Charts and tables · {{ORDERS_RUN}}</span>
+        <span class="card-action">Open the results <span aria-hidden="true">→</span></span>
+      </a><!-- /ORDERS -->
       <!-- COROUTINES --><a class="card" href="coroutines/">
         <h2>Workers against coroutines</h2>
         <p>What do coroutines change? The same Symfony and Laravel applications with 1 to 16 blocking workers per CPU and with coroutines: as the database gets further away, under the same load, and with half a megabyte read by every request.</p>

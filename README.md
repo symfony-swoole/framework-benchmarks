@@ -7,6 +7,7 @@ Explore the results on the [benchmark site](https://symfony-swoole.github.io/fra
 - [All runners on 1 and 2 CPUs](https://symfony-swoole.github.io/framework-benchmarks/cpu/), as charts and interactive tables
 - [When your app has to wait](https://symfony-swoole.github.io/framework-benchmarks/waiting/), as charts and tables
 - [Queue workers that wait](https://symfony-swoole.github.io/framework-benchmarks/queues/), as charts and tables
+- [Queue workers with ordinary messages](https://symfony-swoole.github.io/framework-benchmarks/orders/), as charts and tables
 - [Workers against coroutines](https://symfony-swoole.github.io/framework-benchmarks/coroutines/), as charts and tables
 
 [![Benchmarks](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml/badge.svg)](https://github.com/symfony-swoole/framework-benchmarks/actions/workflows/multicpu.yml)
@@ -635,6 +636,14 @@ Medians of 3 trials, with the lowest and highest in brackets where they differ. 
 
 <!-- QUEUE_RESULTS_END -->
 
+## Queue workers with ordinary messages
+
+The same workers on the same Redis, with messages that have nothing slow in them: each one reads an order, its customer, its lines and their products from MySQL, prices the order in the model and saves it in a transaction, with Doctrine entities in Symfony and Eloquent in Laravel. The [same workflow](.github/workflows/queues.yml), started for `ordinary` messages, measures messages a second by how many are handled at once and by how far away the database is, and how long a message takes at a steady rate.
+
+<!-- ORDER_RESULTS_START -->
+
+<!-- ORDER_RESULTS_END -->
+
 ## Workers against coroutines
 
 What coroutines change, measured on applications that run both ways: the Symfony application on Swoole, FrankenPHP and swoole-bundle (coroutines off and on), both through ORM projections and with Doctrine entities, and the Laravel application with Eloquent on Octane (FrankenPHP and Swoole) and Nitromethane. In these runs every request also reads half a megabyte from MySQL (`BENCHMARK_PAYLOAD=heavy`), so that a request in flight holds real data in memory. The [workflow](.github/workflows/workers.yml) measures a sweep of worker counts, throughput as the database gets further away, and the same arrival rate for every runner.
@@ -1182,6 +1191,8 @@ Symfony + PHP-FPM runs the same application on nginx and PHP-FPM (PHP 8.5): a fi
 
 The queue workers ([`k6/run-queues.py`](k6/run-queues.py)) are applications of their own: [`symfony-messenger`](symfony-messenger) for the four Symfony setups, and [`laravel-queue`](laravel-queue), which adds a job to the Laravel application. All run on PHP 8.6 on Debian, the threads on its thread-safe build, and take their messages from one Redis: a stream for Messenger, lists for Laravel, as each framework's Redis transport does. The workers share one CPU; MySQL, Redis, the slow service and the sender are on others. A backlog is queued while the workers' container is paused, so they start on a full queue, already booted. The coroutine consumer has no `max_service_instances`: with the concurrency plus one, which the bundle's documentation gives as the least, it handled one message fewer at once than `--concurrency` says. Not measured: Horizon, whose workers are `queue:work` processes.
 
+With ordinary messages ([`k6/run-orders.py`](k6/run-orders.py)) the database holds 10,000 orders of five lines, 2,000 products and 1,000 customers, the same in every run. Doctrine reads an order with two queries, which join, and Eloquent with four, one a relation, as each is commonly used; both save it in a transaction. To be further away, the database answers through [`delayproxy`](delayproxy), which holds each reply for 250 µs or 1 ms. After each measurement the database computes every total again, and one that differs from the model's fails the run.
+
 ## Multi-CPU profile
 
 The [multi-CPU workflow](.github/workflows/multicpu.yml) compares 1 and 2 application vCPUs on the same free four-vCPU runner, with the application on one core (its first thread, or both), and MySQL on the other core with zrk 3.0.5 on that core's second thread. The runner's four vCPUs are two cores of two threads, numbered differently from one CPU model to another, so the CPUs are chosen from the machine's own core layout and the application never shares a core with the database. MySQL has two CPUs because every request runs several statements: on one, the database and not the runner would set the pace of the fastest runners. zrk needs about a tenth of a CPU and shares the second one. Both profiles use the same 40 concurrent connections and 50 RPS fixed-rate latency test. Full response contract validation runs before each measurement; during load zrk checks status, gzip and content type. Vary is checked in the full contract because zrk’s Lua API collapses repeated header fields. Generator and database utilization are reported, and trials with either reaching 85% of what it may use are flagged as potentially limited. Three repetitions run in parallel, each comparing all selected variants sequentially on the same runner: first the complete 1-vCPU pass, then the complete 2-vCPU pass. In both passes zrk stays on one CPU with one load thread; the unused CPU in the single-core pass remains outside the application, database and generator allocations. The combined report has separate ORM and Raw SQL tables, with every value shown as `1 vCPU / 2 vCPU`. Previous single-core k6 results are available in the [historical benchmark run](https://github.com/ihxnnxs/framework-benchmarks/actions/runs/48231214173).
@@ -1235,6 +1246,7 @@ The queue workers need no zrk, and 12 GiB of memory:
 ```bash
 python3 k6/run-queues.py                             # three trials, over two hours; results/queues/summary.md
 python3 k6/run-queues.py --trials 1 --only backlog:http --workers 100
+python3 k6/run-orders.py                             # the same workers with ordinary messages; results/orders/summary.md
 ```
 
 A run that was stopped goes on where it was. On a Mac, run it in a container that sees the Docker host's processes and cgroups:

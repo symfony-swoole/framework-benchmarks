@@ -9,4 +9,5 @@ services:
         autowire: true
         autoconfigure: true
     App\WorkHandler: ~
+    App\ProcessOrderHandler: ~
     App\EnqueueCommand: ~

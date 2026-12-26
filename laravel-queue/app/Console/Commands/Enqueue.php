@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\ProcessOrder;
 use App\Jobs\Work;
 use Illuminate\Console\Command;
 
@@ -23,7 +24,9 @@ class Enqueue extends Command
             }
             $slow = $slowEvery > 0 && $number % $slowEvery === 0;
             $amount = (int) ($slow ? $this->option('slow-amount') : $this->argument('amount'));
-            dispatch(new Work($number, $this->argument('kind'), $amount, microtime(true)));
+            dispatch($this->argument('kind') === 'order'
+                ? new ProcessOrder($number, microtime(true))
+                : new Work($number, $this->argument('kind'), $amount, microtime(true)));
         }
 
         return 0;

@@ -3,6 +3,10 @@ framework:
     http_method_override: false
     router:
         utf8: true
+    cache:
+        pools:
+            doctrine.system_cache_pool:
+                adapter: cache.system
     messenger:
         transports:
             queue:
@@ -14,3 +18,4 @@ framework:
                     max_retries: 0
         routing:
             App\Work: queue
+            App\ProcessOrder: queue

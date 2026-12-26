@@ -226,12 +226,55 @@ def waiting(rows, families):
     return files
 
 
+# The queue workers, in the order of their tables; with more of them, the same runner is brighter.
+QUEUE_COLORS = (COLORS['coroutines'], '#58a6ff', '#d2a8ff', '#f778ba', '#39c5cf', '#ffa657')
+QUEUE_BRIGHT = ('#7ee787', '#b6d8ff', '#ecd9ff', '#ffc2e0', '#a5e9ee', '#ffd9b3')
+
+
+def queue_bars(runners, selected, details, labels, metrics, title, subtitle):
+    """A group of bars for each detail, a bar for each runner and number of workers, a panel for each metric."""
+    colors, bright = dict(zip(runners, QUEUE_COLORS)), dict(zip(runners, QUEUE_BRIGHT))
+    who = list(dict.fromkeys((row['runner'], row['workers']) for row in sorted(selected, key=lambda row: (list(runners).index(row['runner']), row['workers']))))
+    fewest = {runner: min(workers for name, workers in who if name == runner) for runner, _ in who}
+    found = {(row['runner'], row['workers'], row['detail']): row for row in selected}
+    color = lambda runner, workers: (colors if workers == fewest[runner] else bright)[runner]
+    grid = [[dict(title=what, unit=unit, own=True, labels=labels, series=[
+        dict(color=color(*key), values=[found.get((*key, detail), {}).get(metric) for detail in details], kept=[True] * len(details))
+        for key in who]) for metric, unit, what in metrics]]
+    return figure(title, subtitle, grid, [(f'{runners[runner]}, {workers}', color(runner, workers), False) for runner, workers in who], 'bar')
+
+
+def orders(rows, runners, distances):
+    """{file name: svg} for the queue workers with ordinary messages (k6/run-orders.py). distances: {detail: label}."""
+    files, colors = {}, dict(zip(runners, QUEUE_COLORS))
+    selected = [row for row in rows if row['experiment'] == 'backlog']
+    steps = sorted({row['workers'] for row in selected})
+    found = {(row['runner'], row['detail'], row['workers']): row for row in selected}
+
+    def panel(names, detail, metric, unit, title, **more):
+        return dict(title=title, unit=unit, axis='messages handled at once', labels=[str(step) for step in steps], series=[
+            dict(color=colors[name], values=[found.get((name, detail, step), {}).get(metric) for step in steps]) for name in names], **more)
+
+    legend = [(label, colors[name], False) for name, label in runners.items()]
+    families = {family: [name for name in runners if name.startswith(family.lower())] for family in ('Symfony', 'Laravel')}
+    if selected:
+        files['throughput.svg'] = figure(
+            'Orders priced a second, by how far away the database is', '1 vCPU. The panels of a row have one scale.',
+            [[panel(names, detail, 'rate', 'msg/s', f'{family}, database {where}') for detail, where in distances.items()] for family, names in families.items()], legend, 'line')
+        files['cost.svg'] = figure(
+            'What they take', '1 vCPU, database 250 µs away.',
+            [[panel(runners, '250us', 'memory_mib', 'MiB', 'Peak memory', own=True), panel(runners, '250us', 'cpu_ms', 'ms', 'CPU per message', own=True)]], legend, 'line')
+    selected = [row for row in rows if row['experiment'] == 'arrivals']
+    if selected:
+        files['arrivals.svg'] = queue_bars(runners, selected, ('250us',), ('',), (('p50_ms', 'ms', 'p50, sent to done'), ('p99_ms', 'ms', 'p99, sent to done'), ('memory_mib', 'MiB', 'Peak memory')),
+                                           '100 orders a second', '1 vCPU, database 250 µs away. The number is how many messages are handled at once.')
+    return files
+
+
 def queues(rows, runners):
     """{file name: svg} for the queue workers (k6/run-queues.py). runners: {name: label}, in the tables' order."""
     files = {}
-    colors = dict(zip(runners, (COLORS['coroutines'], '#58a6ff', '#d2a8ff', '#f778ba', '#39c5cf', '#ffa657')))
-    # The same runner with more workers is brighter.
-    bright = dict(zip(runners, ('#7ee787', '#b6d8ff', '#ecd9ff', '#ffc2e0', '#a5e9ee', '#ffd9b3')))
+    colors = dict(zip(runners, QUEUE_COLORS))
 
     def pick(experiment, *details):
         return [row for row in rows if row['experiment'] == experiment and row['detail'] in details]
@@ -250,15 +293,8 @@ def queues(rows, runners):
         files['concurrency.svg'] = figure('Every message waits 200 ms for another service', '1 vCPU, one Redis queue. Where lines have the same values, the thinner one lies on the wider one.', [panels[:2], panels[2:]],
                                           [(label, colors[runner], False) for runner, label in runners.items()], 'line')
 
-    def bars(selected, details, labels, metrics, title, subtitle):
-        who = list(dict.fromkeys((row['runner'], row['workers']) for row in sorted(selected, key=lambda row: (list(runners).index(row['runner']), row['workers']))))
-        fewest = {runner: min(workers for name, workers in who if name == runner) for runner, _ in who}
-        found = {(row['runner'], row['workers'], row['detail']): row for row in selected}
-        color = lambda runner, workers: (colors if workers == fewest[runner] else bright)[runner]
-        grid = [[dict(title=what, unit=unit, own=True, labels=labels, series=[
-            dict(color=color(*key), values=[found.get((*key, detail), {}).get(metric) for detail in details], kept=[True] * len(details))
-            for key in who]) for metric, unit, what in metrics]]
-        return figure(title, subtitle, grid, [(f'{runners[runner]}, {workers}', color(runner, workers), False) for runner, workers in who], 'bar')
+    def bars(*what):
+        return queue_bars(runners, *what)
 
     memory = ('memory_mib', 'MiB', 'Peak memory')
     selected = pick('backlog', 'db', 'mixed')
