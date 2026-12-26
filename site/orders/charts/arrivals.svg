@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 448" width="1040" height="448" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="100 orders a second">
+<rect width="1040" height="448" rx="14" fill="#0d1117"/>
+<text x="20.0" y="28.0" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="600">100 orders a second</text>
+<text x="20.0" y="46.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="400">1 vCPU, database 250 µs away. The number is how many messages are handled at once.</text>
+<text x="74.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p50, sent to done</text>
+<line x1="74.0" y1="292.0" x2="332.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="74.0" y1="242.0" x2="332.0" y2="242.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="246.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">20</text>
+<line x1="74.0" y1="192.0" x2="332.0" y2="192.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="196.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">40</text>
+<line x1="74.0" y1="142.0" x2="332.0" y2="142.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="146.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">60</text>
+<line x1="74.0" y1="92.0" x2="332.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="66.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">80</text>
+<text x="66.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">ms</text>
+<text x="203.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<text x="203.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="99.8" y="285.0" width="23.8" height="7.0" rx="2" fill="#3fb950"/>
+<text x="115.2" y="280.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 115.2 280.0)">2.8</text>
+<rect x="125.6" y="284.7" width="23.8" height="7.3" rx="2" fill="#58a6ff"/>
+<text x="141.0" y="279.7" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 141.0 279.7)">2.9</text>
+<rect x="151.4" y="284.7" width="23.8" height="7.3" rx="2" fill="#b6d8ff"/>
+<text x="166.8" y="279.7" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 166.8 279.7)">2.9</text>
+<rect x="177.2" y="284.5" width="23.8" height="7.5" rx="2" fill="#d2a8ff"/>
+<text x="192.6" y="279.5" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 192.6 279.5)">3.0</text>
+<rect x="203.0" y="284.5" width="23.8" height="7.5" rx="2" fill="#f778ba"/>
+<text x="218.4" y="279.5" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 218.4 279.5)">3.0</text>
+<rect x="228.8" y="144.5" width="23.8" height="147.5" rx="2" fill="#39c5cf"/>
+<text x="244.2" y="150.5" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 244.2 150.5)">59</text>
+<rect x="254.6" y="162.2" width="23.8" height="129.8" rx="2" fill="#ffa657"/>
+<text x="270.0" y="168.2" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 270.0 168.2)">52</text>
+<rect x="280.4" y="177.3" width="23.8" height="114.7" rx="2" fill="#ffd9b3"/>
+<text x="295.8" y="183.3" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 295.8 183.3)">46</text>
+<text x="414.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">p99, sent to done</text>
+<line x1="414.0" y1="292.0" x2="672.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
+<text x="406.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="414.0" y1="242.0" x2="672.0" y2="242.0" stroke="#30363d" stroke-width="1"/>
+<text x="406.0" y="246.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">50</text>
+<line x1="414.0" y1="192.0" x2="672.0" y2="192.0" stroke="#30363d" stroke-width="1"/>
+<text x="406.0" y="196.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">100</text>
+<line x1="414.0" y1="142.0" x2="672.0" y2="142.0" stroke="#30363d" stroke-width="1"/>
+<text x="406.0" y="146.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">150</text>
+<line x1="414.0" y1="92.0" x2="672.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="406.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">200</text>
+<text x="406.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">ms</text>
+<text x="543.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<text x="543.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="439.8" y="281.2" width="23.8" height="10.8" rx="2" fill="#3fb950"/>
+<text x="455.2" y="276.2" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 455.2 276.2)">11</text>
+<rect x="465.6" y="195.5" width="23.8" height="96.5" rx="2" fill="#58a6ff"/>
+<text x="481.0" y="201.5" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 481.0 201.5)">97</text>
+<rect x="491.4" y="207.0" width="23.8" height="85.0" rx="2" fill="#b6d8ff"/>
+<text x="506.8" y="213.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 506.8 213.0)">85</text>
+<rect x="517.2" y="282.9" width="23.8" height="9.1" rx="2" fill="#d2a8ff"/>
+<text x="532.6" y="277.9" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 532.6 277.9)">9.1</text>
+<rect x="543.0" y="280.1" width="23.8" height="11.9" rx="2" fill="#f778ba"/>
+<text x="558.4" y="275.1" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 558.4 275.1)">12</text>
+<rect x="568.8" y="180.6" width="23.8" height="111.4" rx="2" fill="#39c5cf"/>
+<text x="584.2" y="186.6" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 584.2 186.6)">111</text>
+<rect x="594.6" y="187.9" width="23.8" height="104.1" rx="2" fill="#ffa657"/>
+<text x="610.0" y="193.9" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 610.0 193.9)">104</text>
+<rect x="620.4" y="196.8" width="23.8" height="95.2" rx="2" fill="#ffd9b3"/>
+<text x="635.8" y="202.8" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 635.8 202.8)">95</text>
+<text x="754.0" y="76.0" font-size="13" fill="#e6edf3" text-anchor="start" font-weight="600">Peak memory</text>
+<line x1="754.0" y1="292.0" x2="1012.0" y2="292.0" stroke="#30363d" stroke-width="1"/>
+<text x="746.0" y="296.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">0</text>
+<line x1="754.0" y1="242.0" x2="1012.0" y2="242.0" stroke="#30363d" stroke-width="1"/>
+<text x="746.0" y="246.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">200</text>
+<line x1="754.0" y1="192.0" x2="1012.0" y2="192.0" stroke="#30363d" stroke-width="1"/>
+<text x="746.0" y="196.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">400</text>
+<line x1="754.0" y1="142.0" x2="1012.0" y2="142.0" stroke="#30363d" stroke-width="1"/>
+<text x="746.0" y="146.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">600</text>
+<line x1="754.0" y1="92.0" x2="1012.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="746.0" y="96.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">800</text>
+<text x="746.0" y="80.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="400">MiB</text>
+<text x="883.0" y="310.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<text x="883.0" y="328.0" font-size="11" fill="#8b949e" text-anchor="middle" font-weight="400"></text>
+<rect x="779.8" y="271.0" width="23.8" height="21.0" rx="2" fill="#3fb950"/>
+<text x="795.2" y="266.0" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 795.2 266.0)">84</text>
+<rect x="805.6" y="272.6" width="23.8" height="19.4" rx="2" fill="#58a6ff"/>
+<text x="821.0" y="267.6" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 821.0 267.6)">78</text>
+<rect x="831.4" y="196.5" width="23.8" height="95.5" rx="2" fill="#b6d8ff"/>
+<text x="846.8" y="202.5" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 846.8 202.5)">382</text>
+<rect x="857.2" y="196.0" width="23.8" height="96.0" rx="2" fill="#d2a8ff"/>
+<text x="872.6" y="202.0" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 872.6 202.0)">384</text>
+<rect x="883.0" y="271.3" width="23.8" height="20.7" rx="2" fill="#f778ba"/>
+<text x="898.4" y="266.3" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 898.4 266.3)">83</text>
+<rect x="908.8" y="274.7" width="23.8" height="17.3" rx="2" fill="#39c5cf"/>
+<text x="924.2" y="269.7" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 924.2 269.7)">69</text>
+<rect x="934.6" y="262.1" width="23.8" height="29.9" rx="2" fill="#ffa657"/>
+<text x="950.0" y="257.1" font-size="10.5" font-weight="600" text-anchor="start" fill="#e6edf3" transform="rotate(-90 950.0 257.1)">119</text>
+<rect x="960.4" y="144.9" width="23.8" height="147.1" rx="2" fill="#ffd9b3"/>
+<text x="975.8" y="150.9" font-size="10.5" font-weight="600" text-anchor="end" fill="#0d1117" transform="rotate(-90 975.8 150.9)">588</text>
+<line x1="30.0" y1="356" x2="56.0" y2="356" stroke="#3fb950" stroke-width="3"/>
+<text x="64.0" y="360.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony, coroutines (swoole-bundle), 10</text>
+<line x1="530.0" y1="356" x2="556.0" y2="356" stroke="#58a6ff" stroke-width="3"/>
+<text x="564.0" y="360.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony, messenger:consume processes, 2</text>
+<line x1="30.0" y1="376" x2="56.0" y2="376" stroke="#b6d8ff" stroke-width="3"/>
+<text x="64.0" y="380.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony, messenger:consume processes, 10</text>
+<line x1="530.0" y1="376" x2="556.0" y2="376" stroke="#d2a8ff" stroke-width="3"/>
+<text x="564.0" y="380.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony, --concurrency with child processes, 10</text>
+<line x1="30.0" y1="396" x2="56.0" y2="396" stroke="#f778ba" stroke-width="3"/>
+<text x="64.0" y="400.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Symfony, --concurrency with threads (ext-parallel), 10</text>
+<line x1="530.0" y1="396" x2="556.0" y2="396" stroke="#39c5cf" stroke-width="3"/>
+<text x="564.0" y="400.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel, coroutines (Nitromethane), 10</text>
+<line x1="30.0" y1="416" x2="56.0" y2="416" stroke="#ffa657" stroke-width="3"/>
+<text x="64.0" y="420.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel, queue:work processes, 2</text>
+<line x1="530.0" y1="416" x2="556.0" y2="416" stroke="#ffd9b3" stroke-width="3"/>
+<text x="564.0" y="420.0" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="400">Laravel, queue:work processes, 10</text>
+</svg>

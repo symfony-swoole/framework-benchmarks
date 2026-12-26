@@ -118,7 +118,7 @@ def write_report(rows, directory):
         return next((row for row in measured if row['rate'] >= 0.97 * top), None)
 
     def said(row):
-        return f'{row["rate"]:,.0f} a second in {row["memory_mib"]:,.0f} MiB with {row["workers"]} at once'
+        return f'{spread(row, "rate")} a second in {row["memory_mib"]:,.0f} MiB with {row["workers"]} at once'
 
     lines = ['Most messages do nothing special: they read a few rows, compute something in the model and save it. These benchmarks measure such messages with the same '
              'workers as [Queue workers that wait](https://symfony-swoole.github.io/framework-benchmarks/queues/), where every message waits for something slow. Here nothing is slow: the only waits are the short ones for the '
@@ -135,6 +135,17 @@ def write_report(rows, directory):
              '- **Laravel, coroutines (Nitromethane):** one `nitro:work --concurrency=N`, on OpenSwoole.',
              '- **Laravel, queue:work processes:** N ordinary workers.', '',
              '### In short', '']
+    def highest(runner, detail):
+        return max(find('backlog', detail, runner), key=lambda row: row['rate'], default=None)
+
+    compared = {name: [(DISTANCES[detail], highest(f'{family}-coroutines', detail), highest(f'{family}-processes', detail)) for detail in DISTANCES]
+                for family, name in (('symfony', 'Symfony'), ('laravel', 'Laravel'))}
+    if all(co and plain for pairs in compared.values() for _, co, plain in pairs):
+        def gains(pairs):
+            return ', '.join(f'{100 * co["rate"] / plain["rate"] - 100:+.0f}% ({where})' for where, co, plain in pairs)
+
+        lines += ['- **Coroutines against ordinary workers, the highest rate of each:** ' + '; '.join(f'{name} {gains(pairs)}' for name, pairs in compared.items())
+            + '. The further away the database, the more ordinary workers that takes, and each needs its own memory. Below, "at their best" is the fewest at once that come within 3% of the highest rate.']
     for family, name in (('symfony', 'Symfony'), ('laravel', 'Laravel')):
         for detail, where in DISTANCES.items():
             co, plain, single = best(f'{family}-coroutines', detail), best(f'{family}-processes', detail), one('backlog', detail, f'{family}-processes', 1)
@@ -142,6 +153,9 @@ def write_report(rows, directory):
                 place = 'on the same host' if detail == '0us' else where
                 lines += [f'- **{name}, database {place}:** at their best, one coroutine worker prices {said(co)}, and ordinary workers {said(plain)}. '
                           f'A single ordinary worker prices {single["rate"]:,.0f} in {single["memory_mib"]:,.0f} MiB.']
+    threads, children = best('symfony-threads', '250us'), best('symfony-parallel', '250us')
+    if threads and children:
+        lines += [f'- **Symfony\'s own `--concurrency`, database 250 µs away:** at their best, threads (ext-parallel) price {said(threads)}, and child processes {said(children)}.']
     for family, name in (('symfony', 'Symfony'), ('laravel', 'Laravel')):
         co, few, many = (one('arrivals', '250us', f'{family}-{mode}', n) for mode, n in (('coroutines', 10), ('processes', 2), ('processes', 10)))
         if co and few and many:
@@ -149,7 +163,8 @@ def write_report(rows, directory):
                       f'({few["memory_mib"]:,.0f} MiB) and {many["p50_ms"]:.1f} ms with ten ({many["memory_mib"]:,.0f} MiB).']
     lines += ['', '### The measurements', '', '#### Orders a second', '',
               'The queue is full before the workers may start, and what is measured is how fast they empty it. While one message waits for the database, another can compute; once the CPU is '
-              'busy all the time, handling more at once does not help any more.', '',
+              'busy all the time, handling more at once does not help any more, and many processes make it slower. With twenty and more processes the trials, each on a machine of its own, differ much more than '
+              'with coroutines: the brackets show the lowest and the highest.', '',
               '| Workers | At once | ' + ' | '.join(f'Messages/s, {where}' for where in DISTANCES.values()) + ' |', '|---|---:|' + '---:|' * len(DISTANCES)]
     for row in find('backlog', '250us'):
         cells = [one('backlog', detail, row['runner'], row['workers']) for detail in DISTANCES]
@@ -161,8 +176,8 @@ def write_report(rows, directory):
               for row in find('backlog', '250us')]
     lines += ['', '![](charts/cost.svg)', '', '#### How long a message takes', '',
               f'{RATE} orders a second for {SECONDS} seconds, the database 250 µs away, and the time from sending a message to its being done. No setup is busy with that: this is a queue on a normal day. '
-              'A worker that finds the queue empty looks again after 100 ms (`--sleep=0.1`), and pricing an order takes a few milliseconds, so most of the time here is a message waiting for a worker to look. '
-              'Many workers look more often than one.', '',
+              'Most of the difference is how a worker waits for the next message. A Laravel worker that finds the queue empty looks again after 100 ms (`--sleep=0.1`), so a message waits for that. '
+              'A Messenger worker reads its Redis stream with a blocking read, and gets most messages the moment they are sent; when that read ends without one it sleeps for 100 ms as well, which is the p99 of the ordinary workers.', '',
               '| Workers | At once | p50 | p99 | CPU per message | Peak RAM (MiB) |', '|---|---:|---:|---:|---:|---:|']
     lines += [f'| {row["label"]} | {row["workers"]} | {row["p50_ms"]:.1f} ms | {took(row["p99_ms"])} | {row["cpu_ms"]:.2f} ms | {row["memory_mib"]:,.0f} |' for row in find('arrivals')]
     lines += ['', '![](charts/arrivals.svg)', '', '#### Ordinary workers without OPcache', '',
