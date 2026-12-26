@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "k6"))
 import charts  # noqa: E402  (k6/charts.py)
 OUTPUT = ROOT / "_site"
-PAGES = {"waiting": "When your app has to wait", "queues": "Queue workers that wait", "coroutines": "Workers against coroutines"}
+PAGES = {"waiting": "When your app has to wait", "queues": "Queue workers that wait", "orders": "Queue workers with ordinary messages", "coroutines": "Workers against coroutines"}
 METRICS = [
     ("RPS", 1),
     ("p50 (ms)", 2),

@@ -11,7 +11,7 @@ x-worker: &worker
     FETCH_SIZE: '${FETCH_SIZE:-1}'
     QUEUE_OPCACHE: '${QUEUE_OPCACHE:-}'
     QUEUE_JIT: '${QUEUE_JIT:-}'
-    DATABASE_URL: mysql://benchmark:benchmark@queue-db:3306/benchmark
+    DATABASE_URL: 'mysql://benchmark:benchmark@${QUEUE_DB_HOST:-queue-db}:3306/benchmark'
     MESSENGER_TRANSPORT_DSN: redis://queue-redis:6379/messages
     SLOW_API_URL: http://slow-api:8080
     APP_ENV: production
@@ -19,6 +19,13 @@ x-worker: &worker
     queue-db: {condition: service_healthy}
     queue-redis: {condition: service_healthy}
     slow-api: {condition: service_started}
+# The same database further away: a proxy holds each reply for that long (delayproxy/). k6/run-orders.py picks one.
+x-further: &further
+  image: chirper-delayproxy
+  build: ./delayproxy
+  mem_limit: 256m
+  depends_on:
+    queue-db: {condition: service_healthy}
 x-laravel: &laravel
   image: chirper-queues-laravel
   build:
@@ -32,7 +39,7 @@ x-laravel-environment: &laravel-environment
   QUEUE_CONNECTION: redis
   REDIS_HOST: queue-redis
   DB_CONNECTION: mysql
-  DB_HOST: queue-db
+  DB_HOST: '${QUEUE_DB_HOST:-queue-db}'
   DB_DATABASE: benchmark
   DB_USERNAME: benchmark
   DB_PASSWORD: benchmark
@@ -58,6 +65,12 @@ services:
       interval: 2s
       timeout: 5s
       retries: 60
+  queue-db-250us:
+    <<: *further
+    environment: {UPSTREAM_HOST: queue-db, UPSTREAM_PORT: '3306', LISTEN_PORT: '3306', DELAY_US: '250'}
+  queue-db-1000us:
+    <<: *further
+    environment: {UPSTREAM_HOST: queue-db, UPSTREAM_PORT: '3306', LISTEN_PORT: '3306', DELAY_US: '1000'}
   queue-redis:
     image: redis:8.2.3-alpine
     command: redis-server --save "" --appendonly no

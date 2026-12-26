@@ -32,7 +32,9 @@ final class EnqueueCommand
                 }
             }
             $slow = $slowEvery > 0 && $number % $slowEvery === 0;
-            $this->bus->dispatch(new Work($number, $kind, $slow ? $slowAmount : $amount, microtime(true)));
+            $this->bus->dispatch('order' === $kind
+                ? new ProcessOrder($number, microtime(true))
+                : new Work($number, $kind, $slow ? $slowAmount : $amount, microtime(true)));
         }
 
         return 0;

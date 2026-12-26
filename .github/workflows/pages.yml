@@ -9,7 +9,7 @@ on:
       - 'k6/charts.py'
       - '.github/workflows/pages.yml'
   workflow_run:
-    workflows: ["Publish benchmark results", "Workers against coroutines", "When your app has to wait", "Queue workers that wait"]
+    workflows: ["Publish benchmark results", "Workers against coroutines", "When your app has to wait", "Queue workers"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

@@ -2,4 +2,13 @@ doctrine:
     dbal:
         url: '%env(DATABASE_URL)%'
         server_version: '8.4.0'
-    orm: ~
+    orm:
+        # As Symfony's recipe has it for production: a query's DQL is parsed once, not once a message.
+        query_cache_driver:
+            type: pool
+            pool: doctrine.system_cache_pool
+        mappings:
+            App:
+                type: attribute
+                dir: '%kernel.project_dir%/src/Entity'
+                prefix: App\Entity
